@@ -1,22 +1,23 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import dotenv from "dotenv";
+// Shared file (step 0). Owners add routes in their own routes/*.ts files, not here.
+import { MOCK_ALL, PORT, TAVILY_API_KEY } from "./lib/env.js"; // first: loads .env
 import express from "express";
 import { tavily } from "@tavily/core";
+import { mockMiddleware } from "./lib/mock.js";
+// A (data)
+import { siteRouter } from "./routes/site.js";
+// B (intelligence)
+import { profileRouter } from "./routes/profile.js";
+import { areasRouter } from "./routes/areas.js";
+import { closuresRouter } from "./routes/closures.js";
+import { fitRouter } from "./routes/fit.js";
+import { planRouter } from "./routes/plan.js";
 
-// Load the shared .env at the repo root (backend/.env, if present, wins).
-const here = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: [path.join(here, "../.env"), path.join(here, "../../.env")], quiet: true });
-
-const PORT = Number(process.env.BACKEND_PORT ?? 8001);
-const apiKey = process.env.TAVILY_API_KEY;
-if (!apiKey) {
-  console.error("TAVILY_API_KEY is not set. Add it to the .env file at the repo root.");
-  process.exit(1);
+if (!TAVILY_API_KEY && !MOCK_ALL) {
+  console.warn("TAVILY_API_KEY is not set. Tavily features will fail. Set MOCK=1 to use sample data.");
 }
 
-const client = tavily({ apiKey });
 const app = express();
+app.use(express.json({ limit: "200kb" }));
 
 export interface SearchResult {
   title: string;
@@ -47,10 +48,14 @@ app.get("/api/search", async (req, res) => {
     res.status(400).json({ error: "Query is too long (max 400 characters)." });
     return;
   }
+  if (!TAVILY_API_KEY) {
+    res.status(503).json({ error: "TAVILY_API_KEY is not set on the server." });
+    return;
+  }
   const topic = req.query.topic === "news" ? "news" : "general";
 
   try {
-    const data = await client.search(q, {
+    const data = await tavily({ apiKey: TAVILY_API_KEY }).search(q, {
       maxResults: 10,
       topic,
       includeAnswer: "basic",
@@ -73,6 +78,16 @@ app.get("/api/search", async (req, res) => {
     res.status(502).json({ error: "Search failed. Check the backend logs." });
   }
 });
+
+// Mocked endpoints answer here and never reach the routers below.
+app.use(mockMiddleware);
+
+app.use(siteRouter);
+app.use(profileRouter);
+app.use(areasRouter);
+app.use(closuresRouter);
+app.use(fitRouter);
+app.use(planRouter);
 
 app.listen(PORT, () => {
   console.log(`Backend listening on http://localhost:${PORT}`);

@@ -53,13 +53,14 @@ Someone describes the business they want to open in one sentence. The app then d
 |---|---|---|---|
 | Builds | Open data and Places lookups, the area data prep script | Claude + Tavily features, scoring, permits, plan | Every screen and component |
 | Endpoints | `GET /api/site`, `/api/site/history`, `/api/site/area`, `/api/site/competition` | `POST /api/profile`, `/api/areas`, `/api/site/fit`, `/api/plan`, `GET /api/site/closures` | — |
-| Owns | `backend/src/sources/**`<br>`backend/src/routes/site.ts`<br>`scripts/build-areas.ts`<br>`data/areas.json`<br>`frontend/public/austin-tracts.geojson` | `backend/src/ai/**`<br>`backend/src/scoring/**`<br>`backend/src/routes/profile.ts`<br>`backend/src/routes/areas.ts`<br>`backend/src/routes/closures.ts`<br>`backend/src/routes/plan.ts`<br>`data/permits/*.json`<br>`data/rent.json` | `frontend/**`, except the GeoJSON file A owns |
+| Owns | `backend/src/sources/**`<br>`backend/src/routes/site.ts`<br>`scripts/build-areas.ts`<br>`data/areas.json`<br>`frontend/public/austin-tracts.geojson` | `backend/src/ai/**`<br>`backend/src/scoring/**`<br>`backend/src/routes/profile.ts`<br>`backend/src/routes/areas.ts`<br>`backend/src/routes/fit.ts`<br>`backend/src/routes/closures.ts`<br>`backend/src/routes/plan.ts`<br>`data/permits/*.json`<br>`data/rent.json` | `frontend/**`, except the GeoJSON file A owns |
 | Mocks | `shared/mocks/site*.json`, except closures and fit | `shared/mocks/{profile,areas,site-closures,site-fit,plan}.json` | — |
 
 **Shared files.** Change these only by following §8:
 
 - `shared/types.d.ts`
-- `backend/src/server.ts`
+- `backend/src/server.ts` and `backend/src/lib/**` (env, cache, mock mode, HTTP helpers)
+- `scripts/check-mocks.mjs`
 - `package.json` files and `package-lock.json`
 - `.env.example`
 - `docs/**`
@@ -121,7 +122,9 @@ The base URL is `/api`. The frontend calls Next, which forwards requests to Expr
 
 **Caching:** every slow endpoint caches by its inputs in `backend/.cache/` (gitignored). Repeat calls are instant and free.
 
-**Mock mode:** with `MOCK=1` in `.env`, every endpoint returns `shared/mocks/<name>.json` instead of calling real services. Mock names match the path: `profile`, `areas`, `site`, `site-history`, `site-area`, `site-competition`, `site-closures`, `site-fit`, `plan`. C builds against mocks from hour 1, and the mocks must match the types.
+**Mock mode:** with `MOCK=1` in `.env`, every endpoint returns `shared/mocks/<name>.json` instead of calling real services. Mock names match the path: `profile`, `areas`, `site`, `site-history`, `site-area`, `site-competition`, `site-closures`, `site-fit`, `plan`. C builds against mocks from hour 1, and the mocks must match the types: run `npm run check:mocks`. `MOCK` also takes a list of names (e.g. `MOCK=site,site-history,site-area,site-competition`) to mock only some endpoints, and `AI_OFFLINE=1` stops all Claude and Tavily calls so you can test without spending credits.
+
+**Optional data files** the intelligence layer reads if present: `data/areas.json` (falls back to the sample `shared/mocks/area-features.json`), `data/candidate-sites.json` (`{ [areaId]: CandidateSite[] }`), `data/rent.json`, and `data/permits/<type>.json` (built automatically from official sites the first time a plan is requested for that type; review it and set `"reviewed": true`).
 
 ## 6. Interface requirements (owner: C)
 
@@ -246,7 +249,7 @@ The base URL is `/api`. The frontend calls Next, which forwards requests to Expr
 
 ## 7. Getting started
 
-**Step 0** is done once by **A**, before anyone else branches (about 15 minutes):
+**Step 0** ✅ done (on the `b/intelligence` branch): route files, mock mode, `.gitignore`, `.env.example`. The original checklist, for reference:
 1. Create empty route files `backend/src/routes/{site,profile,areas,closures,plan}.ts`, each exporting an Express `Router`.
 2. Mount them in `backend/src/server.ts` and add `MOCK=1` support that serves `shared/mocks/<name>.json`.
 3. Add `backend/.cache/` to `.gitignore`, and `MOCK=1`, `ANTHROPIC_API_KEY` and `GOOGLE_PLACES_API_KEY` to `.env.example`.

@@ -6,3 +6,5 @@ dist/
 __pycache__/
 *.tsbuildinfo
 next-env.d.ts
+backend/.cache/
+backend/.mock-check/

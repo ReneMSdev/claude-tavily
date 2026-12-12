@@ -1,0 +1,120 @@
+{
+  "tenancies": [
+    {
+      "id": "t1",
+      "name": "SAMPLE TAPAS BAR",
+      "businessType": "bar",
+      "start": "2013-03-01",
+      "end": "2023-05-31",
+      "evidence": [
+        "sales_tax",
+        "tabc"
+      ],
+      "alcoholRevenue": {
+        "totalUSD": 5980000,
+        "months": 119,
+        "monthlyAvgUSD": 50252
+      },
+      "sources": [
+        {
+          "label": "Sample data, not real",
+          "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+          "kind": "estimate",
+          "retrievedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "name": "SAMPLE BOUTIQUE",
+      "businessType": "retail",
+      "start": "2019-06-01",
+      "end": "2021-02-15",
+      "evidence": [
+        "sales_tax",
+        "sign_permit"
+      ],
+      "alcoholRevenue": null,
+      "sources": [
+        {
+          "label": "Sample data, not real",
+          "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+          "kind": "estimate",
+          "retrievedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "name": "SAMPLE BISTRO",
+      "businessType": "restaurant",
+      "start": "2023-09-01",
+      "end": null,
+      "evidence": [
+        "sales_tax",
+        "tabc",
+        "inspection"
+      ],
+      "alcoholRevenue": {
+        "totalUSD": 1450000,
+        "months": 38,
+        "monthlyAvgUSD": 38158
+      },
+      "sources": [
+        {
+          "label": "Sample data, not real",
+          "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+          "kind": "estimate",
+          "retrievedAt": "2026-12-12"
+        }
+      ]
+    }
+  ],
+  "turnoverCount": 2,
+  "avgTenureYears": 4.6,
+  "useChanges": [
+    {
+      "date": "2013-01-15",
+      "description": "Change of use and remodel from retail to restaurant (sample)",
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    }
+  ],
+  "inspections": [
+    {
+      "date": "2025-04-02",
+      "businessName": "SAMPLE BISTRO",
+      "score": 92
+    },
+    {
+      "date": "2026-03-18",
+      "businessName": "SAMPLE BISTRO",
+      "score": 88
+    }
+  ],
+  "owner": {
+    "value": {
+      "name": "SAMPLE PROPERTIES LLC",
+      "lastTransfer": "2015-08-20"
+    },
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "salePrice": {
+    "value": null,
+    "status": "unavailable",
+    "sources": [],
+    "note": "Sale prices aren't public in Texas."
+  }
+}

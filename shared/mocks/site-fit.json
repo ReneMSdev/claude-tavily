@@ -1,0 +1,195 @@
+{
+    "total": 62,
+    "factors": [
+        {
+            "factor": "foot_traffic_estimate",
+            "label": "Foot traffic (estimate)",
+            "score": 60,
+            "weight": 0.15,
+            "rawValue": "Estimated medium: 6,100 daytime workers and 14 transit stops in the tract; no pedestrian counter nearby",
+            "direction": "neutral",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "rent_affordability",
+            "label": "Rent vs. budget",
+            "score": 88,
+            "weight": 0.123,
+            "rawValue": "$31.39/sq ft/yr \u2248 $3,139/month for 1,200 sq ft (budget $8,000); Austin retail average asking rent, Q2 2026",
+            "direction": "good",
+            "sources": [
+                {
+                    "label": "Matthews Austin Retail Q2 2026",
+                    "url": "https://www.matthews.com/insights/austin-retail-q2-2026",
+                    "kind": "web",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "safety",
+            "label": "Safety",
+            "score": 52,
+            "weight": 0.118,
+            "rawValue": "3.5 crimes against people and 40.4 property crimes per 1,000 (city: 5.1 and 38.7), block group level",
+            "direction": "neutral",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "residents",
+            "label": "Residents nearby",
+            "score": 19,
+            "weight": 0.099,
+            "rawValue": "5,200 residents",
+            "direction": "bad",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "income_fit",
+            "label": "Income fit",
+            "score": 88,
+            "weight": 0.099,
+            "rawValue": "Median household income $96,000",
+            "direction": "good",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "competition_gap",
+            "label": "Room vs. competitors",
+            "score": 65,
+            "weight": 0.099,
+            "rawValue": "3 restaurants within \u00bd mile; gap: No taco spot within \u00bd mile is open after 10pm.",
+            "direction": "good",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "parking",
+            "label": "Parking",
+            "score": 40,
+            "weight": 0.082,
+            "rawValue": "6 pay stations nearby, 245 parking complaints to 311 last year",
+            "direction": "bad",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "closure_rate",
+            "label": "Business survival",
+            "score": 65,
+            "weight": 0.066,
+            "rawValue": "3 businesses here on record, 2 closed; they lasted 4.6 years on average",
+            "direction": "good",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                },
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                },
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "zoning",
+            "label": "Zoning",
+            "score": 100,
+            "weight": 0.066,
+            "rawValue": "CS-MU-V-NP (General Commercial Services): allowed",
+            "direction": "good",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "daytime_workers",
+            "label": "Daytime workers",
+            "score": 56,
+            "weight": 0.058,
+            "rawValue": "6,100 people work here",
+            "direction": "neutral",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        },
+        {
+            "factor": "growth",
+            "label": "Growth",
+            "score": 44,
+            "weight": 0.041,
+            "rawValue": "Population +8.2% over 5 years",
+            "direction": "neutral",
+            "sources": [
+                {
+                    "label": "Sample data, not real",
+                    "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                    "kind": "estimate",
+                    "retrievedAt": "2026-12-12"
+                }
+            ]
+        }
+    ],
+    "redFlags": [],
+    "summary": "Fit 62/100. Strongest: rent vs. budget ($31.39/sq ft/yr \u2248 $3,139/month for 1,200 sq ft (budget $8,000); Austin retail average asking rent, Q2 2026); foot traffic (estimate) (Estimated medium: 6,100 daytime workers and 14 transit stops in the tract; no pedestrian counter nearby). Weakest: residents nearby (5,200 residents)."
+}

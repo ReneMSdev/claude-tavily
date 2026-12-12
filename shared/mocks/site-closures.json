@@ -1,0 +1,53 @@
+{
+  "byBusiness": [
+    {
+      "businessName": "SAMPLE TAPAS BAR",
+      "reasons": [
+        {
+          "category": "rent_or_lease",
+          "whoSaid": "owner",
+          "evidence": "Sample quote: \"Our lease came up and the new rent didn't work for us.\"",
+          "confidence": "stated",
+          "source": {
+            "label": "Sample data, not real",
+            "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+            "kind": "estimate",
+            "retrievedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "businessName": "SAMPLE BOUTIQUE",
+      "reasons": [
+        {
+          "category": "pandemic",
+          "whoSaid": "news",
+          "evidence": "Sample quote: \"The shop closed after foot traffic dropped in 2020.\"",
+          "confidence": "implied",
+          "source": {
+            "label": "Sample data, not real",
+            "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+            "kind": "estimate",
+            "retrievedAt": "2026-12-12"
+          }
+        }
+      ]
+    }
+  ],
+  "areaPattern": [
+    {
+      "category": "rent_or_lease",
+      "count": 3
+    },
+    {
+      "category": "parking_access",
+      "count": 2
+    },
+    {
+      "category": "unknown",
+      "count": 4
+    }
+  ],
+  "closuresConsidered": 7
+}
