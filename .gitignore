@@ -9,3 +9,5 @@ next-env.d.ts
 backend/.cache/
 backend/.mock-check/
 .DS_Store
+.vercel
+.env*

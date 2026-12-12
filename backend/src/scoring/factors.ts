@@ -60,6 +60,9 @@ export interface AreaStats {
   population: number[];
   growth: number[];
   transit: number[];
+  /** Food and drink places per tract: a proxy for how busy an area is. */
+  activity: number[];
+  age: number[];
   competitorsPer1k: (type: string) => number[];
   cityCrimeIndex: number;
   cityClosureRate: number;
@@ -74,6 +77,8 @@ function competitorsPer1k(a: AreaFeatures, type: string): number | null {
   return n === undefined || people === 0 ? null : (n / people) * 1000;
 }
 
+const activityOf = (a: AreaFeatures) => Object.values(a.competitorCounts).reduce((s, n) => s + (n ?? 0), 0);
+
 export function areaStats(areas: AreaFeatures[]): AreaStats {
   const withCrime = areas.filter((a) => a.crimePer1k && a.population);
   const pop = withCrime.reduce((s, a) => s + (a.population ?? 0), 0);
@@ -87,6 +92,8 @@ export function areaStats(areas: AreaFeatures[]): AreaStats {
     population: nums(areas.map((a) => a.population)),
     growth: nums(areas.map((a) => a.populationGrowthPct)),
     transit: nums(areas.map((a) => a.transitStops)),
+    activity: areas.map(activityOf),
+    age: nums(areas.map((a) => a.medianAge)),
     competitorsPer1k: (type) => nums(areas.map((a) => competitorsPer1k(a, type))),
     cityCrimeIndex,
     cityClosureRate: closed + opened ? closed / (closed + opened) : 0,
@@ -107,14 +114,26 @@ export function areaFactors(a: AreaFeatures, stats: AreaStats, p: BusinessProfil
   if (a.medianIncomeUSD !== null) {
     out.push({ factor: "income_fit", score: incomeFitScore(a.medianIncomeUSD, p.pricePoint), rawValue: `Median household income ${usd(a.medianIncomeUSD)}`, sources: sources("income_fit") });
   }
-  if (a.daytimeWorkers !== null || a.transitStops !== null) {
+  {
+    // Estimate only. Busy areas have many food and drink places; student areas skew young.
+    const activity = activityOf(a);
+    const students = p.customers.includes("students") && a.medianAge !== null;
     const parts = [
       a.daytimeWorkers !== null ? percentile(a.daytimeWorkers, stats.workers) : null,
       a.transitStops !== null ? percentile(a.transitStops, stats.transit) : null,
+      stats.activity.length ? percentile(activity, stats.activity) : null,
+      students ? 100 - percentile(a.medianAge!, stats.age) : null,
     ].filter((x): x is number => x !== null);
-    const score = parts.reduce((s, x) => s + x, 0) / parts.length;
-    const basis = [a.daytimeWorkers !== null ? `${fmt(a.daytimeWorkers)} workers` : null, a.transitStops !== null ? `${a.transitStops} transit stops` : null].filter(Boolean).join(", ");
-    out.push({ factor: "foot_traffic_estimate", score, rawValue: `Estimate from ${basis}`, sources: sources("foot_traffic_estimate") });
+    if (parts.length) {
+      const score = parts.reduce((s, x) => s + x, 0) / parts.length;
+      const basis = [
+        a.daytimeWorkers !== null ? `${fmt(a.daytimeWorkers)} workers` : null,
+        a.transitStops !== null ? `${a.transitStops} transit stops` : null,
+        `${activity} food and drink places`,
+        students ? `median age ${a.medianAge}` : null,
+      ].filter(Boolean).join(", ");
+      out.push({ factor: "foot_traffic_estimate", score, rawValue: `Estimate from ${basis}`, sources: [...sources("foot_traffic_estimate"), SOURCES.inspections()] });
+    }
   }
   const per1k = competitorsPer1k(a, p.businessType);
   if (per1k !== null && p.businessType !== "other") {

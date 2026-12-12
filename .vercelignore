@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules
+backend/.cache
+backend/.mock-check
+backend/dist
+data/seed-cache

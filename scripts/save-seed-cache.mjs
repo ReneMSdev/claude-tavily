@@ -12,7 +12,9 @@ if (!existsSync(from)) {
   process.exit(1);
 }
 rmSync(to, { recursive: true, force: true });
-cpSync(from, to, { recursive: true });
+// build-areas holds raw downloads for scripts/build-areas.mjs (large, not needed at runtime).
+const SKIP = new Set(["build-areas"]);
+cpSync(from, to, { recursive: true, filter: (src) => !SKIP.has(path.relative(from, src).split(path.sep)[0]) });
 let files = 0;
 let bytes = 0;
 for (const ns of readdirSync(to)) {

@@ -11,7 +11,8 @@
     "start": "concurrently -k -n backend,frontend -c blue,green \"npm run start -w backend\" \"npm run start -w frontend\"",
     "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
     "check:mocks": "node scripts/check-mocks.mjs",
-    "seed:save": "node scripts/save-seed-cache.mjs"
+    "seed:save": "node scripts/save-seed-cache.mjs",
+    "build:areas": "node scripts/build-areas.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

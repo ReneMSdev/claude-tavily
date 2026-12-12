@@ -1,0 +1,5860 @@
+[
+ {
+  "areaId": "48453002002",
+  "name": "Garrison Park (tract 20.02)",
+  "centroid": {
+   "lat": 30.22314,
+   "lng": -97.78486
+  },
+  "population": 2647,
+  "medianIncomeUSD": 122019,
+  "medianAge": 35,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.9,
+   "property": 40.8,
+   "society": 12.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 575,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002004",
+  "name": "South Lamar (tract 20.04)",
+  "centroid": {
+   "lat": 30.23621,
+   "lng": -97.78829
+  },
+  "population": 3186,
+  "medianIncomeUSD": 58220,
+  "medianAge": 32.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.4,
+   "property": 69.1,
+   "society": 11
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 189.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 16,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001503",
+  "name": "Highland (tract 15.03)",
+  "centroid": {
+   "lat": 30.32729,
+   "lng": -97.7157
+  },
+  "population": 6161,
+  "medianIncomeUSD": 98430,
+  "medianAge": 30.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 28.1,
+   "property": 86.7,
+   "society": 14.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 422,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 6,
+   "restaurant": 59,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001402",
+  "name": "Travis Heights (tract 14.02)",
+  "centroid": {
+   "lat": 30.24352,
+   "lng": -97.74064
+  },
+  "population": 2358,
+  "medianIncomeUSD": 81625,
+  "medianAge": 37.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 23.3,
+   "property": 45.4,
+   "society": 14.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 416.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001504",
+  "name": "Crestview (tract 15.04)",
+  "centroid": {
+   "lat": 30.34653,
+   "lng": -97.7251
+  },
+  "population": 6227,
+  "medianIncomeUSD": 104162,
+  "medianAge": 34.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8.4,
+   "property": 41.4,
+   "society": 3.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 292.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 30,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001505",
+  "name": "Brentwood (tract 15.05)",
+  "centroid": {
+   "lat": 30.33638,
+   "lng": -97.73046
+  },
+  "population": 4923,
+  "medianIncomeUSD": 116917,
+  "medianAge": 39.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10,
+   "property": 33.7,
+   "society": 5.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 320.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 21,
+   "bar": 4,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001501",
+  "name": "Allandale (tract 15.01)",
+  "centroid": {
+   "lat": 30.3466,
+   "lng": -97.74329
+  },
+  "population": 5491,
+  "medianIncomeUSD": 162787,
+  "medianAge": 44.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.7,
+   "property": 33.7,
+   "society": 4.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 393,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 26,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001602",
+  "name": "Tarrytown (tract 16.02)",
+  "centroid": {
+   "lat": 30.28559,
+   "lng": -97.77582
+  },
+  "population": 3355,
+  "medianIncomeUSD": 105351,
+  "medianAge": 31.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6.6,
+   "property": 38.5,
+   "society": 1.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 446.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 16,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000203",
+  "name": "Rosedale (tract 2.03)",
+  "centroid": {
+   "lat": 30.31263,
+   "lng": -97.73667
+  },
+  "population": 2814,
+  "medianIncomeUSD": 99234,
+  "medianAge": 26.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 29.9,
+   "property": 42.3,
+   "society": 4.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 119.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 16,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000302",
+  "name": "Hyde Park (tract 3.02)",
+  "centroid": {
+   "lat": 30.3026,
+   "lng": -97.72649
+  },
+  "population": 5798,
+  "medianIncomeUSD": 63234,
+  "medianAge": 30.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.8,
+   "property": 56.9,
+   "society": 5.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 465.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 32,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000401",
+  "name": "Hancock (tract 4.01)",
+  "centroid": {
+   "lat": 30.28826,
+   "lng": -97.72502
+  },
+  "population": 4393,
+  "medianIncomeUSD": 96487,
+  "medianAge": 28.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.8,
+   "property": 43,
+   "society": 4.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 462.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 5,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001312",
+  "name": "Bouldin (tract 13.12)",
+  "centroid": {
+   "lat": 30.24845,
+   "lng": -97.75785
+  },
+  "population": 4960,
+  "medianIncomeUSD": 127098,
+  "medianAge": 36.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 36.9,
+   "property": 54.6,
+   "society": 9.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 695,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 7,
+   "restaurant": 43,
+   "bar": 6,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453044900",
+  "name": "Pflugerville area (tract 449)",
+  "centroid": {
+   "lat": 30.39228,
+   "lng": -97.62138
+  },
+  "population": 12343,
+  "medianIncomeUSD": 81185,
+  "medianAge": 34.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.9,
+   "property": 11.7,
+   "society": 1.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 134.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 11,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041600",
+  "name": "Rundberg (tract 416)",
+  "centroid": {
+   "lat": 30.36401,
+   "lng": -97.67645
+  },
+  "population": 7627,
+  "medianIncomeUSD": 85466,
+  "medianAge": 39.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18,
+   "property": 27,
+   "society": 5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 243.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 15,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040000",
+  "name": "Highland (tract 400)",
+  "centroid": {
+   "lat": 30.34194,
+   "lng": -97.70729
+  },
+  "population": 6445,
+  "medianIncomeUSD": 72802,
+  "medianAge": 34.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 31.5,
+   "property": 44.7,
+   "society": 18.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 203.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 15,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034500",
+  "name": "Anderson Mill (tract 345)",
+  "centroid": {
+   "lat": 30.43257,
+   "lng": -97.82149
+  },
+  "population": 2337,
+  "medianIncomeUSD": 173182,
+  "medianAge": 43.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 0.9,
+   "property": 5.6,
+   "society": 0
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 90.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032400",
+  "name": "Arboretum / Great Hills (tract 324)",
+  "centroid": {
+   "lat": 30.39084,
+   "lng": -97.73871
+  },
+  "population": 1512,
+  "medianIncomeUSD": 81582,
+  "medianAge": 31.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 71.4,
+   "property": 281.1,
+   "society": 17.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 223.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 49,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033800",
+  "name": "Anderson Mill (tract 338)",
+  "centroid": {
+   "lat": 30.4294,
+   "lng": -97.79304
+  },
+  "population": 4375,
+  "medianIncomeUSD": 180729,
+  "medianAge": 50.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 5,
+   "property": 8.7,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 196.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030100",
+  "name": "Arboretum / Great Hills (tract 301)",
+  "centroid": {
+   "lat": 30.38253,
+   "lng": -97.75514
+  },
+  "population": 3110,
+  "medianIncomeUSD": 109922,
+  "medianAge": 49.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.4,
+   "property": 26.4,
+   "society": 2.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 294.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030800",
+  "name": "Arboretum / Great Hills (tract 308)",
+  "centroid": {
+   "lat": 30.3989,
+   "lng": -97.75298
+  },
+  "population": 4311,
+  "medianIncomeUSD": 81700,
+  "medianAge": 32.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.5,
+   "property": 58.7,
+   "society": 5.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 125.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 4,
+   "restaurant": 46,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000402",
+  "name": "Cherrywood (tract 4.02)",
+  "centroid": {
+   "lat": 30.28426,
+   "lng": -97.71536
+  },
+  "population": 3589,
+  "medianIncomeUSD": 103051,
+  "medianAge": 33.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 23.7,
+   "property": 64.4,
+   "society": 11.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 497.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 22,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001603",
+  "name": "Tarrytown (tract 16.03)",
+  "centroid": {
+   "lat": 30.29839,
+   "lng": -97.75657
+  },
+  "population": 4628,
+  "medianIncomeUSD": 249063,
+  "medianAge": 40.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.6,
+   "property": 18.4,
+   "society": 0.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 405.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001605",
+  "name": "Clarksville (tract 16.05)",
+  "centroid": {
+   "lat": 30.28687,
+   "lng": -97.76064
+  },
+  "population": 5277,
+  "medianIncomeUSD": 136250,
+  "medianAge": 42.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4.4,
+   "property": 13.8,
+   "society": 1.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 283.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000204",
+  "name": "Rosedale (tract 2.04)",
+  "centroid": {
+   "lat": 30.30717,
+   "lng": -97.74445
+  },
+  "population": 2686,
+  "medianIncomeUSD": 107981,
+  "medianAge": 35.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22.7,
+   "property": 49.1,
+   "society": 7.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 653.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 8,
+   "restaurant": 36,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001403",
+  "name": "Travis Heights (tract 14.03)",
+  "centroid": {
+   "lat": 30.23987,
+   "lng": -97.73511
+  },
+  "population": 1571,
+  "medianIncomeUSD": 68594,
+  "medianAge": 33.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.5,
+   "property": 59.2,
+   "society": 25.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 402.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 12,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002108",
+  "name": "Windsor Park (tract 21.08)",
+  "centroid": {
+   "lat": 30.29731,
+   "lng": -97.66907
+  },
+  "population": 5406,
+  "medianIncomeUSD": 89299,
+  "medianAge": 28.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 32.6,
+   "property": 51.8,
+   "society": 13.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 226,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 16,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001200",
+  "name": "Clarksville (tract 12)",
+  "centroid": {
+   "lat": 30.27376,
+   "lng": -97.7601
+  },
+  "population": 6543,
+  "medianIncomeUSD": 151786,
+  "medianAge": 40.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.1,
+   "property": 56.1,
+   "society": 15.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 487.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 8,
+   "restaurant": 47,
+   "bar": 9,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001304",
+  "name": "South Lamar (tract 13.04)",
+  "centroid": {
+   "lat": 30.24832,
+   "lng": -97.77336
+  },
+  "population": 4048,
+  "medianIncomeUSD": 151023,
+  "medianAge": 35.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.8,
+   "property": 42.5,
+   "society": 2.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 617.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 18,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001307",
+  "name": "South Lamar (tract 13.07)",
+  "centroid": {
+   "lat": 30.2364,
+   "lng": -97.76857
+  },
+  "population": 5158,
+  "medianIncomeUSD": 93566,
+  "medianAge": 36.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.4,
+   "property": 30.1,
+   "society": 4.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 290.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001401",
+  "name": "South Congress (tract 14.01)",
+  "centroid": {
+   "lat": 30.25005,
+   "lng": -97.74598
+  },
+  "population": 2782,
+  "medianIncomeUSD": 149318,
+  "medianAge": 35.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 12.2,
+   "property": 67.6,
+   "society": 6.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 397.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 20,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000801",
+  "name": "Govalle (tract 8.01)",
+  "centroid": {
+   "lat": 30.26693,
+   "lng": -97.70146
+  },
+  "population": 2113,
+  "medianIncomeUSD": 102500,
+  "medianAge": 39.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 51.6,
+   "property": 61.5,
+   "society": 17.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 454.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 15,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000802",
+  "name": "Cherrywood (tract 8.02)",
+  "centroid": {
+   "lat": 30.27354,
+   "lng": -97.70798
+  },
+  "population": 3259,
+  "medianIncomeUSD": 114554,
+  "medianAge": 39.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 46.9,
+   "property": 38,
+   "society": 16.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 683,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000803",
+  "name": "Cherrywood (tract 8.03)",
+  "centroid": {
+   "lat": 30.27684,
+   "lng": -97.72051
+  },
+  "population": 3594,
+  "medianIncomeUSD": 82625,
+  "medianAge": 34.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.6,
+   "property": 37.3,
+   "society": 5.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 599.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 11,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000804",
+  "name": "East Austin (tract 8.04)",
+  "centroid": {
+   "lat": 30.27009,
+   "lng": -97.72197
+  },
+  "population": 2369,
+  "medianIncomeUSD": 104500,
+  "medianAge": 34.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.2,
+   "property": 40.5,
+   "society": 16.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 564.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000901",
+  "name": "East Austin (tract 9.01)",
+  "centroid": {
+   "lat": 30.26562,
+   "lng": -97.72367
+  },
+  "population": 3243,
+  "medianIncomeUSD": 114779,
+  "medianAge": 31,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.9,
+   "property": 76.2,
+   "society": 17.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 428.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000601",
+  "name": "West Campus (tract 6.01)",
+  "centroid": {
+   "lat": 30.28736,
+   "lng": -97.73802
+  },
+  "population": 9474,
+  "medianIncomeUSD": 27344,
+  "medianAge": 19.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 1.2,
+   "property": 5.6,
+   "society": 0.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 73.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 11,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031300",
+  "name": "Circle C (tract 313)",
+  "centroid": {
+   "lat": 30.19007,
+   "lng": -97.85712
+  },
+  "population": 3980,
+  "medianIncomeUSD": 108958,
+  "medianAge": 39.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6,
+   "property": 14.1,
+   "society": 1.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 287.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031900",
+  "name": "Slaughter Lane (tract 319)",
+  "centroid": {
+   "lat": 30.17026,
+   "lng": -97.83906
+  },
+  "population": 5286,
+  "medianIncomeUSD": 114643,
+  "medianAge": 38.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.8,
+   "property": 20.6,
+   "society": 2.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 291.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 13,
+   "bar": 4,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031600",
+  "name": "Jollyville (tract 316)",
+  "centroid": {
+   "lat": 30.42447,
+   "lng": -97.73789
+  },
+  "population": 2268,
+  "medianIncomeUSD": 121364,
+  "medianAge": 45.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 12.3,
+   "property": 15,
+   "society": 2.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 322.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 12,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032500",
+  "name": "Domain / North Burnet (tract 325)",
+  "centroid": {
+   "lat": 30.4066,
+   "lng": -97.73717
+  },
+  "population": 4478,
+  "medianIncomeUSD": 92716,
+  "medianAge": 37,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.5,
+   "property": 31.5,
+   "society": 8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 251.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 19,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043000",
+  "name": "Wells Branch (tract 430)",
+  "centroid": {
+   "lat": 30.44908,
+   "lng": -97.70187
+  },
+  "population": 3630,
+  "medianIncomeUSD": 65542,
+  "medianAge": 33.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 0.8,
+   "property": 1.4,
+   "society": 0
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 30.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034200",
+  "name": "Jollyville (tract 342)",
+  "centroid": {
+   "lat": 30.43364,
+   "lng": -97.74852
+  },
+  "population": 5658,
+  "medianIncomeUSD": 99100,
+  "medianAge": 31.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6.5,
+   "property": 19.6,
+   "society": 0.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 83.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041300",
+  "name": "Domain / North Burnet (tract 413)",
+  "centroid": {
+   "lat": 30.42159,
+   "lng": -97.72369
+  },
+  "population": 4445,
+  "medianIncomeUSD": 113125,
+  "medianAge": 39.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.5,
+   "property": 9.2,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 200.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453042000",
+  "name": "Wells Branch (tract 420)",
+  "centroid": {
+   "lat": 30.43603,
+   "lng": -97.71362
+  },
+  "population": 2662,
+  "medianIncomeUSD": 131890,
+  "medianAge": 44.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.9,
+   "property": 12.4,
+   "society": 2.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 249.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453045100",
+  "name": "Wells Branch (tract 451)",
+  "centroid": {
+   "lat": 30.4332,
+   "lng": -97.69248
+  },
+  "population": 3132,
+  "medianIncomeUSD": 115781,
+  "medianAge": 34.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22.7,
+   "property": 36.4,
+   "society": 7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 96.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 8,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041400",
+  "name": "Domain / North Burnet (tract 414)",
+  "centroid": {
+   "lat": 30.41637,
+   "lng": -97.71289
+  },
+  "population": 2901,
+  "medianIncomeUSD": 77569,
+  "medianAge": 37.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 21.7,
+   "property": 34.5,
+   "society": 6.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 185.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043100",
+  "name": "Rundberg (tract 431)",
+  "centroid": {
+   "lat": 30.35687,
+   "lng": -97.6946
+  },
+  "population": 2800,
+  "medianIncomeUSD": 50951,
+  "medianAge": 30,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 39.6,
+   "property": 52.9,
+   "society": 32.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 236.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040200",
+  "name": "Coronado Hills (tract 402)",
+  "centroid": {
+   "lat": 30.3262,
+   "lng": -97.68504
+  },
+  "population": 3107,
+  "medianIncomeUSD": 46623,
+  "medianAge": 36,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 39.3,
+   "property": 46.3,
+   "society": 15.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 207,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453045200",
+  "name": "Wells Branch (tract 452)",
+  "centroid": {
+   "lat": 30.42447,
+   "lng": -97.68889
+  },
+  "population": 4359,
+  "medianIncomeUSD": 125284,
+  "medianAge": 34.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6.4,
+   "property": 15.6,
+   "society": 2.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 188.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453042200",
+  "name": "Domain / North Burnet (tract 422)",
+  "centroid": {
+   "lat": 30.41194,
+   "lng": -97.70181
+  },
+  "population": 4593,
+  "medianIncomeUSD": 78637,
+  "medianAge": 31.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 24.2,
+   "property": 43.5,
+   "society": 4.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 187.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 31,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030000",
+  "name": "Northwest Hills (tract 300)",
+  "centroid": {
+   "lat": 30.36982,
+   "lng": -97.77402
+  },
+  "population": 4169,
+  "medianIncomeUSD": 168024,
+  "medianAge": 44.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4.1,
+   "property": 38.4,
+   "society": 0.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 253.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043800",
+  "name": "Rundberg (tract 438)",
+  "centroid": {
+   "lat": 30.38382,
+   "lng": -97.6583
+  },
+  "population": 3500,
+  "medianIncomeUSD": 94514,
+  "medianAge": 32.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 16.6,
+   "property": 18.3,
+   "society": 3.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 265.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030500",
+  "name": "Northwest Hills (tract 305)",
+  "centroid": {
+   "lat": 30.39351,
+   "lng": -97.80263
+  },
+  "population": 6931,
+  "medianIncomeUSD": 129286,
+  "medianAge": 44.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4,
+   "property": 21.5,
+   "society": 1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 148.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032800",
+  "name": "Arboretum / Great Hills (tract 328)",
+  "centroid": {
+   "lat": 30.39773,
+   "lng": -97.76395
+  },
+  "population": 2669,
+  "medianIncomeUSD": 114432,
+  "medianAge": 46.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 3.4,
+   "property": 11.2,
+   "society": 0.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 132.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001311",
+  "name": "Bouldin (tract 13.11)",
+  "centroid": {
+   "lat": 30.25764,
+   "lng": -97.75149
+  },
+  "population": 1245,
+  "medianIncomeUSD": 124453,
+  "medianAge": 35.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 74.7,
+   "property": 142.2,
+   "society": 40.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 987.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002449",
+  "name": "Del Valle (tract 24.49)",
+  "centroid": {
+   "lat": 30.15966,
+   "lng": -97.65634
+  },
+  "population": 8401,
+  "medianIncomeUSD": 84212,
+  "medianAge": 34.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.9,
+   "property": 3.2,
+   "society": 0.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 118.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000902",
+  "name": "East Austin (tract 9.02)",
+  "centroid": {
+   "lat": 30.25931,
+   "lng": -97.71597
+  },
+  "population": 7103,
+  "medianIncomeUSD": 80692,
+  "medianAge": 35.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 62.9,
+   "property": 141.5,
+   "society": 54.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 743.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 9,
+   "restaurant": 79,
+   "bar": 5,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001000",
+  "name": "Holly (tract 10)",
+  "centroid": {
+   "lat": 30.25307,
+   "lng": -97.72572
+  },
+  "population": 3053,
+  "medianIncomeUSD": 121833,
+  "medianAge": 38.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 33.1,
+   "property": 86.5,
+   "society": 28.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 1023.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 14,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002315",
+  "name": "Riverside (tract 23.15)",
+  "centroid": {
+   "lat": 30.23392,
+   "lng": -97.73207
+  },
+  "population": 2986,
+  "medianIncomeUSD": 45989,
+  "medianAge": 27.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 41.5,
+   "property": 50.9,
+   "society": 62
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 130.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001308",
+  "name": "South Congress (tract 13.08)",
+  "centroid": {
+   "lat": 30.23269,
+   "lng": -97.76174
+  },
+  "population": 3077,
+  "medianIncomeUSD": 107314,
+  "medianAge": 32.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 21.8,
+   "property": 95.2,
+   "society": 34.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 411.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 19,
+   "bar": 3,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001911",
+  "name": "Barton Hills (tract 19.11)",
+  "centroid": {
+   "lat": 30.25853,
+   "lng": -97.78597
+  },
+  "population": 3255,
+  "medianIncomeUSD": 87132,
+  "medianAge": 33.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22.7,
+   "property": 52.8,
+   "society": 6.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 293.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002003",
+  "name": "Garrison Park (tract 20.03)",
+  "centroid": {
+   "lat": 30.2191,
+   "lng": -97.77463
+  },
+  "population": 3317,
+  "medianIncomeUSD": 85687,
+  "medianAge": 37.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 52.8,
+   "property": 88.3,
+   "society": 128.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 455.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002304",
+  "name": "Riverside (tract 23.04)",
+  "centroid": {
+   "lat": 30.24381,
+   "lng": -97.72339
+  },
+  "population": 3321,
+  "medianIncomeUSD": 101757,
+  "medianAge": 31.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 44,
+   "property": 129.8,
+   "society": 30.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 221,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 31,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002314",
+  "name": "East Riverside (tract 23.14)",
+  "centroid": {
+   "lat": 30.22473,
+   "lng": -97.71556
+  },
+  "population": 5560,
+  "medianIncomeUSD": 75451,
+  "medianAge": 31.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 29.1,
+   "property": 47.1,
+   "society": 20.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 145.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002316",
+  "name": "Riverside (tract 23.16)",
+  "centroid": {
+   "lat": 30.23543,
+   "lng": -97.7279
+  },
+  "population": 4821,
+  "medianIncomeUSD": 43289,
+  "medianAge": 29.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 37.3,
+   "property": 43.6,
+   "society": 19.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 152.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 12,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000101",
+  "name": "Rosedale (tract 1.01)",
+  "centroid": {
+   "lat": 30.32327,
+   "lng": -97.75318
+  },
+  "population": 5096,
+  "medianIncomeUSD": 140278,
+  "medianAge": 45.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4.7,
+   "property": 29.2,
+   "society": 0.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 347.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 23,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002313",
+  "name": "Pleasant Valley (tract 23.13)",
+  "centroid": {
+   "lat": 30.22014,
+   "lng": -97.72591
+  },
+  "population": 3832,
+  "medianIncomeUSD": 56128,
+  "medianAge": 30.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 37.6,
+   "property": 47,
+   "society": 31.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 214.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000700",
+  "name": "Downtown (tract 7)",
+  "centroid": {
+   "lat": 30.27773,
+   "lng": -97.7411
+  },
+  "population": 1175,
+  "medianIncomeUSD": 98706,
+  "medianAge": 44.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 55.3,
+   "property": 123.4,
+   "society": 20.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 1240,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 8,
+   "restaurant": 21,
+   "bar": 1,
+   "food_truck": 1
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001604",
+  "name": "Tarrytown (tract 16.04)",
+  "centroid": {
+   "lat": 30.30287,
+   "lng": -97.77325
+  },
+  "population": 4320,
+  "medianIncomeUSD": 243177,
+  "medianAge": 48.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.3,
+   "property": 22.9,
+   "society": 1.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 397,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001910",
+  "name": "Barton Hills (tract 19.10)",
+  "centroid": {
+   "lat": 30.27046,
+   "lng": -97.79803
+  },
+  "population": 4860,
+  "medianIncomeUSD": 176429,
+  "medianAge": 41.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.4,
+   "property": 54.5,
+   "society": 2.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 264.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 27,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453044000",
+  "name": "Rundberg (tract 440)",
+  "centroid": {
+   "lat": 30.39865,
+   "lng": -97.66324
+  },
+  "population": 4288,
+  "medianIncomeUSD": 51866,
+  "medianAge": 29.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.8,
+   "property": 61.3,
+   "society": 5.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 142.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 24,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043700",
+  "name": "Rundberg (tract 437)",
+  "centroid": {
+   "lat": 30.39225,
+   "lng": -97.66736
+  },
+  "population": 2843,
+  "medianIncomeUSD": 106270,
+  "medianAge": 27.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.3,
+   "property": 20,
+   "society": 4.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 58,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453036800",
+  "name": "Circle C (tract 368)",
+  "centroid": {
+   "lat": 30.18558,
+   "lng": -97.87875
+  },
+  "population": 4218,
+  "medianIncomeUSD": 229398,
+  "medianAge": 39.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.6,
+   "property": 5.7,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 152,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041500",
+  "name": "Rundberg (tract 415)",
+  "centroid": {
+   "lat": 30.38013,
+   "lng": -97.66887
+  },
+  "population": 2627,
+  "medianIncomeUSD": 75000,
+  "medianAge": 36.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.3,
+   "property": 20.2,
+   "society": 8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 258.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002213",
+  "name": "Colony Park (tract 22.13)",
+  "centroid": {
+   "lat": 30.28813,
+   "lng": -97.64044
+  },
+  "population": 4740,
+  "medianIncomeUSD": 90380,
+  "medianAge": 32.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.7,
+   "property": 15.6,
+   "society": 3.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 220.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040700",
+  "name": "Wooten (tract 407)",
+  "centroid": {
+   "lat": 30.37172,
+   "lng": -97.71487
+  },
+  "population": 5797,
+  "medianIncomeUSD": 41526,
+  "medianAge": 36.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 46.6,
+   "property": 43.8,
+   "society": 12.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 224.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 16,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041900",
+  "name": "Domain / North Burnet (tract 419)",
+  "centroid": {
+   "lat": 30.39246,
+   "lng": -97.69045
+  },
+  "population": 3299,
+  "medianIncomeUSD": 66346,
+  "medianAge": 36.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 19.4,
+   "property": 38.5,
+   "society": 6.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 213.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041100",
+  "name": "Rundberg (tract 411)",
+  "centroid": {
+   "lat": 30.38518,
+   "lng": -97.67927
+  },
+  "population": 1347,
+  "medianIncomeUSD": 95536,
+  "medianAge": 37.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26,
+   "property": 40.8,
+   "society": 20
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 476.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453036700",
+  "name": "Circle C (tract 367)",
+  "centroid": {
+   "lat": 30.19564,
+   "lng": -97.90369
+  },
+  "population": 7279,
+  "medianIncomeUSD": 239071,
+  "medianAge": 41.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.9,
+   "property": 6,
+   "society": 0.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 163.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002112",
+  "name": "Windsor Park (tract 21.12)",
+  "centroid": {
+   "lat": 30.31395,
+   "lng": -97.6827
+  },
+  "population": 5460,
+  "medianIncomeUSD": 83750,
+  "medianAge": 34.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 16.1,
+   "property": 19,
+   "society": 8.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 191.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002113",
+  "name": "Windsor Park (tract 21.13)",
+  "centroid": {
+   "lat": 30.31722,
+   "lng": -97.67244
+  },
+  "population": 3462,
+  "medianIncomeUSD": 136000,
+  "medianAge": 39.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 14.2,
+   "property": 18.2,
+   "society": 4.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 333.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002201",
+  "name": "Colony Park (tract 22.01)",
+  "centroid": {
+   "lat": 30.31776,
+   "lng": -97.65545
+  },
+  "population": 2547,
+  "medianIncomeUSD": 86442,
+  "medianAge": 34.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 25.9,
+   "property": 37.7,
+   "society": 9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 411.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002105",
+  "name": "Windsor Park (tract 21.05)",
+  "centroid": {
+   "lat": 30.31485,
+   "lng": -97.70572
+  },
+  "population": 4829,
+  "medianIncomeUSD": 68649,
+  "medianAge": 33,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 54.3,
+   "property": 118.9,
+   "society": 55.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 189.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 33,
+   "bar": 4,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002106",
+  "name": "Windsor Park (tract 21.06)",
+  "centroid": {
+   "lat": 30.30668,
+   "lng": -97.69035
+  },
+  "population": 2784,
+  "medianIncomeUSD": 87000,
+  "medianAge": 44.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.3,
+   "property": 42,
+   "society": 10.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 386.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002107",
+  "name": "Mueller (tract 21.07)",
+  "centroid": {
+   "lat": 30.29567,
+   "lng": -97.68285
+  },
+  "population": 4700,
+  "medianIncomeUSD": 121533,
+  "medianAge": 35.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.8,
+   "property": 22.8,
+   "society": 11.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 390,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 11,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002447",
+  "name": "Dove Springs (tract 24.47)",
+  "centroid": {
+   "lat": 30.20491,
+   "lng": -97.728
+  },
+  "population": 2795,
+  "medianIncomeUSD": 84224,
+  "medianAge": 38.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 35.1,
+   "property": 54.7,
+   "society": 14
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 470.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 40,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041000",
+  "name": "Rundberg (tract 410)",
+  "centroid": {
+   "lat": 30.37016,
+   "lng": -97.68683
+  },
+  "population": 7747,
+  "medianIncomeUSD": 59572,
+  "medianAge": 31.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.1,
+   "property": 33.7,
+   "society": 12.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 218.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 4,
+   "restaurant": 46,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002104",
+  "name": "Windsor Park (tract 21.04)",
+  "centroid": {
+   "lat": 30.31484,
+   "lng": -97.69663
+  },
+  "population": 2625,
+  "medianIncomeUSD": 135833,
+  "medianAge": 38.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 9.5,
+   "property": 30.5,
+   "society": 5.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 341,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 14,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000102",
+  "name": "Rosedale (tract 1.02)",
+  "centroid": {
+   "lat": 30.32589,
+   "lng": -97.76717
+  },
+  "population": 2112,
+  "medianIncomeUSD": 187578,
+  "medianAge": 55.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.1,
+   "property": 88.1,
+   "society": 4.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 392,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 4,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002307",
+  "name": "Pleasant Valley (tract 23.07)",
+  "centroid": {
+   "lat": 30.22303,
+   "lng": -97.74087
+  },
+  "population": 4563,
+  "medianIncomeUSD": 69518,
+  "medianAge": 32.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 48.4,
+   "property": 57.6,
+   "society": 44
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 315.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034700",
+  "name": "Oak Hill (tract 347)",
+  "centroid": {
+   "lat": 30.22246,
+   "lng": -97.88087
+  },
+  "population": 5557,
+  "medianIncomeUSD": 130817,
+  "medianAge": 42.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 5.4,
+   "property": 10.8,
+   "society": 0.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 169.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453037200",
+  "name": "Slaughter Lane (tract 372)",
+  "centroid": {
+   "lat": 30.15635,
+   "lng": -97.8441
+  },
+  "population": 6141,
+  "medianIncomeUSD": 134623,
+  "medianAge": 35.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 9,
+   "property": 10.1,
+   "society": 1.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 211,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002444",
+  "name": "Garrison Park (tract 24.44)",
+  "centroid": {
+   "lat": 30.20401,
+   "lng": -97.7792
+  },
+  "population": 4028,
+  "medianIncomeUSD": 76049,
+  "medianAge": 39.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.6,
+   "property": 59.8,
+   "society": 22.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 375.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 21,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040900",
+  "name": "Rundberg (tract 409)",
+  "centroid": {
+   "lat": 30.3742,
+   "lng": -97.69629
+  },
+  "population": 6251,
+  "medianIncomeUSD": 63657,
+  "medianAge": 33.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 23.5,
+   "property": 30.2,
+   "society": 14.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 219.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 10,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040600",
+  "name": "Rundberg (tract 406)",
+  "centroid": {
+   "lat": 30.36345,
+   "lng": -97.70266
+  },
+  "population": 3368,
+  "medianIncomeUSD": 44254,
+  "medianAge": 34,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 25.8,
+   "property": 44.5,
+   "society": 22.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 224.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033400",
+  "name": "Sunset Valley (tract 334)",
+  "centroid": {
+   "lat": 30.21188,
+   "lng": -97.84047
+  },
+  "population": 3309,
+  "medianIncomeUSD": 96577,
+  "medianAge": 37.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 5.4,
+   "property": 17.8,
+   "society": 1.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 226.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 12,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001922",
+  "name": "Barton Hills (tract 19.22)",
+  "centroid": {
+   "lat": 30.24553,
+   "lng": -97.79187
+  },
+  "population": 2244,
+  "medianIncomeUSD": 78554,
+  "medianAge": 36.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8,
+   "property": 51.7,
+   "society": 2.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 265.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001103",
+  "name": "Downtown (tract 11.03)",
+  "centroid": {
+   "lat": 30.26087,
+   "lng": -97.73968
+  },
+  "population": 4129,
+  "medianIncomeUSD": 166513,
+  "medianAge": 49.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 106.8,
+   "property": 162.3,
+   "society": 117.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 955.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 10,
+   "restaurant": 97,
+   "bar": 13,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030300",
+  "name": "Garrison Park (tract 303)",
+  "centroid": {
+   "lat": 30.22394,
+   "lng": -97.79722
+  },
+  "population": 4139,
+  "medianIncomeUSD": 84034,
+  "medianAge": 45,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 28.5,
+   "property": 44.5,
+   "society": 11.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 381.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 25,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030400",
+  "name": "South Manchaca (tract 304)",
+  "centroid": {
+   "lat": 30.21076,
+   "lng": -97.80528
+  },
+  "population": 4620,
+  "medianIncomeUSD": 106659,
+  "medianAge": 35.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.2,
+   "property": 23.4,
+   "society": 3.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 323.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034300",
+  "name": "Anderson Mill (tract 343)",
+  "centroid": {
+   "lat": 30.43665,
+   "lng": -97.81365
+  },
+  "population": 4108,
+  "medianIncomeUSD": 215500,
+  "medianAge": 44.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 1.2,
+   "property": 8.5,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 161.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034400",
+  "name": "Anderson Mill (tract 344)",
+  "centroid": {
+   "lat": 30.44099,
+   "lng": -97.83155
+  },
+  "population": 2563,
+  "medianIncomeUSD": 63425,
+  "medianAge": 34.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 23,
+   "property": 46,
+   "society": 2.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 121.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033700",
+  "name": "Anderson Mill (tract 337)",
+  "centroid": {
+   "lat": 30.4398,
+   "lng": -97.79644
+  },
+  "population": 2950,
+  "medianIncomeUSD": 196136,
+  "medianAge": 41.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 3.1,
+   "property": 9.8,
+   "society": 0.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 153.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032700",
+  "name": "Jollyville (tract 327)",
+  "centroid": {
+   "lat": 30.42613,
+   "lng": -97.76977
+  },
+  "population": 4333,
+  "medianIncomeUSD": 122292,
+  "medianAge": 37,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.8,
+   "property": 13.8,
+   "society": 3.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 205.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032900",
+  "name": "Steiner Ranch (tract 329)",
+  "centroid": {
+   "lat": 30.36107,
+   "lng": -97.83025
+  },
+  "population": 7904,
+  "medianIncomeUSD": 158372,
+  "medianAge": 42,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.9,
+   "property": 12.3,
+   "society": 0.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 64.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002451",
+  "name": "Southpark Meadows (tract 24.51)",
+  "centroid": {
+   "lat": 30.16329,
+   "lng": -97.77858
+  },
+  "population": 7077,
+  "medianIncomeUSD": 78026,
+  "medianAge": 31.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.1,
+   "property": 32.2,
+   "society": 6.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 128,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040500",
+  "name": "Wooten (tract 405)",
+  "centroid": {
+   "lat": 30.36011,
+   "lng": -97.72205
+  },
+  "population": 5953,
+  "medianIncomeUSD": 58088,
+  "medianAge": 33.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 16.5,
+   "property": 40.7,
+   "society": 8.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 236,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 52,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040800",
+  "name": "Wooten (tract 408)",
+  "centroid": {
+   "lat": 30.38103,
+   "lng": -97.70863
+  },
+  "population": 5136,
+  "medianIncomeUSD": 111463,
+  "medianAge": 34,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.5,
+   "property": 41.1,
+   "society": 5.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 372.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040100",
+  "name": "Wooten (tract 401)",
+  "centroid": {
+   "lat": 30.35716,
+   "lng": -97.71026
+  },
+  "population": 4362,
+  "medianIncomeUSD": 61202,
+  "medianAge": 34.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 34.2,
+   "property": 55.5,
+   "society": 31.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 251,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041800",
+  "name": "Domain / North Burnet (tract 418)",
+  "centroid": {
+   "lat": 30.39596,
+   "lng": -97.70137
+  },
+  "population": 3327,
+  "medianIncomeUSD": 84906,
+  "medianAge": 35,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.6,
+   "property": 24.6,
+   "society": 1.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 208.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 10,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041700",
+  "name": "Wooten (tract 417)",
+  "centroid": {
+   "lat": 30.38845,
+   "lng": -97.70012
+  },
+  "population": 2450,
+  "medianIncomeUSD": 123036,
+  "medianAge": 41.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6.9,
+   "property": 15.5,
+   "society": 2.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 258,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002443",
+  "name": "Garrison Park (tract 24.43)",
+  "centroid": {
+   "lat": 30.1992,
+   "lng": -97.77112
+  },
+  "population": 4175,
+  "medianIncomeUSD": 80536,
+  "medianAge": 32.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 25.9,
+   "property": 76.4,
+   "society": 25.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 116.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 26,
+   "bar": 3,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002500",
+  "name": "Jollyville (tract 25)",
+  "centroid": {
+   "lat": 30.41665,
+   "lng": -97.75524
+  },
+  "population": 5822,
+  "medianIncomeUSD": 102491,
+  "medianAge": 37.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 11.5,
+   "property": 25.1,
+   "society": 5.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 159.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 18,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002403",
+  "name": "Garrison Park (tract 24.03)",
+  "centroid": {
+   "lat": 30.21212,
+   "lng": -97.76223
+  },
+  "population": 2795,
+  "medianIncomeUSD": 86061,
+  "medianAge": 34,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 36.5,
+   "property": 105.2,
+   "society": 61.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 422.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 11,
+   "bar": 3,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002409",
+  "name": "South Manchaca (tract 24.09)",
+  "centroid": {
+   "lat": 30.20747,
+   "lng": -97.79355
+  },
+  "population": 3319,
+  "medianIncomeUSD": 101364,
+  "medianAge": 37.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.4,
+   "property": 19.9,
+   "society": 4.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 318.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 12,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043400",
+  "name": "St. Johns (tract 434)",
+  "centroid": {
+   "lat": 30.32628,
+   "lng": -97.70028
+  },
+  "population": 4650,
+  "medianIncomeUSD": 71524,
+  "medianAge": 32.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 32.7,
+   "property": 41.3,
+   "society": 17.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 136.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 12,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002437",
+  "name": "Southpark Meadows (tract 24.37)",
+  "centroid": {
+   "lat": 30.16441,
+   "lng": -97.79436
+  },
+  "population": 4979,
+  "medianIncomeUSD": 116142,
+  "medianAge": 33,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 30.5,
+   "property": 99.4,
+   "society": 17.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 173.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002441",
+  "name": "Southpark Meadows (tract 24.41)",
+  "centroid": {
+   "lat": 30.18207,
+   "lng": -97.768
+  },
+  "population": 5712,
+  "medianIncomeUSD": 79423,
+  "medianAge": 29.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 20.5,
+   "property": 34,
+   "society": 18
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 223.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453035000",
+  "name": "Steiner Ranch (tract 350)",
+  "centroid": {
+   "lat": 30.36881,
+   "lng": -97.87636
+  },
+  "population": 7727,
+  "medianIncomeUSD": 153554,
+  "medianAge": 36.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 0.9,
+   "property": 1.7,
+   "society": 0.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 21.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002448",
+  "name": "Dove Springs (tract 24.48)",
+  "centroid": {
+   "lat": 30.19201,
+   "lng": -97.71526
+  },
+  "population": 7773,
+  "medianIncomeUSD": 103623,
+  "medianAge": 36.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 30,
+   "property": 49,
+   "society": 14.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 412.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 4,
+   "restaurant": 29,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000309",
+  "name": "Mueller (tract 3.09)",
+  "centroid": {
+   "lat": 30.29806,
+   "lng": -97.70475
+  },
+  "population": 5784,
+  "medianIncomeUSD": 127770,
+  "medianAge": 32.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.1,
+   "property": 99.4,
+   "society": 10
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 346,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 4,
+   "restaurant": 50,
+   "bar": 3,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032600",
+  "name": "Jollyville (tract 326)",
+  "centroid": {
+   "lat": 30.4093,
+   "lng": -97.77855
+  },
+  "population": 5797,
+  "medianIncomeUSD": 225063,
+  "medianAge": 49.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 1.6,
+   "property": 4.3,
+   "society": 0.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 183.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002214",
+  "name": "Johnston Terrace (tract 22.14)",
+  "centroid": {
+   "lat": 30.27833,
+   "lng": -97.6544
+  },
+  "population": 3425,
+  "medianIncomeUSD": 85199,
+  "medianAge": 39.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.4,
+   "property": 23.9,
+   "society": 9.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 342.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 10,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002320",
+  "name": "Montopolis (tract 23.20)",
+  "centroid": {
+   "lat": 30.22195,
+   "lng": -97.69529
+  },
+  "population": 4273,
+  "medianIncomeUSD": 85170,
+  "medianAge": 26.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 53.8,
+   "property": 59,
+   "society": 13.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 164.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002327",
+  "name": "Montopolis (tract 23.27)",
+  "centroid": {
+   "lat": 30.24108,
+   "lng": -97.70395
+  },
+  "population": 5224,
+  "medianIncomeUSD": 60524,
+  "medianAge": 26.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13,
+   "property": 15.1,
+   "society": 7.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 123.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002325",
+  "name": "East Riverside (tract 23.25)",
+  "centroid": {
+   "lat": 30.23153,
+   "lng": -97.70649
+  },
+  "population": 3893,
+  "medianIncomeUSD": 62953,
+  "medianAge": 30.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 41.6,
+   "property": 46.8,
+   "society": 25.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 271,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 10,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043200",
+  "name": "Rundberg (tract 432)",
+  "centroid": {
+   "lat": 30.35065,
+   "lng": -97.70057
+  },
+  "population": 2913,
+  "medianIncomeUSD": 35357,
+  "medianAge": 31.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 41.9,
+   "property": 46.3,
+   "society": 30.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 233.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043300",
+  "name": "St. Johns (tract 433)",
+  "centroid": {
+   "lat": 30.33299,
+   "lng": -97.69558
+  },
+  "population": 4336,
+  "medianIncomeUSD": 47362,
+  "medianAge": 27.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.5,
+   "property": 28.8,
+   "society": 21.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 202.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 35,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034100",
+  "name": "Jollyville (tract 341)",
+  "centroid": {
+   "lat": 30.44444,
+   "lng": -97.73604
+  },
+  "population": 6193,
+  "medianIncomeUSD": 95795,
+  "medianAge": 31.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6,
+   "property": 16.6,
+   "society": 0.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 62.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 17,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002222",
+  "name": "Colony Park (tract 22.22)",
+  "centroid": {
+   "lat": 30.30049,
+   "lng": -97.63311
+  },
+  "population": 3736,
+  "medianIncomeUSD": 82121,
+  "medianAge": 31,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 35.1,
+   "property": 23,
+   "society": 6.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 321.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000308",
+  "name": "Mueller (tract 3.08)",
+  "centroid": {
+   "lat": 30.29606,
+   "lng": -97.6945
+  },
+  "population": 3291,
+  "medianIncomeUSD": 81293,
+  "medianAge": 36.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.2,
+   "property": 85.1,
+   "society": 2.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 333.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 11,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034600",
+  "name": "Anderson Mill (tract 346)",
+  "centroid": {
+   "lat": 30.41351,
+   "lng": -97.83461
+  },
+  "population": 4924,
+  "medianIncomeUSD": 69603,
+  "medianAge": 30.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 19.3,
+   "property": 24.8,
+   "society": 1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 42.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 14,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002321",
+  "name": "Montopolis (tract 23.21)",
+  "centroid": {
+   "lat": 30.23177,
+   "lng": -97.69405
+  },
+  "population": 3370,
+  "medianIncomeUSD": 73977,
+  "medianAge": 34.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 30.9,
+   "property": 66.8,
+   "society": 35.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 393.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002326",
+  "name": "Riverside (tract 23.26)",
+  "centroid": {
+   "lat": 30.24521,
+   "lng": -97.71204
+  },
+  "population": 885,
+  "medianIncomeUSD": 48519,
+  "medianAge": 26.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 39.5,
+   "property": 83.6,
+   "society": 16.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 283.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002111",
+  "name": "Govalle (tract 21.11)",
+  "centroid": {
+   "lat": 30.25725,
+   "lng": -97.686
+  },
+  "population": 5410,
+  "medianIncomeUSD": 91658,
+  "medianAge": 34.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 42.7,
+   "property": 104.8,
+   "society": 28.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 630.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 22,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002110",
+  "name": "Johnston Terrace (tract 21.10)",
+  "centroid": {
+   "lat": 30.27408,
+   "lng": -97.67728
+  },
+  "population": 3920,
+  "medianIncomeUSD": 123798,
+  "medianAge": 33.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 27.6,
+   "property": 33.7,
+   "society": 13.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 469.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002324",
+  "name": "Riverside (tract 23.24)",
+  "centroid": {
+   "lat": 30.23514,
+   "lng": -97.71885
+  },
+  "population": 1499,
+  "medianIncomeUSD": 48417,
+  "medianAge": 27.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 40.7,
+   "property": 52.7,
+   "society": 38
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 124.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453041200",
+  "name": "Domain / North Burnet (tract 412)",
+  "centroid": {
+   "lat": 30.40231,
+   "lng": -97.68304
+  },
+  "population": 3213,
+  "medianIncomeUSD": 86250,
+  "medianAge": 30.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 19,
+   "property": 53.2,
+   "society": 11.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 291,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 19,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002220",
+  "name": "Colony Park (tract 22.20)",
+  "centroid": {
+   "lat": 30.31786,
+   "lng": -97.63665
+  },
+  "population": 3519,
+  "medianIncomeUSD": 61802,
+  "medianAge": 26.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 33.5,
+   "property": 21,
+   "society": 4.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 139.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000206",
+  "name": "Brentwood (tract 2.06)",
+  "centroid": {
+   "lat": 30.32622,
+   "lng": -97.74343
+  },
+  "population": 3610,
+  "medianIncomeUSD": 92989,
+  "medianAge": 39.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13,
+   "property": 42.4,
+   "society": 3.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 324.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 30,
+   "bar": 4,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000305",
+  "name": "North Loop (tract 3.05)",
+  "centroid": {
+   "lat": 30.31497,
+   "lng": -97.72629
+  },
+  "population": 3123,
+  "medianIncomeUSD": 73649,
+  "medianAge": 36.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 10.9,
+   "property": 57.3,
+   "society": 14.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 455,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 6,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000205",
+  "name": "Brentwood (tract 2.05)",
+  "centroid": {
+   "lat": 30.32611,
+   "lng": -97.73431
+  },
+  "population": 4410,
+  "medianIncomeUSD": 77684,
+  "medianAge": 34.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 12,
+   "property": 48.8,
+   "society": 5.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 284.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 19,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000307",
+  "name": "Mueller (tract 3.07)",
+  "centroid": {
+   "lat": 30.29708,
+   "lng": -97.71257
+  },
+  "population": 2032,
+  "medianIncomeUSD": 103625,
+  "medianAge": 37.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 19.7,
+   "property": 47.7,
+   "society": 7.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 434.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001917",
+  "name": "Westlake (tract 19.17)",
+  "centroid": {
+   "lat": 30.27455,
+   "lng": -97.82887
+  },
+  "population": 4291,
+  "medianIncomeUSD": 216356,
+  "medianAge": 43.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 0.9,
+   "property": 51.3,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 73.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000605",
+  "name": "West Campus (tract 6.05)",
+  "centroid": {
+   "lat": 30.29299,
+   "lng": -97.74785
+  },
+  "population": 3518,
+  "medianIncomeUSD": null,
+  "medianAge": 21.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 11.4,
+   "property": 46,
+   "society": 4.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 208.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031200",
+  "name": "Oak Hill (tract 312)",
+  "centroid": {
+   "lat": 30.21872,
+   "lng": -97.85983
+  },
+  "population": 6548,
+  "medianIncomeUSD": 152470,
+  "medianAge": 49.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 3.5,
+   "property": 18.3,
+   "society": 1.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 293.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 28,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453045400",
+  "name": "Domain / North Burnet (tract 454)",
+  "centroid": {
+   "lat": 30.39189,
+   "lng": -97.72499
+  },
+  "population": 6786,
+  "medianIncomeUSD": 94009,
+  "medianAge": 30.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 27.9,
+   "property": 114.2,
+   "society": 10.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 120.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 8,
+   "restaurant": 119,
+   "bar": 7,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453045300",
+  "name": "Domain / North Burnet (tract 453)",
+  "centroid": {
+   "lat": 30.39958,
+   "lng": -97.71133
+  },
+  "population": 4122,
+  "medianIncomeUSD": 69833,
+  "medianAge": 29.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 20.1,
+   "property": 57.5,
+   "society": 3.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 107.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 31,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040400",
+  "name": "Wooten (tract 404)",
+  "centroid": {
+   "lat": 30.36668,
+   "lng": -97.7347
+  },
+  "population": 3536,
+  "medianIncomeUSD": 80285,
+  "medianAge": 39.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 20.4,
+   "property": 80.6,
+   "society": 7.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 324.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 7,
+   "restaurant": 55,
+   "bar": 6,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001920",
+  "name": "Oak Hill (tract 19.20)",
+  "centroid": {
+   "lat": 30.25576,
+   "lng": -97.88745
+  },
+  "population": 7419,
+  "medianIncomeUSD": 130712,
+  "medianAge": 34.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.4,
+   "property": 14.8,
+   "society": 0.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 153.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 22,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001310",
+  "name": "Bouldin (tract 13.10)",
+  "centroid": {
+   "lat": 30.25626,
+   "lng": -97.76259
+  },
+  "population": 3982,
+  "medianIncomeUSD": 106638,
+  "medianAge": 31.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22.9,
+   "property": 53.2,
+   "society": 5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 297.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 23,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001102",
+  "name": "Downtown (tract 11.02)",
+  "centroid": {
+   "lat": 30.26623,
+   "lng": -97.74758
+  },
+  "population": 3923,
+  "medianIncomeUSD": 183808,
+  "medianAge": 40.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 69.3,
+   "property": 112.7,
+   "society": 94.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 900.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 8,
+   "restaurant": 102,
+   "bar": 8,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033300",
+  "name": "Circle C (tract 333)",
+  "centroid": {
+   "lat": 30.16329,
+   "lng": -97.88359
+  },
+  "population": 9347,
+  "medianIncomeUSD": 227981,
+  "medianAge": 42.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 1.7,
+   "property": 3.9,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 94.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030900",
+  "name": "South Manchaca (tract 309)",
+  "centroid": {
+   "lat": 30.19572,
+   "lng": -97.81656
+  },
+  "population": 7212,
+  "medianIncomeUSD": 94398,
+  "medianAge": 40,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 11,
+   "property": 21.2,
+   "society": 3.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 281.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 11,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453045000",
+  "name": "Rundberg (tract 450)",
+  "centroid": {
+   "lat": 30.36723,
+   "lng": -97.63637
+  },
+  "population": 2406,
+  "medianIncomeUSD": 88316,
+  "medianAge": 33.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.9,
+   "property": 22.9,
+   "society": 1.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 235.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002006",
+  "name": "South Lamar (tract 20.06)",
+  "centroid": {
+   "lat": 30.23263,
+   "lng": -97.77805
+  },
+  "population": 2262,
+  "medianIncomeUSD": 72292,
+  "medianAge": 31.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 20.8,
+   "property": 38.5,
+   "society": 8.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 190.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002007",
+  "name": "South Lamar (tract 20.07)",
+  "centroid": {
+   "lat": 30.23712,
+   "lng": -97.78172
+  },
+  "population": 2187,
+  "medianIncomeUSD": 117727,
+  "medianAge": 32.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 16.9,
+   "property": 55.3,
+   "society": 6.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 364,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 7,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453034800",
+  "name": "Circle C (tract 348)",
+  "centroid": {
+   "lat": 30.20597,
+   "lng": -97.88117
+  },
+  "population": 4636,
+  "medianIncomeUSD": 140857,
+  "medianAge": 43,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4.3,
+   "property": 21.4,
+   "society": 1.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 229.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 12,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001912",
+  "name": "Westlake (tract 19.12)",
+  "centroid": {
+   "lat": 30.32607,
+   "lng": -97.82104
+  },
+  "population": 4401,
+  "medianIncomeUSD": 208931,
+  "medianAge": 49.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 4.8,
+   "property": 17.3,
+   "society": 0.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 60.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 15,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002109",
+  "name": "Johnston Terrace (tract 21.09)",
+  "centroid": {
+   "lat": 30.28143,
+   "lng": -97.69061
+  },
+  "population": 3725,
+  "medianIncomeUSD": 97500,
+  "medianAge": 35.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 37,
+   "property": 50.7,
+   "society": 34.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 594.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 11,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000500",
+  "name": "UT / North University (tract 5)",
+  "centroid": {
+   "lat": 30.29605,
+   "lng": -97.73411
+  },
+  "population": 4093,
+  "medianIncomeUSD": 55664,
+  "medianAge": 27.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8.3,
+   "property": 45,
+   "society": 5.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 456.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 12,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002439",
+  "name": "Onion Creek (tract 24.39)",
+  "centroid": {
+   "lat": 30.16292,
+   "lng": -97.75112
+  },
+  "population": 3065,
+  "medianIncomeUSD": 99605,
+  "medianAge": 35.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8.8,
+   "property": 11.4,
+   "society": 3.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 279,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 2,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453042100",
+  "name": "Wells Branch (tract 421)",
+  "centroid": {
+   "lat": 30.41804,
+   "lng": -97.68556
+  },
+  "population": 4619,
+  "medianIncomeUSD": 88262,
+  "medianAge": 36.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.2,
+   "property": 59.5,
+   "society": 6.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 220.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 52,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043900",
+  "name": "Wells Branch (tract 439)",
+  "centroid": {
+   "lat": 30.40716,
+   "lng": -97.65724
+  },
+  "population": 8677,
+  "medianIncomeUSD": 83542,
+  "medianAge": 31.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 20.4,
+   "property": 34.2,
+   "society": 4.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 144.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 36,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033500",
+  "name": "Circle C (tract 335)",
+  "centroid": {
+   "lat": 30.20463,
+   "lng": -97.84974
+  },
+  "population": 5391,
+  "medianIncomeUSD": 99738,
+  "medianAge": 41.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 5.4,
+   "property": 12.4,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 198.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002442",
+  "name": "Dove Springs (tract 24.42)",
+  "centroid": {
+   "lat": 30.17822,
+   "lng": -97.75523
+  },
+  "population": 3006,
+  "medianIncomeUSD": 103113,
+  "medianAge": 37,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22,
+   "property": 17,
+   "society": 15.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 361.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002219",
+  "name": "Manor area (tract 22.19)",
+  "centroid": {
+   "lat": 30.28451,
+   "lng": -97.53753
+  },
+  "population": 9163,
+  "medianIncomeUSD": 94750,
+  "medianAge": 35.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 6.7,
+   "property": 8.6,
+   "society": 1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 49.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001914",
+  "name": "Oak Hill (tract 19.14)",
+  "centroid": {
+   "lat": 30.25711,
+   "lng": -97.83917
+  },
+  "population": 6254,
+  "medianIncomeUSD": 130882,
+  "medianAge": 39.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.9,
+   "property": 14.6,
+   "society": 0.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 153.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 5,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002430",
+  "name": "Onion Creek (tract 24.30)",
+  "centroid": {
+   "lat": 30.17176,
+   "lng": -97.75488
+  },
+  "population": 2060,
+  "medianIncomeUSD": 84068,
+  "medianAge": 30.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 12.1,
+   "property": 12.1,
+   "society": 6.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 317.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 1,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000304",
+  "name": "Hyde Park (tract 3.04)",
+  "centroid": {
+   "lat": 30.30948,
+   "lng": -97.71693
+  },
+  "population": 2865,
+  "medianIncomeUSD": 95143,
+  "medianAge": 33.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 23,
+   "property": 44.7,
+   "society": 10.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 603.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 18,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002422",
+  "name": "Southpark Meadows (tract 24.22)",
+  "centroid": {
+   "lat": 30.1835,
+   "lng": -97.78461
+  },
+  "population": 8542,
+  "medianIncomeUSD": 91911,
+  "medianAge": 36,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 21.7,
+   "property": 52.7,
+   "society": 17.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 213.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 19,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002423",
+  "name": "Slaughter Lane (tract 24.23)",
+  "centroid": {
+   "lat": 30.1797,
+   "lng": -97.80616
+  },
+  "population": 5810,
+  "medianIncomeUSD": 128940,
+  "medianAge": 37.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 9,
+   "property": 13.3,
+   "society": 3.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 267.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002424",
+  "name": "South Manchaca (tract 24.24)",
+  "centroid": {
+   "lat": 30.19217,
+   "lng": -97.79923
+  },
+  "population": 3349,
+  "medianIncomeUSD": 68681,
+  "medianAge": 41.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 22.1,
+   "property": 32.8,
+   "society": 8.1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 334.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002432",
+  "name": "Onion Creek (tract 24.32)",
+  "centroid": {
+   "lat": 30.13525,
+   "lng": -97.71527
+  },
+  "population": 7537,
+  "medianIncomeUSD": 137106,
+  "medianAge": 33.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 3.1,
+   "property": 4.1,
+   "society": 2.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 258.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 4,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001915",
+  "name": "Oak Hill (tract 19.15)",
+  "centroid": {
+   "lat": 30.24056,
+   "lng": -97.83678
+  },
+  "population": 3210,
+  "medianIncomeUSD": 122688,
+  "medianAge": 35.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 19.3,
+   "property": 61.4,
+   "society": 4.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 221.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001923",
+  "name": "Zilker (tract 19.23)",
+  "centroid": {
+   "lat": 30.25642,
+   "lng": -97.77906
+  },
+  "population": 3222,
+  "medianIncomeUSD": 106012,
+  "medianAge": 39.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.4,
+   "property": 35.4,
+   "society": 6.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 388.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002410",
+  "name": "Garrison Park (tract 24.10)",
+  "centroid": {
+   "lat": 30.20575,
+   "lng": -97.78666
+  },
+  "population": 3400,
+  "medianIncomeUSD": 59154,
+  "medianAge": 35.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 40.6,
+   "property": 50.6,
+   "society": 21.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 391.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 11,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002411",
+  "name": "Dove Springs (tract 24.11)",
+  "centroid": {
+   "lat": 30.20523,
+   "lng": -97.74899
+  },
+  "population": 4435,
+  "medianIncomeUSD": 67500,
+  "medianAge": 41.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 41.3,
+   "property": 71,
+   "society": 35.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 345.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 20,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453033000",
+  "name": "Oak Hill (tract 330)",
+  "centroid": {
+   "lat": 30.24273,
+   "lng": -97.90138
+  },
+  "population": 6950,
+  "medianIncomeUSD": 89192,
+  "medianAge": 37.8,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 5.2,
+   "property": 14.2,
+   "society": 1.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 194,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 7,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001309",
+  "name": "Zilker (tract 13.09)",
+  "centroid": {
+   "lat": 30.2611,
+   "lng": -97.76431
+  },
+  "population": 2852,
+  "medianIncomeUSD": 151858,
+  "medianAge": 36.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 18.2,
+   "property": 36.5,
+   "society": 4.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 521.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002412",
+  "name": "Dove Springs (tract 24.12)",
+  "centroid": {
+   "lat": 30.18945,
+   "lng": -97.75158
+  },
+  "population": 4471,
+  "medianIncomeUSD": 97039,
+  "medianAge": 37.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 14.8,
+   "property": 15.7,
+   "society": 10.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 405.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 0,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002413",
+  "name": "Dove Springs (tract 24.13)",
+  "centroid": {
+   "lat": 30.19709,
+   "lng": -97.74033
+  },
+  "population": 3244,
+  "medianIncomeUSD": 42629,
+  "medianAge": 35.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 33.9,
+   "property": 32.4,
+   "society": 12
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 300.6,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 6,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002419",
+  "name": "Dove Springs (tract 24.19)",
+  "centroid": {
+   "lat": 30.19118,
+   "lng": -97.76073
+  },
+  "population": 4603,
+  "medianIncomeUSD": 49897,
+  "medianAge": 27.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 30.4,
+   "property": 47.6,
+   "society": 22.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 94.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030200",
+  "name": "Arboretum / Great Hills (tract 302)",
+  "centroid": {
+   "lat": 30.37279,
+   "lng": -97.74636
+  },
+  "population": 4821,
+  "medianIncomeUSD": 78556,
+  "medianAge": 38.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8.3,
+   "property": 18.5,
+   "society": 1
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 258.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032200",
+  "name": "Northwest Hills (tract 322)",
+  "centroid": {
+   "lat": 30.36295,
+   "lng": -97.75777
+  },
+  "population": 1925,
+  "medianIncomeUSD": 178313,
+  "medianAge": 49.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 3.6,
+   "property": 10.9,
+   "society": 0
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 337.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 11,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032300",
+  "name": "Allandale (tract 323)",
+  "centroid": {
+   "lat": 30.35771,
+   "lng": -97.74977
+  },
+  "population": 4433,
+  "medianIncomeUSD": 50678,
+  "medianAge": 31.5,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 8.6,
+   "property": 22.6,
+   "society": 0.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 78.3,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 8,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000608",
+  "name": "West Campus (tract 6.08)",
+  "centroid": {
+   "lat": 30.28498,
+   "lng": -97.7433
+  },
+  "population": 4962,
+  "medianIncomeUSD": 21571,
+  "medianAge": 20.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.7,
+   "property": 28.6,
+   "society": 2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 85.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 3,
+   "restaurant": 29,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000606",
+  "name": "West Campus (tract 6.06)",
+  "centroid": {
+   "lat": 30.29072,
+   "lng": -97.74387
+  },
+  "population": 3761,
+  "medianIncomeUSD": 18286,
+  "medianAge": 21.6,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 14.9,
+   "property": 46.5,
+   "society": 2.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 167,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 4,
+   "restaurant": 37,
+   "bar": 2,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030700",
+  "name": "Northwest Hills (tract 307)",
+  "centroid": {
+   "lat": 30.3494,
+   "lng": -97.7811
+  },
+  "population": 4094,
+  "medianIncomeUSD": 189688,
+  "medianAge": 52.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 2.7,
+   "property": 11,
+   "society": 0.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 322.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 5,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453032000",
+  "name": "Oak Hill (tract 320)",
+  "centroid": {
+   "lat": 30.23045,
+   "lng": -97.84415
+  },
+  "population": 6081,
+  "medianIncomeUSD": 91383,
+  "medianAge": 35.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 9.7,
+   "property": 26.6,
+   "society": 1.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 145.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 18,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043500",
+  "name": "Rundberg (tract 435)",
+  "centroid": {
+   "lat": 30.36213,
+   "lng": -97.65902
+  },
+  "population": 10154,
+  "medianIncomeUSD": 87813,
+  "medianAge": 34.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 17.2,
+   "property": 27.3,
+   "society": 2.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 169.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 10,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453000607",
+  "name": "West Campus (tract 6.07)",
+  "centroid": {
+   "lat": 30.28582,
+   "lng": -97.74943
+  },
+  "population": 2784,
+  "medianIncomeUSD": 27177,
+  "medianAge": 21.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.6,
+   "property": 79.4,
+   "society": 4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 311.1,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453001101",
+  "name": "Downtown (tract 11.01)",
+  "centroid": {
+   "lat": 30.27113,
+   "lng": -97.74243
+  },
+  "population": 1623,
+  "medianIncomeUSD": 103272,
+  "medianAge": 38.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 502.2,
+   "property": 606.3,
+   "society": 705.5
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 1783.7,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 6,
+   "restaurant": 98,
+   "bar": 12,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453040300",
+  "name": "St. Johns (tract 403)",
+  "centroid": {
+   "lat": 30.34509,
+   "lng": -97.68746
+  },
+  "population": 5883,
+  "medianIncomeUSD": 55564,
+  "medianAge": 32.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 26.7,
+   "property": 57.5,
+   "society": 15.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 163.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 22,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453043600",
+  "name": "Coronado Hills (tract 436)",
+  "centroid": {
+   "lat": 30.33787,
+   "lng": -97.66225
+  },
+  "population": 4764,
+  "medianIncomeUSD": 89133,
+  "medianAge": 29.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 29,
+   "property": 41.6,
+   "society": 26.9
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 402.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 24,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031800",
+  "name": "Slaughter Lane (tract 318)",
+  "centroid": {
+   "lat": 30.18083,
+   "lng": -97.82449
+  },
+  "population": 4489,
+  "medianIncomeUSD": 96897,
+  "medianAge": 38.2,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 21.2,
+   "property": 45,
+   "society": 5.6
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 288,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 13,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031700",
+  "name": "Slaughter Lane (tract 317)",
+  "centroid": {
+   "lat": 30.18608,
+   "lng": -97.83818
+  },
+  "population": 4870,
+  "medianIncomeUSD": 105076,
+  "medianAge": 36.9,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.6,
+   "property": 17.7,
+   "society": 2.3
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 183.8,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 2,
+   "restaurant": 14,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453031000",
+  "name": "South Manchaca (tract 310)",
+  "centroid": {
+   "lat": 30.20276,
+   "lng": -97.82932
+  },
+  "population": 4394,
+  "medianIncomeUSD": 105000,
+  "medianAge": 42.1,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 13.7,
+   "property": 21.2,
+   "society": 2.7
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 325.9,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 9,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002323",
+  "name": "South Congress (tract 23.23)",
+  "centroid": {
+   "lat": 30.23238,
+   "lng": -97.75024
+  },
+  "population": 4614,
+  "medianIncomeUSD": 83839,
+  "medianAge": 28,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 15.2,
+   "property": 29.9,
+   "society": 13
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 158.2,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 10,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002322",
+  "name": "South Congress (tract 23.22)",
+  "centroid": {
+   "lat": 30.22304,
+   "lng": -97.7557
+  },
+  "population": 2481,
+  "medianIncomeUSD": 83266,
+  "medianAge": 28.3,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 33.9,
+   "property": 116.9,
+   "society": 23.4
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 141.5,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 1,
+   "restaurant": 17,
+   "bar": 1,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453030600",
+  "name": "Allandale (tract 306)",
+  "centroid": {
+   "lat": 30.34821,
+   "lng": -97.76098
+  },
+  "population": 5950,
+  "medianIncomeUSD": 105345,
+  "medianAge": 38.4,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 7.6,
+   "property": 24.2,
+   "society": 1.2
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 276,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 17,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ },
+ {
+  "areaId": "48453002438",
+  "name": "Slaughter Lane (tract 24.38)",
+  "centroid": {
+   "lat": 30.16206,
+   "lng": -97.81266
+  },
+  "population": 7103,
+  "medianIncomeUSD": 85230,
+  "medianAge": 30.7,
+  "daytimeWorkers": null,
+  "populationGrowthPct": null,
+  "crimePer1k": {
+   "persons": 14.8,
+   "property": 17,
+   "society": 2.8
+  },
+  "closures12mo": null,
+  "openings12mo": null,
+  "complaints311Per1k": 196.4,
+  "transitStops": null,
+  "competitorCounts": {
+   "cafe": 0,
+   "restaurant": 3,
+   "bar": 0,
+   "food_truck": 0
+  },
+  "avgRentPerSqftUSD": 28.89
+ }
+]

@@ -21,10 +21,11 @@ function adjust(w: Weights, p: BusinessProfile): Weights {
   const mul = (f: Factor, by: number) => {
     if (out[f] !== undefined) out[f] = out[f]! * by;
   };
-  if (p.hours === "late_night") { mul("safety", 1.8); mul("daytime_workers", 0.5); }
+  if (p.hours === "late_night") { mul("safety", 1.4); mul("daytime_workers", 0.5); }
   if (p.hours === "evening") mul("safety", 1.3);
   if (p.customers.includes("office_workers")) mul("daytime_workers", 1.5);
-  if (p.customers.includes("students")) mul("foot_traffic_estimate", 1.3);
+  // Students walk to places near campus and nightlife; tract size (residents) matters less.
+  if (p.customers.includes("students")) { mul("foot_traffic_estimate", 2); mul("residents", 0.5); }
   if (p.customers.includes("families")) { mul("residents", 1.4); mul("parking", 1.3); }
   if (p.customers.includes("tourists")) mul("foot_traffic_estimate", 1.4);
   if (p.customers.includes("residents")) mul("residents", 1.4);

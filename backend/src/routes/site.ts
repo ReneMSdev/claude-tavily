@@ -1,20 +1,25 @@
-// Owner: A (Data). See docs/PLAN.md §3 and §5.
-import { Router } from "express";
+// Owner: A (Data). See docs/PLAN.md §3 and §5. Site report logic lives in src/data/*.
+import { type Request, Router } from "express";
 import type { CandidateSite } from "../../../shared/types.js";
 import { HttpError, handle, requireQuery } from "../lib/http.js";
-import { notImplemented } from "../mock.js";
 import { loadCandidateSites } from "../scoring/data.js";
+import { getSite } from "../data/site.js";
+import { getHistory } from "../data/history.js";
+import { getArea } from "../data/area.js";
+import { getCompetition } from "../data/competition.js";
 
 export const siteRouter = Router();
 
+const json = (fn: (req: Request) => Promise<unknown>) => handle(async (req, res) => res.json(await fn(req)));
+
 // GET /api/site?address=&type=  → Site
-siteRouter.get("/site", notImplemented("GET /api/site"));
+siteRouter.get("/site", json(getSite));
 // GET /api/site/history?address=  → SiteHistory
-siteRouter.get("/site/history", notImplemented("GET /api/site/history"));
+siteRouter.get("/site/history", json(getHistory));
 // GET /api/site/area?address=  → AreaContext
-siteRouter.get("/site/area", notImplemented("GET /api/site/area"));
+siteRouter.get("/site/area", json(getArea));
 // GET /api/site/competition?address=&type=  → SiteCompetition
-siteRouter.get("/site/competition", notImplemented("GET /api/site/competition"));
+siteRouter.get("/site/competition", json(getCompetition));
 
 // GET /api/site/candidates/counts  → { [areaId]: number }
 // How many candidate addresses each tract has (from data/candidate-sites.json).
