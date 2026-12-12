@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layered site map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111;text-underline-offset:2px}a:hover{color:#000}
+button:focus-visible,input:focus-visible{outline:3px solid #111;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111; background: #fff; font-size: 16px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px clamp(16px, 3vw, 40px); border-bottom: 1px solid #ddd">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 20px">Austin site check</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.05; flex: 1 1 300px">Where should my restaurant go?</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<label for="sqft" style="font-size: 13px; color: #555">Space needed (sq ft)</label>
+<input id="sqft" type="number" min="400" max="6000" step="100" value="{{sqft}}" onChange="{{onSqft}}" style="font: inherit; width: 120px; padding: 8px 10px; border: 2px solid #111; border-radius: 10px; min-height: 44px; box-sizing: border-box">
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<label for="maxrent" style="font-size: 13px; color: #555">Max rent ($ a month)</label>
+<input id="maxrent" type="number" min="1000" max="30000" step="250" value="{{maxRent}}" onChange="{{onMaxRent}}" style="font: inherit; width: 140px; padding: 8px 10px; border: 2px solid #111; border-radius: 10px; min-height: 44px; box-sizing: border-box">
+</div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside style="flex: 1 1 300px; max-width: 100%; padding: 20px clamp(16px, 2vw, 28px); border-right: 1px solid #ddd; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Layers</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.active}}" style="font: inherit; font-size: 14px; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 1px solid #111; cursor: pointer; background: {{p.bg}}; color: {{p.ink}}">{{p.name}}</button>
+</sc-for>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="5">
+<li style="border-top: 1px solid #ddd; padding: 12px 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px">
+<input type="checkbox" id="{{l.id}}" checked="{{l.on}}" onChange="{{l.toggle}}" style="width: 20px; height: 20px; accent-color: #111; flex: none">
+<label for="{{l.id}}" style="flex: 1; font-weight: 600; line-height: 1.3">{{l.name}}<span style="display: block; font-weight: 400; font-size: 13px; color: #555">{{l.hint}}</span></label>
+<button type="button" onClick="{{l.solo}}" aria-pressed="{{l.soloOn}}" style="font: inherit; font-size: 13px; padding: 6px 10px; min-height: 36px; border-radius: 8px; border: 1px solid #111; cursor: pointer; background: {{l.soloBg}}; color: {{l.soloInk}}; flex: none">{{l.soloLabel}}</button>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center">
+<input type="range" min="0" max="100" step="5" value="{{l.w}}" onChange="{{l.onWeight}}" disabled="{{l.off}}" aria-label="{{l.aria}}" style="width: 100%; accent-color: #111; min-height: 32px">
+<strong style="text-align: right; font-size: 15px">{{l.share}}</strong>
+</div>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 0; font-size: 13px; color: #555">The percentage is each layer's share of the score. The code does the scoring; Claude only explains it.</p>
+</aside>
+
+<main style="flex: 3 1 560px; padding: 20px clamp(16px, 2vw, 28px); background: #b8f5d0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">{{mapTitle}}</h2>
+<button type="button" onClick="{{showCombined}}" style="font: inherit; font-size: 14px; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 1px solid #111; background: #fff; cursor: pointer">Show combined score</button>
+</div>
+<div style="background: #fff; border-radius: 16px; padding: 14px">
+<div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px" role="img" aria-label="Schematic map of Austin shaded by the selected layers. The ranked list beside it gives the same results as text.">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="260">
+<div title="{{c.tip}}" style="aspect-ratio: 1; border-radius: 3px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{c.isTop}}" hint-placeholder-val="{{ false }}">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid #111; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{c.num}}</span>
+</sc-if>
+<sc-if value="{{c.pin}}" hint-placeholder-val="{{ false }}">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #ff6f59; border: 2px solid #111"></span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; align-items: center">
+<span style="display: flex; align-items: center; gap: 4px">{{legendLow}}
+<sc-for list="{{shades}}" as="s" hint-placeholder-count="5"><span style="width: 20px; height: 14px; border-radius: 3px; background: {{s}}; border: 1px solid #0f4a35"></span></sc-for>
+{{legendHigh}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 14px; border-radius: 3px; border: 1px solid #555; background: repeating-linear-gradient(45deg, #bbb 0 3px, #fff 3px 7px)"></span>Over budget: above {{capText}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff6f59; border: 2px solid #111"></span>8+ restaurants within ½ mile</span>
+</div>
+<div style="font-size: 13px; color: #333">Schematic grid with sample values. The build shades real Austin census tracts on Leaflet + OpenStreetMap.</div>
+</main>
+
+<aside style="flex: 1 1 320px; max-width: 100%; padding: 20px clamp(16px, 2vw, 28px); display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Best 3 spots</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{top}}" as="t" hint-placeholder-count="3">
+<li style="border-top: 3px solid #111; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center">
+<span style="width: 28px; height: 28px; border-radius: 50%; border: 3px solid #111; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{t.rank}}</span>
+<strong style="font-size: 17px">{{t.name}}</strong>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">{{t.score}}</span>
+</div>
+<div style="font-size: 14px; line-height: 1.45">{{t.rentText}}<br>{{t.trafficText}}<br>{{t.compText}}</div>
+<sc-for list="{{t.bars}}" as="b" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; gap: 8px; align-items: center; font-size: 13px">
+<span>{{b.label}}</span>
+<div style="height: 10px; background: #eee; border-radius: 3px"><div style="height: 100%; width: {{b.pct}}; background: #111; border-radius: 3px"></div></div>
+<span style="text-align: right">{{b.v}}</span>
+</div>
+</sc-for>
+</li>
+</sc-for>
+</ol>
+<div style="background: #111; color: #fff; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; color: #b8f5d0">The trade-off</div>
+<div style="font-size: 15px">{{tradeoff}}</div>
+<div style="font-size: 13px; color: #ccc">{{why}}</div>
+</div>
+<a href="Main.dc.html" style="align-self: flex-start; background: #111; color: #fff; font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Open site report for #1 ›</a>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  grid() {
+    if (this._g) return this._g;
+    const C = 20, R = 13;
+    const regions = [['Downtown', 9, 7], ['East Austin', 13, 7], ['S Lamar', 6, 10], ['S Congress', 9, 11], ['West Campus', 7, 4], ['North Loop', 9, 1], ['Mueller', 14, 3], ['Riverside', 13, 10], ['Zilker', 4, 8], ['Hyde Park', 8, 2]];
+    const nz = (c, r, k) => { const x = Math.sin(c * 12.9898 + r * 78.233 + k * 3.1) * 43758.5453; return x - Math.floor(x); };
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    const near = (c, r, n) => { const g = regions.find((x) => x[0] === n); return (c - g[1]) ** 2 + (r - g[2]) ** 2; };
+    const cells = [];
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const dx = (c - 9.5) / 10, dy = (r - 6) / 6.5;
+      const inside = dx * dx + dy * dy < 0.86 + 0.14 * Math.sin(c * 1.3 + r * 0.8);
+      let best = regions[0], bd = 1e9;
+      for (const g of regions) { const d = (c - g[1]) ** 2 + (r - g[2]) ** 2; if (d < bd) { bd = d; best = g; } }
+      const dd = near(c, r, 'Downtown');
+      const rent = Math.round(cl(18 + 30 * Math.exp(-dd / 30) + 5 * Math.exp(-near(c, r, 'S Congress') / 6) + 6 * (nz(c, r, 1) - 0.5), 16, 52));
+      const traffic = Math.round(cl(22 + 65 * Math.exp(-dd / 25) + 28 * Math.exp(-near(c, r, 'West Campus') / 6) + 18 * Math.exp(-near(c, r, 'S Congress') / 5) + 14 * (nz(c, r, 2) - 0.5), 0, 100));
+      const comp = Math.round(cl(traffic / 10 + 4 * (nz(c, r, 3) - 0.5), 0, 12));
+      const workers = Math.round(cl(12 + 80 * Math.exp(-dd / 18) + 22 * Math.exp(-near(c, r, 'Mueller') / 6), 0, 100));
+      const parking = Math.round(cl(100 - traffic * 0.8 + 16 * (nz(c, r, 4) - 0.5), 0, 100));
+      cells.push({ c, r, inside, region: best[0], rent, traffic, comp, workers, parking,
+        g: { rent: cl((48 - rent) / 30 * 100, 0, 100), traffic, comp: 100 - comp / 12 * 100, workers, parking } });
+    }
+    return (this._g = cells);
+  }
+  renderVals() {
+    const s = Object.assign({ w: { rent: 35, traffic: 35, comp: 30, workers: 0, parking: 0 }, on: { rent: true, traffic: true, comp: true, workers: false, parking: false }, view: 'combined', sqft: 1800, maxRent: 5000 }, this.state || {});
+    const defs = [
+      ['rent', 'Rent per sq ft', 'Broker reports · lower is better', 'Rent'],
+      ['traffic', 'Foot traffic', 'Estimate from workers, transit, car counts', 'Traffic'],
+      ['comp', 'Competitors', 'Restaurants within ½ mile · Google Places · fewer is better', 'Competition'],
+      ['workers', 'Daytime workers', 'Census LODES', 'Workers'],
+      ['parking', 'Parking', 'Austin parking zones and meters', 'Parking']
+    ];
+    const active = defs.filter(([k]) => s.on[k] && s.w[k] > 0);
+    const total = active.reduce((a, [k]) => a + s.w[k], 0) || 1;
+    const cap = s.maxRent * 12 / Math.max(1, s.sqft);
+    const shades = ['#effcf3', '#c9f3da', '#86d9ad', '#2f8f66', '#0f4a35'];
+    const monthly = (c) => Math.round(c.rent * s.sqft / 12 / 50) * 50;
+    const fmt = (n) => '$' + n.toLocaleString('en-US');
+    const cells = this.grid().map((c) => {
+      const score = Math.round(active.reduce((a, [k]) => a + s.w[k] * c.g[k], 0) / total);
+      return Object.assign({}, c, { score, over: c.rent > cap });
+    });
+    const byRegion = {};
+    cells.filter((c) => c.inside && !c.over).forEach((c) => { if (!byRegion[c.region] || byRegion[c.region].score < c.score) byRegion[c.region] = c; });
+    const top = Object.values(byRegion).sort((a, b) => b.score - a.score).slice(0, 3);
+    const topKey = {}; top.forEach((t, i) => { topKey[t.c + ',' + t.r] = i + 1; });
+    const showPins = s.on.comp;
+    const outCells = cells.map((c) => {
+      const v = s.view === 'combined' ? c.score : c.g[s.view];
+      const num = topKey[c.c + ',' + c.r] || '';
+      const bg = !c.inside ? 'transparent' : c.over ? 'repeating-linear-gradient(45deg, #bbb 0 3px, #fff 3px 7px)' : shades[Math.min(4, Math.floor(v / 20))];
+      return { bg, isTop: !!num, num, pin: c.inside && !num && showPins && c.comp >= 8,
+        tip: c.inside ? c.region + ' · $' + c.rent + '/sq ft · foot traffic ' + c.traffic + ' · ' + c.comp + ' competitors · fit ' + c.score : '' };
+    });
+    const set = (patch) => this.setState(patch);
+    const layers = defs.map(([k, name, hint, short]) => ({
+      id: 'layer-' + k, name, hint, on: !!s.on[k], off: !s.on[k], w: s.w[k], aria: name + ' weight',
+      share: s.on[k] && s.w[k] > 0 ? Math.round(s.w[k] / total * 100) + '%' : '0%',
+      toggle: () => set({ on: Object.assign({}, s.on, { [k]: !s.on[k] }) }),
+      onWeight: (e) => set({ w: Object.assign({}, s.w, { [k]: +e.target.value }) }),
+      solo: () => set({ view: s.view === k ? 'combined' : k }),
+      soloOn: s.view === k, soloLabel: s.view === k ? 'Viewing' : 'View alone',
+      soloBg: s.view === k ? '#111' : '#fff', soloInk: s.view === k ? '#fff' : '#111'
+    }));
+    const P = [['Balanced', { rent: 35, traffic: 35, comp: 30 }], ['Cheapest space', { rent: 70, traffic: 15, comp: 15 }], ['Most traffic', { rent: 15, traffic: 70, comp: 15 }], ['Least competition', { rent: 15, traffic: 20, comp: 65 }]];
+    const presets = P.map(([name, w]) => {
+      const act = s.on.rent && s.on.traffic && s.on.comp && !s.on.workers && !s.on.parking && ['rent', 'traffic', 'comp'].every((k) => s.w[k] === w[k]);
+      return { name, active: act, bg: act ? '#111' : '#fff', ink: act ? '#fff' : '#111',
+        pick: () => set({ w: Object.assign({}, s.w, w, { workers: 0, parking: 0 }), on: { rent: true, traffic: true, comp: true, workers: false, parking: false }, view: 'combined' }) };
+    });
+    const topOut = top.map((t, i) => ({
+      rank: i + 1, name: t.region, score: t.score,
+      rentText: '$' + t.rent + '/sq ft a year · about ' + fmt(monthly(t)) + ' a month',
+      trafficText: 'Foot traffic ' + t.traffic + ' of 100 (estimate)',
+      compText: t.comp + ' restaurants within ½ mile',
+      bars: active.map(([k, , , short]) => ({ label: short, pct: Math.round(t.g[k]) + '%', v: Math.round(t.g[k]) }))
+    }));
+    let tradeoff = 'No spot fits this budget. Raise the max rent or use less space.', why = '';
+    if (top.length) {
+      const a = top[0];
+      const cheap = top.slice().sort((x, y) => monthly(x) - monthly(y))[0];
+      if (cheap === a) tradeoff = a.region + ' ranks first and is also the cheapest of the three, at about ' + fmt(monthly(a)) + ' a month.';
+      else {
+        const dt = a.traffic - cheap.traffic, dc = a.comp - cheap.comp;
+        tradeoff = a.region + ' costs about ' + fmt(monthly(a) - monthly(cheap)) + ' more a month than ' + cheap.region + ', for ' + (dt >= 0 ? dt + ' points more' : -dt + ' points less') + ' foot traffic and ' + (dc === 0 ? 'the same number of competitors.' : Math.abs(dc) + (dc > 0 ? ' more' : ' fewer') + (Math.abs(dc) === 1 ? ' competitor.' : ' competitors.'));
+      }
+      const lead = active.map(([k, n]) => [n.toLowerCase(), s.w[k] * a.g[k]]).sort((x, y) => y[1] - x[1]).slice(0, 2).map((x) => x[0]);
+      why = lead.length ? a.region + ' leads mainly on ' + lead.join(' and ') + '.' : '';
+    }
+    const viewName = (defs.find((d) => d[0] === s.view) || [])[1];
+    return {
+      sqft: s.sqft, maxRent: s.maxRent,
+      onSqft: (e) => set({ sqft: +e.target.value || 0 }),
+      onMaxRent: (e) => set({ maxRent: +e.target.value || 0 }),
+      presets, layers, cells: outCells, shades, top: topOut, tradeoff, why,
+      capText: '$' + Math.round(cap) + '/sq ft a year',
+      mapTitle: s.view === 'combined' ? 'Combined fit for a ' + s.sqft.toLocaleString('en-US') + ' sq ft restaurant' : 'One layer: ' + viewName,
+      legendLow: s.view === 'combined' ? 'Fit: low' : 'Worse', legendHigh: s.view === 'combined' ? 'high' : 'better',
+      showCombined: () => set({ view: 'combined' })
+    };
+  }
+}
+</script>
+</body>
+</html>
