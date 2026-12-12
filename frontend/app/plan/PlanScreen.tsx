@@ -13,7 +13,15 @@ import { appHref } from "@/lib/profile-url";
 const AGENCY = { city: "City", county: "County", state: "State", federal: "Federal" } as const;
 const AGENCY_ICON = { city: "🏛", county: "⚖", state: "★", federal: "🦅" } as const;
 
-export default function PlanScreen({ profile, address }: { profile: BusinessProfile | null; address: string | null }) {
+export default function PlanScreen({
+  profile,
+  address,
+  notes,
+}: {
+  profile: BusinessProfile | null;
+  address: string | null;
+  notes: string[];
+}) {
   const plan = useApi<Plan>(profile ? "/api/plan" : null, profile ? { profile, ...(address ? { address } : {}) } : undefined);
   const [checklist, setChecklist] = useState(false);
 
@@ -37,7 +45,7 @@ export default function PlanScreen({ profile, address }: { profile: BusinessProf
 
   return (
     <div className="app">
-      <AppHeader current={4} profile={profile} address={address} />
+      <AppHeader current={4} profile={profile} address={address} notes={notes} />
 
       <section className="band mint">
         <div className="wrap stack" style={{ gap: 24 }}>
@@ -138,7 +146,7 @@ export default function PlanScreen({ profile, address }: { profile: BusinessProf
             {plan.status === "ok" ? plan.data.disclaimer : "Check fees and requirements with the city before you apply."}
           </strong>
           {address && (
-            <Link href={appHref("/site", profile, address)} className="no-print">
+            <Link href={appHref("/site", profile, address, notes)} className="no-print">
               ‹ Back to the site report
             </Link>
           )}

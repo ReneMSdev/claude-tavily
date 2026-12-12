@@ -116,7 +116,13 @@ areasRouter.post(
 
     const body: AreasResponse = {
       top: recommendations,
-      scores: scored.map(({ area, fit }) => ({ areaId: area.areaId, total: fit.total })),
+      scores: scored.map(({ area, fit }) => ({
+        areaId: area.areaId,
+        total: fit.total,
+        name: area.name,
+        centroid: area.centroid,
+        factors: Object.fromEntries(fit.factors.map((f) => [f.factor, f.score])),
+      })),
       cityAverage: cityAverage(areas),
     };
     if (sample) res.setHeader("X-Sample-Data", "area-features");

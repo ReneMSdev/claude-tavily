@@ -2,101 +2,177 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useState } from "react";
-import { CircleMarker, GeoJSON, MapContainer, Marker, TileLayer, Tooltip } from "react-leaflet";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { GeoJSON, MapContainer, Marker, TileLayer, Tooltip, useMap } from "react-leaflet";
 import type { Feature, FeatureCollection } from "geojson";
-import type { AreaRecommendation } from "../../shared/types";
+import type { AreaScore } from "../../shared/types";
+import { LAYERS, shadeFor, type LayerState, viewValue } from "@/lib/layers";
 
-/** Single-hue sequential scale, light to dark (from the mockups). */
-export const SHADES = ["#effcf3", "#d2f7e0", "#7fd6a8", "#2f8f66", "#0f4a35"];
-export const shadeFor = (score: number) => SHADES[Math.min(4, Math.max(0, Math.floor(score / 20)))];
+const AUSTIN: [number, number] = [30.29, -97.74];
 
-const AUSTIN: [number, number] = [30.2672, -97.7431];
+const geoidOf = (f: Feature | undefined) => String(f?.properties?.GEOID ?? "");
+
+export interface RankedArea {
+  rank: number;
+  score: AreaScore;
+  value: number;
+}
 
 /**
- * Austin map: tracts shaded by fit score (when frontend/public/austin-tracts.geojson
- * exists) plus numbered markers for the top areas. Browser only (Leaflet reads window).
+ * Full-size Austin map. Census tracts shaded by the current view (combined fit or
+ * one layer), numbered markers for the top areas, hover and select like a listings map.
+ * Browser only (Leaflet reads window).
  */
 export default function AreasMap({
-  top,
   scores,
-  onTractsMissing,
+  layerState,
+  ranked,
+  hoverId,
+  selectedId,
+  onHover,
+  onSelect,
 }: {
-  top: AreaRecommendation[];
-  scores: { areaId: string; total: number }[];
-  onTractsMissing?: (missing: boolean) => void;
+  scores: AreaScore[];
+  layerState: LayerState;
+  ranked: RankedArea[];
+  hoverId: string | null;
+  selectedId: string | null;
+  onHover: (id: string | null) => void;
+  onSelect: (id: string | null) => void;
 }) {
   const [tracts, setTracts] = useState<FeatureCollection | null>(null);
+  const [tractsError, setTractsError] = useState(false);
+  const geoRef = useRef<L.GeoJSON | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     fetch("/austin-tracts.geojson")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((g: FeatureCollection) => {
-        if (cancelled) return;
-        setTracts(g);
-        onTractsMissing?.(false);
-      })
-      .catch(() => !cancelled && onTractsMissing?.(true));
+      .then((g: FeatureCollection) => !cancelled && setTracts(g))
+      .catch(() => !cancelled && setTractsError(true));
     return () => {
       cancelled = true;
     };
-  }, [onTractsMissing]);
+  }, []);
 
-  const scoreById = new Map(scores.map((s) => [s.areaId, s.total]));
-  const geoidOf = (f: Feature) => String(f.properties?.GEOID ?? f.properties?.geoid ?? "");
+  const byId = useMemo(() => new Map(scores.map((s) => [s.areaId, s])), [scores]);
+
+  // Latest values for Leaflet event handlers, which are bound once.
+  const live = useRef({ byId, layerState, onHover, onSelect });
+  live.current = { byId, layerState, onHover, onSelect };
+
+  const styleFor = (f: Feature | undefined): L.PathOptions => {
+    const id = geoidOf(f);
+    const s = byId.get(id);
+    const v = s ? viewValue(s, layerState) : null;
+    const emphasized = id === hoverId || id === selectedId;
+    return {
+      color: emphasized ? "#111" : v === null ? "#9aa5a0" : "#0f4a35",
+      weight: emphasized ? 3 : v === null ? 0.6 : 0.8,
+      fillColor: v === null ? "#ffffff" : shadeFor(v),
+      fillOpacity: v === null ? 0.15 : 0.72,
+      dashArray: v === null ? "2 3" : undefined,
+    };
+  };
+
+  // Restyle in place when the view, weights or highlight change.
+  useEffect(() => {
+    geoRef.current?.setStyle((f) => styleFor(f as Feature));
+    if (hoverId || selectedId) {
+      geoRef.current?.eachLayer((l) => {
+        const id = geoidOf((l as L.Polygon).feature as Feature);
+        if (id === hoverId || id === selectedId) (l as L.Polygon).bringToFront();
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layerState, hoverId, selectedId, byId]);
+
+  const tooltipHtml = (id: string, name: string) => {
+    const { byId: m, layerState: st } = live.current;
+    const s = m.get(id);
+    if (!s) return `<strong>${name}</strong><br><span>No data for this area yet</span>`;
+    const v = viewValue(s, st);
+    const label = st.view === "combined" ? "Fit" : LAYERS[st.view].label;
+    return `<strong>${s.name ?? name}</strong><br>${label}: <strong>${v ?? "no data"}</strong>${v !== null ? "/100" : ""}`;
+  };
 
   return (
-    <MapContainer center={AUSTIN} zoom={11} scrollWheelZoom={false} style={{ height: "100%", width: "100%" }}>
+    <MapContainer center={AUSTIN} zoom={11} scrollWheelZoom style={{ height: "100%", width: "100%" }} zoomControl={false}>
+      <ZoomControl />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {tracts && (
         <GeoJSON
-          key={scores.map((s) => s.total).join(",")}
+          ref={geoRef}
           data={tracts}
-          style={(f) => {
-            const s = f ? scoreById.get(geoidOf(f)) : undefined;
-            return {
-              color: "#0f4a35",
-              weight: 0.5,
-              fillColor: s === undefined ? "#ffffff" : shadeFor(s),
-              fillOpacity: s === undefined ? 0.1 : 0.65,
-            };
-          }}
+          style={(f) => styleFor(f)}
           onEachFeature={(f, layer) => {
-            const s = scoreById.get(geoidOf(f));
-            layer.bindTooltip(`Tract ${geoidOf(f)}: ${s === undefined ? "no score" : `fit ${s}`}`);
+            const id = geoidOf(f);
+            const name = String(f.properties?.name ?? id);
+            layer.bindTooltip(() => tooltipHtml(id, name), { sticky: true, className: "tract-tip" });
+            layer.on({
+              mouseover: () => live.current.onHover(live.current.byId.has(id) ? id : null),
+              mouseout: () => live.current.onHover(null),
+              click: () => live.current.onSelect(live.current.byId.has(id) ? id : null),
+            });
           }}
         />
       )}
-      {/* Without tract shapes, show each top area as a shaded circle at its centroid. */}
-      {!tracts &&
-        top.map((t) => (
-          <CircleMarker
-            key={`c-${t.area.areaId}`}
-            center={[t.area.centroid.lat, t.area.centroid.lng]}
-            radius={28}
-            pathOptions={{ color: "#0f4a35", weight: 1, fillColor: shadeFor(t.fit.total), fillOpacity: 0.7 }}
-          />
-        ))}
-      {top.map((t) => (
-        <Marker
-          key={t.area.areaId}
-          position={[t.area.centroid.lat, t.area.centroid.lng]}
-          icon={L.divIcon({
-            className: "map-marker",
-            html: String(t.rank),
-            iconSize: [32, 32],
-          })}
-          alt={`${t.rank}. ${t.area.name}`}
-        >
-          <Tooltip>
-            {t.rank}. {t.area.name}: fit {t.fit.total}
-          </Tooltip>
-        </Marker>
-      ))}
+      {ranked.map((r) =>
+        r.score.centroid ? (
+          <Marker
+            key={r.score.areaId}
+            position={[r.score.centroid.lat, r.score.centroid.lng]}
+            icon={L.divIcon({
+              className: `map-marker ${r.score.areaId === hoverId || r.score.areaId === selectedId ? "on" : ""}`,
+              html: `<span>${r.rank}</span><b>${r.value}</b>`,
+              iconSize: [58, 30],
+              iconAnchor: [29, 15],
+            })}
+            eventHandlers={{
+              click: () => onSelect(r.score.areaId),
+              mouseover: () => onHover(r.score.areaId),
+              mouseout: () => onHover(null),
+            }}
+            alt={`${r.rank}. ${r.score.name ?? r.score.areaId}, score ${r.value}`}
+            zIndexOffset={1000 - r.rank}
+          >
+            <Tooltip direction="top" offset={[0, -14]}>
+              {r.rank}. {r.score.name}
+            </Tooltip>
+          </Marker>
+        ) : null,
+      )}
+      <FlyTo target={selectedId ? byId.get(selectedId)?.centroid : undefined} />
+      {tractsError && <div className="map-overlay-note">Area shapes didn&apos;t load. Showing top areas only.</div>}
     </MapContainer>
   );
 }
+
+function ZoomControl() {
+  const map = useMap();
+  useEffect(() => {
+    const c = L.control.zoom({ position: "topright" });
+    c.addTo(map);
+    return () => {
+      c.remove();
+    };
+  }, [map]);
+  return null;
+}
+
+/** Pans to the selected area. */
+function FlyTo({ target }: { target?: { lat: number; lng: number } }) {
+  const map = useMap();
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    if (!target) return;
+    const z = Math.max(map.getZoom(), 12);
+    if (reduce) map.setView([target.lat, target.lng], z);
+    else map.flyTo([target.lat, target.lng], z, { duration: 0.6 });
+  }, [target, map, reduce]);
+  return null;
+}
+
