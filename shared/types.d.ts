@@ -193,6 +193,20 @@ export interface AreaRecommendation {
   candidateSites: CandidateSite[];
 }
 
+/** One tract's score for the map. */
+export interface AreaScore {
+  areaId: string;
+  total: number;
+  /** Optional, for map tooltips and the list of re-ranked areas. */
+  name?: string;
+  centroid?: LatLng;
+  /**
+   * Optional: each factor's 0–100 score for this tract (same scoring as `fit.factors`),
+   * so the map can turn layers on and off and re-weight them without another request.
+   */
+  factors?: Partial<Record<Factor, number>>;
+}
+
 /** POST /api/areas */
 export interface AreasRequest {
   profile: BusinessProfile;
@@ -201,7 +215,7 @@ export interface AreasRequest {
 export interface AreasResponse {
   top: AreaRecommendation[];
   /** Every tract's total score, used to color the map. */
-  scores: { areaId: string; total: number }[];
+  scores: AreaScore[];
   /** City-wide averages, so the UI can say "vs. city average". */
   cityAverage: Pick<
     AreaFeatures,
