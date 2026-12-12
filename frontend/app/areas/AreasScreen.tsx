@@ -2,13 +2,14 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
-import type { AreaRecommendation, AreasResponse, BusinessProfile, Factor } from "../../../shared/types";
+import type { AreaRecommendation, AreaScore, AreasResponse, BusinessProfile, CandidateSite, Factor } from "../../../shared/types";
 import AppHeader from "@/components/AppHeader";
 import type { RankedArea } from "@/components/AreasMap";
 import { Note } from "@/components/Section";
 import SourceBadge from "@/components/SourceBadge";
-import { useApi } from "@/lib/api";
+import { useApi, type ApiState } from "@/lib/api";
 import { BUSINESS_TYPES } from "@/lib/format";
 import { LAYERS, SHADES, combinedScore, shares, viewValue, type LayerState } from "@/lib/layers";
 import { appHref } from "@/lib/profile-url";
@@ -89,7 +90,8 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
   const [st, setSt] = useState<LayerState>(defaults);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true);
+  // Layers start folded away on small screens so the map gets the room.
+  const [panelOpen, setPanelOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 1000);
   const hasFactors = data.scores.some((s) => s.factors);
 
   const ranked: RankedArea[] = useMemo(
@@ -108,6 +110,15 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
   const onHover = useCallback((id: string | null) => setHoverId(id), []);
   const onSelect = useCallback((id: string | null) => setSelectedId(id), []);
   const selected = selectedId ? data.scores.find((s) => s.areaId === selectedId) : undefined;
+  const router = useRouter();
+  const counts = useApi<Record<string, number>>("/api/site/candidates/counts");
+  const siteCounts = counts.status === "ok" ? counts.data : {};
+  const sites = useApi<CandidateSite[]>(selectedId ? `/api/site/candidates?area=${selectedId}` : null);
+  const [hoverSite, setHoverSite] = useState<string | null>(null);
+  const pickSite = useCallback(
+    (site: CandidateSite) => router.push(appHref("/site", profile, site.address, notes)),
+    [router, profile, notes],
+  );
 
   const label = profile.businessLabel || BUSINESS_TYPES[profile.businessType].toLowerCase();
   const viewLabel = st.view === "combined" ? "Combined fit" : LAYERS[st.view].label;
@@ -214,6 +225,11 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
             selectedId={selectedId}
             onHover={onHover}
             onSelect={onSelect}
+            siteCounts={siteCounts}
+            sites={selectedId && sites.status === "ok" ? sites.data : []}
+            hoverSite={hoverSite}
+            onHoverSite={setHoverSite}
+            onPickSite={pickSite}
           />
         </div>
         <div className="map-legend" aria-hidden="true">
@@ -234,14 +250,17 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
             </button>
           )}
         </div>
-        {selected && (
+        {selectedId && (
           <AreaPopup
+            areaId={selectedId}
             score={selected}
-            rec={recById.get(selected.areaId)}
+            rec={recById.get(selectedId)}
             st={st}
             layers={layers}
-            profile={profile}
-            notes={notes}
+            sites={sites}
+            hoverSite={hoverSite}
+            onHoverSite={setHoverSite}
+            onPickSite={pickSite}
             onClose={() => setSelectedId(null)}
           />
         )}
@@ -253,7 +272,7 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
           <h1 style={{ fontSize: 22 }}>Best areas for your {label}</h1>
           <p className="small muted" style={{ margin: 0 }}>
             {ranked.length} of {data.scores.length} scored areas
-            {changed ? " · re-ranked by your layers" : ""}
+            {changed ? " · re-ranked by your layers" : ""}. Click an area to see addresses you can check.
           </p>
         </div>
         {ranked.length === 0 ? (
@@ -270,8 +289,7 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
                 active={r.score.areaId === hoverId || r.score.areaId === selectedId}
                 onHover={onHover}
                 onSelect={onSelect}
-                profile={profile}
-                notes={notes}
+                siteCount={siteCounts[r.score.areaId] ?? 0}
               />
             ))}
           </ol>
@@ -314,8 +332,7 @@ function ResultCard({
   active,
   onHover,
   onSelect,
-  profile,
-  notes,
+  siteCount,
 }: {
   r: RankedArea;
   rec: AreaRecommendation | undefined;
@@ -324,11 +341,9 @@ function ResultCard({
   active: boolean;
   onHover: (id: string | null) => void;
   onSelect: (id: string | null) => void;
-  profile: BusinessProfile;
-  notes: string[];
+  siteCount: number;
 }) {
   const id = r.score.areaId;
-  const site = rec?.candidateSites[0];
   return (
     <li
       className={`result-card ${active ? "active" : ""}`}
@@ -349,75 +364,123 @@ function ResultCard({
       </button>
       <LayerBars s={r.score} st={st} layers={layers} />
       {rec?.fit.summary && <p className="small" style={{ margin: 0 }}>{rec.fit.summary}</p>}
-      {site ? (
-        <Link className="small" href={appHref("/site", profile, site.address, notes)}>
-          Check {site.address} ›
-        </Link>
+      {siteCount > 0 ? (
+        <button type="button" className="btn btn-small secondary" onClick={() => onSelect(id)}>
+          <span aria-hidden="true">📍 </span>
+          {siteCount} address{siteCount === 1 ? "" : "es"} to check ›
+        </button>
       ) : (
-        <span className="tiny muted">No specific sites listed yet.</span>
+        <span className="tiny muted">No recently vacated storefronts found here.</span>
       )}
     </li>
   );
 }
 
 function AreaPopup({
+  areaId,
   score,
   rec,
   st,
   layers,
-  profile,
-  notes,
+  sites,
+  hoverSite,
+  onHoverSite,
+  onPickSite,
   onClose,
 }: {
-  score: RankedArea["score"];
+  areaId: string;
+  score: AreaScore | undefined;
   rec: AreaRecommendation | undefined;
   st: LayerState;
   layers: Factor[];
-  profile: BusinessProfile;
-  notes: string[];
+  sites: ApiState<CandidateSite[]> & { retry: () => void };
+  hoverSite: string | null;
+  onHoverSite: (address: string | null) => void;
+  onPickSite: (site: CandidateSite) => void;
   onClose: () => void;
 }) {
-  const v = viewValue(score, st);
+  const v = score ? viewValue(score, st) : null;
+  const month = (iso?: string) =>
+    iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "recently";
   return (
-    <div className="area-popup" role="dialog" aria-label={`${score.name ?? score.areaId} details`}>
+    <div className="area-popup" role="dialog" aria-label={`${score?.name ?? `Tract ${areaId}`}: addresses and details`}>
       <div className="row between" style={{ gap: 8, alignItems: "flex-start" }}>
         <div>
-          <strong style={{ fontSize: 18 }}>{score.name ?? `Tract ${score.areaId}`}</strong>
-          <div className="tiny muted">Census tract {score.areaId}</div>
+          <strong style={{ fontSize: 18 }}>{score?.name ?? `Census tract ${areaId.slice(5)}`}</strong>
+          <div className="tiny muted">Census tract {areaId}</div>
         </div>
         <button type="button" className="close-btn" aria-label="Close" onClick={onClose}>
           ×
         </button>
       </div>
-      <div className="row" style={{ gap: 8, alignItems: "baseline" }}>
-        <span className="area-score">{v ?? "—"}</span>
-        <span className="small muted">{st.view === "combined" ? "combined fit" : LAYERS[st.view].label}</span>
+
+      <div className="stack" style={{ gap: 6 }}>
+        <h3 style={{ fontSize: 16 }}>Pick an address to check</h3>
+        {sites.status === "loading" && <p className="small muted" style={{ margin: 0 }}>Loading addresses…</p>}
+        {sites.status === "error" && (
+          <div className="error-box">
+            <p className="small">Couldn&apos;t load addresses: {sites.error}</p>
+            <button type="button" className="btn btn-small" onClick={sites.retry}>
+              Retry
+            </button>
+          </div>
+        )}
+        {sites.status === "ok" &&
+          (sites.data.length === 0 ? (
+            <Note>No recently vacated storefronts found in this area.</Note>
+          ) : (
+            <>
+              <ul className="site-picks">
+                {sites.data.map((site) => (
+                  <li key={site.address}>
+                    <button
+                      type="button"
+                      className={`site-pick ${hoverSite === site.address ? "on" : ""}`}
+                      onClick={() => onPickSite(site)}
+                      onMouseEnter={() => onHoverSite(site.address)}
+                      onMouseLeave={() => onHoverSite(null)}
+                      onFocus={() => onHoverSite(site.address)}
+                      onBlur={() => onHoverSite(null)}
+                    >
+                      <span className="site-pick-addr">{site.address.replace(/, Austin, TX.*$/, "")}</span>
+                      <span className="tiny muted">
+                        Was {site.lastBusiness} · closed {month(site.vacatedOn)}
+                      </span>
+                      <span className="site-pick-go" aria-hidden="true">
+                        Check ›
+                      </span>
+                    </button>
+                    <SourceBadge sources={site.source} />
+                  </li>
+                ))}
+              </ul>
+              <p className="tiny muted" style={{ margin: 0 }}>
+                Storefronts where a business closed recently and no other business has opened since, from Texas sales tax
+                records. Not confirmed for lease.
+              </p>
+            </>
+          ))}
       </div>
-      <LayerBars s={score} st={st} layers={layers} max={11} />
-      {rec && (
-        <ul className="factor-list">
-          {rec.fit.factors.slice(0, 3).map((f) => (
-            <li key={f.factor}>
-              {f.label}: {f.rawValue}
-              <SourceBadge sources={f.sources} />
-            </li>
-          ))}
-        </ul>
+
+      {score && (
+        <details className="popup-details">
+          <summary>
+            {st.view === "combined" ? "Fit" : LAYERS[st.view].label}: <strong>{v ?? "—"}</strong> · see all layers
+          </summary>
+          <LayerBars s={score} st={st} layers={layers} max={11} />
+          {rec && (
+            <ul className="factor-list">
+              {rec.fit.factors.slice(0, 3).map((f) => (
+                <li key={f.factor}>
+                  {f.label}: {f.rawValue}
+                  <SourceBadge sources={f.sources} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
       )}
-      {rec?.candidateSites.length ? (
-        <ul className="sites-list">
-          {rec.candidateSites.map((s) => (
-            <li key={s.address}>
-              <Link href={appHref("/site", profile, s.address, notes)}>{s.address}</Link>{" "}
-              <span className="muted">{s.reason === "recently_vacated" ? "recently vacated" : "for lease"}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="tiny muted" style={{ margin: 0 }}>
-          No specific sites listed for this area yet.
-        </p>
-      )}
+      {!score && <p className="tiny muted" style={{ margin: 0 }}>No score for this area yet.</p>}
     </div>
   );
 }

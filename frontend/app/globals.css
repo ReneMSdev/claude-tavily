@@ -290,7 +290,8 @@ a { color: inherit; text-decoration: none; }
 .one-box .textarea { flex: 1 1 480px; }
 
 /* ── Screen 2: full-screen map (listings-map style) ── */
-.map-app { display: flex; flex-direction: column; height: 100vh; min-height: 560px; }
+.map-app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.map-app .app-header, .map-app .profile-bar { flex: none; }
 .map-page { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(280px, 340px); }
 .map-status { grid-column: 1 / -1; padding: 32px var(--pad); }
 .map-loading { width: 100%; height: 100%; background: #e8efe9; }
@@ -336,11 +337,27 @@ a { color: inherit; text-decoration: none; }
 .tract-tip { font-family: var(--font-inter), sans-serif; font-size: 13px; }
 
 @media (max-width: 1000px) {
-  .map-app { height: auto; }
   .map-page { display: flex; flex-direction: column; }
-  .layers-panel, .layers-panel.closed { width: auto; border-right: 0; border-bottom: 1px solid var(--line); max-height: none; }
-  .map-main { height: 62vh; min-height: 360px; }
-  .results-panel { border-left: 0; overflow: visible; }
+  .layers-panel, .layers-panel.closed { width: auto; border-right: 0; border-bottom: 1px solid var(--line); flex: none; max-height: 34%; }
+  .map-main { flex: 1 1 50%; min-height: 220px; }
+  .results-panel { border-left: 0; border-top: 1px solid var(--line); flex: 1 1 30%; min-height: 0; }
+  .map-app .app-header { padding-top: 10px; padding-bottom: 10px; }
 }
 
+
 .app .leaflet-interactive:focus { outline: none; }
+
+/* Address picks in the area popup */
+.site-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.site-picks li { display: flex; align-items: flex-start; gap: 4px; }
+.site-pick { flex: 1; font: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid #bbb; border-radius: 10px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; color: var(--ink); }
+.site-pick:hover, .site-pick.on { border-color: var(--ink); background: #f6fff9; }
+.site-pick-addr { font-weight: 600; font-size: 15px; }
+.site-pick .tiny { grid-column: 1; }
+.site-pick-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; font-size: 13px; }
+.popup-details summary { cursor: pointer; font-size: 14px; min-height: 32px; display: flex; align-items: center; gap: 4px; }
+.popup-details[open] { display: flex; flex-direction: column; gap: 8px; }
+
+/* The map screen never scrolls as a page; only its side panels do. */
+html:has(.map-app), body:has(.map-app) { overflow: hidden; height: 100%; }
+.layers-panel, .results-panel, .map-page { position: relative; }

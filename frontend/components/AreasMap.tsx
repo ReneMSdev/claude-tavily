@@ -3,12 +3,17 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GeoJSON, MapContainer, Marker, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { CircleMarker, GeoJSON, MapContainer, Marker, TileLayer, Tooltip, useMap } from "react-leaflet";
 import type { Feature, FeatureCollection } from "geojson";
-import type { AreaScore } from "../../shared/types";
+import type { AreaScore, CandidateSite } from "../../shared/types";
 import { LAYERS, shadeFor, type LayerState, viewValue } from "@/lib/layers";
 
 const AUSTIN: [number, number] = [30.29, -97.74];
+/** Travis County plus a margin. The map can't be panned outside it. */
+const TRAVIS_BOUNDS: [[number, number], [number, number]] = [
+  [29.98, -98.25],
+  [30.66, -97.3],
+];
 
 const geoidOf = (f: Feature | undefined) => String(f?.properties?.GEOID ?? "");
 
@@ -31,6 +36,11 @@ export default function AreasMap({
   selectedId,
   onHover,
   onSelect,
+  siteCounts,
+  sites,
+  hoverSite,
+  onHoverSite,
+  onPickSite,
 }: {
   scores: AreaScore[];
   layerState: LayerState;
@@ -39,6 +49,13 @@ export default function AreasMap({
   selectedId: string | null;
   onHover: (id: string | null) => void;
   onSelect: (id: string | null) => void;
+  /** Candidate addresses per tract, so tracts without a score can still be opened. */
+  siteCounts: Record<string, number>;
+  /** Addresses in the selected tract, shown as pins. */
+  sites: CandidateSite[];
+  hoverSite: string | null;
+  onHoverSite: (address: string | null) => void;
+  onPickSite: (site: CandidateSite) => void;
 }) {
   const [tracts, setTracts] = useState<FeatureCollection | null>(null);
   const [tractsError, setTractsError] = useState(false);
@@ -58,8 +75,9 @@ export default function AreasMap({
   const byId = useMemo(() => new Map(scores.map((s) => [s.areaId, s])), [scores]);
 
   // Latest values for Leaflet event handlers, which are bound once.
-  const live = useRef({ byId, layerState, onHover, onSelect });
-  live.current = { byId, layerState, onHover, onSelect };
+  const live = useRef({ byId, layerState, onHover, onSelect, siteCounts });
+  live.current = { byId, layerState, onHover, onSelect, siteCounts };
+  const openable = (id: string) => live.current.byId.has(id) || (live.current.siteCounts[id] ?? 0) > 0;
 
   const styleFor = (f: Feature | undefined): L.PathOptions => {
     const id = geoidOf(f);
@@ -88,16 +106,28 @@ export default function AreasMap({
   }, [layerState, hoverId, selectedId, byId]);
 
   const tooltipHtml = (id: string, name: string) => {
-    const { byId: m, layerState: st } = live.current;
+    const { byId: m, layerState: st, siteCounts: counts } = live.current;
     const s = m.get(id);
-    if (!s) return `<strong>${name}</strong><br><span>No data for this area yet</span>`;
+    const n = counts[id] ?? 0;
+    const addr = n ? `<br>${n} address${n === 1 ? "" : "es"} to check · click to see` : "";
+    if (!s) return `<strong>${name}</strong><br><span>No score yet</span>${addr}`;
     const v = viewValue(s, st);
     const label = st.view === "combined" ? "Fit" : LAYERS[st.view].label;
-    return `<strong>${s.name ?? name}</strong><br>${label}: <strong>${v ?? "no data"}</strong>${v !== null ? "/100" : ""}`;
+    return `<strong>${s.name ?? name}</strong><br>${label}: <strong>${v ?? "no data"}</strong>${v !== null ? "/100" : ""}${addr}`;
   };
 
   return (
-    <MapContainer center={AUSTIN} zoom={11} scrollWheelZoom style={{ height: "100%", width: "100%" }} zoomControl={false}>
+    <MapContainer
+      center={AUSTIN}
+      zoom={11}
+      minZoom={10}
+      maxZoom={17}
+      maxBounds={TRAVIS_BOUNDS}
+      maxBoundsViscosity={1}
+      scrollWheelZoom
+      style={{ height: "100%", width: "100%" }}
+      zoomControl={false}
+    >
       <ZoomControl />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -113,9 +143,9 @@ export default function AreasMap({
             const name = String(f.properties?.name ?? id);
             layer.bindTooltip(() => tooltipHtml(id, name), { sticky: true, className: "tract-tip" });
             layer.on({
-              mouseover: () => live.current.onHover(live.current.byId.has(id) ? id : null),
+              mouseover: () => live.current.onHover(openable(id) ? id : null),
               mouseout: () => live.current.onHover(null),
-              click: () => live.current.onSelect(live.current.byId.has(id) ? id : null),
+              click: () => live.current.onSelect(openable(id) ? id : null),
             });
           }}
         />
@@ -145,7 +175,33 @@ export default function AreasMap({
           </Marker>
         ) : null,
       )}
-      <FlyTo target={selectedId ? byId.get(selectedId)?.centroid : undefined} />
+      {sites.map((site) => {
+        const on = site.address === hoverSite;
+        return (
+          <CircleMarker
+            key={site.address}
+            center={[site.location.lat, site.location.lng]}
+            radius={on ? 10 : 7}
+            pathOptions={{ color: "#111", weight: 2, fillColor: on ? "#ffffff" : "#ff6f59", fillOpacity: 1 }}
+            eventHandlers={{
+              click: () => onPickSite(site),
+              mouseover: () => onHoverSite(site.address),
+              mouseout: () => onHoverSite(null),
+            }}
+          >
+            <Tooltip direction="top" offset={[0, -8]}>
+              <strong>{site.address.split(",")[0]}</strong>
+              <br />
+              Was {site.lastBusiness} · click to check
+            </Tooltip>
+          </CircleMarker>
+        );
+      })}
+      <FitSelection
+        key={selectedId ?? "none"}
+        sites={sites}
+        centroid={selectedId ? byId.get(selectedId)?.centroid : undefined}
+      />
       {tractsError && <div className="map-overlay-note">Area shapes didn&apos;t load. Showing top areas only.</div>}
     </MapContainer>
   );
@@ -156,23 +212,34 @@ function ZoomControl() {
   useEffect(() => {
     const c = L.control.zoom({ position: "topright" });
     c.addTo(map);
+    // Hover tooltips can get stranded when the map moves under the cursor; clear them.
+    const clear = () => map.eachLayer((l) => (l as L.Layer & { closeTooltip?: () => void }).closeTooltip?.());
+    map.on("movestart", clear);
     return () => {
       c.remove();
+      map.off("movestart", clear);
     };
   }, [map]);
   return null;
 }
 
-/** Pans to the selected area. */
-function FlyTo({ target }: { target?: { lat: number; lng: number } }) {
+/**
+ * Brings the selected area into view: fits its address pins into the part of the
+ * map not covered by the details popup (top-left), or pans to its center.
+ */
+function FitSelection({ sites, centroid }: { sites: CandidateSite[]; centroid?: { lat: number; lng: number } }) {
   const map = useMap();
   const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const sitesKey = sites.map((s) => s.address).join("|");
   useEffect(() => {
-    if (!target) return;
-    const z = Math.max(map.getZoom(), 12);
-    if (reduce) map.setView([target.lat, target.lng], z);
-    else map.flyTo([target.lat, target.lng], z, { duration: 0.6 });
-  }, [target, map, reduce]);
+    const popupW = Math.min(360, map.getSize().x * 0.6);
+    const opts = { paddingTopLeft: L.point(popupW + 24, 40), paddingBottomRight: L.point(24, 70), maxZoom: 15, animate: !reduce };
+    if (sites.length) {
+      map.fitBounds(L.latLngBounds(sites.map((s) => [s.location.lat, s.location.lng] as [number, number])).pad(0.1), opts);
+    } else if (centroid) {
+      map.fitBounds(L.latLng(centroid.lat, centroid.lng).toBounds(1500), opts);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sitesKey, centroid?.lat, centroid?.lng, map]);
   return null;
 }
-
