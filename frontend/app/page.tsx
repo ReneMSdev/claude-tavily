@@ -1,12 +1,7 @@
-import Logo from "@/components/Logo";
-import SearchBar from "@/components/SearchBar";
+import { decodeProfile } from "@/lib/profile-url";
+import DescribeScreen from "./DescribeScreen";
 
-export default function Home() {
-  return (
-    <main className="home">
-      <Logo size="large" />
-      <SearchBar autoFocus />
-      <p className="home-hint">Results from the live web via Tavily</p>
-    </main>
-  );
+export default async function Home({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  const { p } = await searchParams;
+  return <DescribeScreen initialProfile={decodeProfile(p)} />;
 }
