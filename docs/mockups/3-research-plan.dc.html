@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch it research</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111;text-underline-offset:2px}a:hover{color:#000}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111; background: #fff; font-size: 16px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px clamp(16px, 4vw, 56px); border-bottom: 1px solid #ddd">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 20px">Austin site check</div>
+<ol style="display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 14px">
+<li style="padding: 6px 12px; border-radius: 999px; color: #555">1 Describe</li>
+<li style="padding: 6px 12px; border-radius: 999px; color: #555">2 Where</li>
+<li style="padding: 6px 12px; border-radius: 999px; color: #555">3 Site</li>
+<li style="padding: 6px 12px; border-radius: 999px; background: #111; color: #fff; font-weight: 600" aria-current="step">4 Plan</li>
+</ol>
+<div style="font-size: 14px; color: #555">Demo option 3 of 3</div>
+</header>
+
+<section style="background: #b8f5d0; padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 520px">
+<div style="font-size: 15px; font-weight: 600">Opening plan</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05">A bar at 1722 S Congress Ave</h1>
+</div>
+<div style="flex: 0 1 320px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><strong>9 of 12 checks</strong><span>23 sources read</span></div>
+<div style="height: 12px; background: #fff; border-radius: 999px"><div style="width: 75%; height: 100%; background: #111; border-radius: 999px"></div></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 340px; background: #111; color: #fff; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Live research</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.35">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b8f5d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12l5 5L20 7"></path></svg>
+</sc-if>
+<sc-if value="{{s.active}}" hint-placeholder-val="{{ false }}">
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid #b8f5d0; border-right-color: #111; box-sizing: border-box" role="img" aria-label="Working"></span>
+</sc-if>
+<sc-if value="{{s.queued}}" hint-placeholder-val="{{ false }}">
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px dashed #999; box-sizing: border-box" role="img" aria-label="Waiting"></span>
+</sc-if>
+<span style="color: {{s.color}}">{{s.text}}<span style="display: block; font-size: 13px; color: #bbb">{{s.src}}</span></span>
+</li>
+</sc-for>
+</ul>
+</div>
+
+<div style="flex: 2 1 600px; background: #fff; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Permit roadmap</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; color: #555">{{p.name}}</div>
+<sc-for list="{{p.items}}" as="i" hint-placeholder-count="2">
+<div style="border: 1px solid #bbb; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.35">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: {{i.badgeBg}}; color: {{i.badgeInk}}; border: 1px solid #111">{{i.agency}}</span>
+<strong style="font-size: 15px">{{i.title}}</strong>
+<sc-if value="{{i.because}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #333">Because: {{i.because}}</span></sc-if>
+<span style="font-size: 13px; color: {{i.statusInk}}">{{i.status}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px">
+<div style="border-top: 3px solid #111; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Startup costs</h2>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 30px">$85k – $140k</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #555"><th style="padding: 6px 8px 6px 0; font-weight: 500">Line</th><th style="padding: 6px 8px; font-weight: 500">Range</th><th style="padding: 6px 0 6px 8px; font-weight: 500">Basis</th></tr></thead>
+<tbody>
+<sc-for list="{{costs}}" as="c" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #ddd"><td style="padding: 8px 8px 8px 0">{{c.line}}</td><td style="padding: 8px; white-space: nowrap; font-weight: 600">{{c.range}}</td><td style="padding: 8px 0 8px 8px">{{c.basis}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="font-size: 14px">Monthly running cost: <strong>$14k – $19k</strong></div>
+</div>
+
+<div style="border-top: 3px solid #111; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Timeline</h2>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 30px">14 – 22 weeks</span>
+</div>
+<sc-for list="{{timeline}}" as="t" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px">
+<span>{{t.label}}</span>
+<div style="position: relative; height: 22px; background: #f2f2f2; border-radius: 4px"><div style="position: absolute; left: {{t.left}}; width: {{t.width}}; top: 0; bottom: 0; background: {{t.bg}}; border: 1px solid #111; border-radius: 4px; box-sizing: border-box"></div></div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #555"><span>Week 0</span><span><span style="display: inline-block; width: 12px; height: 12px; background: #ff6f59; border: 1px solid #111; vertical-align: -1px"></span> Critical path: TABC permit</span><span>Week 22</span></div>
+</div>
+
+<div style="grid-column: 1 / -1; background: #111; color: #fff; border-radius: 16px; padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px; color: #b8f5d0">How to win</div>
+<div style="flex: 1 1 420px; font-size: 17px">Serve food after midnight: most bars within ½ mile stop serving food by 10pm.</div>
+<a href="https://www.google.com/maps" style="color: #fff; font-size: 14px">Source: Google Places hours</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 clamp(16px, 4vw, 56px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div style="font-weight: 600">Check fees and requirements with the city before you apply.</div>
+<div style="font-size: 13px; color: #555">Sample costs and timeline from the PLAN.md mockups. Steps show live while Tavily reads city, county and state pages.</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const steps = [
+      ['Looked up zoning for 1722 S Congress Ave', 'City of Austin open data', 'd'],
+      ['Checked the 300 ft rule against nearby schools and churches', 'TABC rules + school locations', 'd'],
+      ['Read TABC mixed beverage permit steps', 'tabc.texas.gov', 'd'],
+      ['Read the city building permit fee schedule', 'austintexas.gov', 'd'],
+      ['Read the sales tax permit page', 'comptroller.texas.gov', 'd'],
+      ['Reading food establishment permit rules', 'austintexas.gov', 'a'],
+      ['Estimate costs from rent and broker reports', 'data/rent.json', 'q'],
+      ['Write tips from competitor hours', 'Google Places', 'q']
+    ].map(([text, src, k]) => ({ text, src, done: k === 'd', active: k === 'a', queued: k === 'q', color: k === 'q' ? '#bbb' : '#fff' }));
+    const badge = { City: ['#111', '#fff'], County: ['#fff', '#111'], State: ['#b8f5d0', '#111'] };
+    const item = (agency, title, status, because) => ({
+      agency, title, because: because || '', status,
+      badgeBg: badge[agency][0], badgeInk: badge[agency][1],
+      statusInk: status.startsWith('Researching') ? '#111' : '#555'
+    });
+    const phases = [
+      { name: 'Phase 1', items: [item('State', 'Sales tax permit', 'Found · 1 source'), item('County', 'Assumed name (DBA)', 'Found · 1 source')] },
+      { name: 'Phase 2', items: [item('City', 'Building permit and certificate of occupancy', 'Found · 3 sources'), item('State', 'TABC mixed beverage permit', 'Found · 2 sources', 'alcohol sales')] },
+      { name: 'Phase 3', items: [item('City', 'Food establishment permit', 'Researching…'), item('City', 'Outdoor music permit', 'Found · 1 source', 'live music')] },
+      { name: 'Phase 4', items: [item('City', 'Final inspection', 'Found · 1 source')] }
+    ];
+    const costs = [
+      { line: 'Build-out and equipment', range: '$55k – $95k', basis: 'Estimate' },
+      { line: 'Deposit and first month of rent', range: '$16k – $22k', basis: 'Broker rent data' },
+      { line: 'Opening stock and staff training', range: '$9k – $15k', basis: 'Estimate' },
+      { line: 'Permits and licenses', range: '$5k – $8k', basis: 'City and state fee pages' }
+    ];
+    const W = 22, pct = (n) => (n / W * 100).toFixed(1) + '%';
+    const timeline = [
+      ['Phase 1', 0, 2, '#fff'], ['Phase 2 (TABC)', 2, 14, '#ff6f59'], ['Phase 3', 14, 18, '#fff'], ['Phase 4', 18, 22, '#fff']
+    ].map(([label, a, b, bg]) => ({ label, left: pct(a), width: pct(b - a), bg }));
+    return { steps, phases, costs, timeline };
+  }
+}
+</script>
+</body>
+</html>
