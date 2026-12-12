@@ -1,4 +1,5 @@
-import type { AreaScore, Factor } from "../../shared/types";
+import type { AreasResponse, AreaScore, Factor } from "../../shared/types";
+import { fromB64Url, toB64Url } from "./profile-url";
 
 /** Map layers = scoring factors. Labels match backend/src/scoring/score.ts. */
 export const LAYERS: Record<Factor, { label: string; hint: string }> = {
@@ -53,3 +54,49 @@ export function shares(st: LayerState, layers: Factor[]): Partial<Record<Factor,
 /** Single-hue sequential scale, light to dark (from the mockups). */
 export const SHADES = ["#effcf3", "#c9f3da", "#86d9ad", "#2f8f66", "#0f4a35"];
 export const shadeFor = (v: number) => SHADES[Math.min(4, Math.max(0, Math.floor(v / 20)))];
+
+/** Every factor any tract has a score for, ordered by the scoring's default weight. */
+export function layersOf(data: AreasResponse): Factor[] {
+  const seen = new Set<Factor>();
+  for (const s of data.scores) for (const f of Object.keys(s.factors ?? {}) as Factor[]) seen.add(f);
+  for (const t of data.top) for (const f of t.fit.factors) seen.add(f.factor);
+  const order = new Map(data.top[0]?.fit.factors.map((f, i) => [f.factor, i]) ?? []);
+  return [...seen].sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
+}
+
+/** Default layer state: every factor on, at the weights the scoring uses for this business. */
+export function defaultLayers(data: AreasResponse, layers: Factor[]): LayerState {
+  const w = new Map<Factor, number>();
+  for (const t of data.top) for (const f of t.fit.factors) if (!w.has(f.factor)) w.set(f.factor, f.weight);
+  return {
+    on: Object.fromEntries(layers.map((f) => [f, true])),
+    weight: Object.fromEntries(layers.map((f) => [f, Math.round((w.get(f) ?? 1 / layers.length) * 100)])),
+    view: "combined",
+  };
+}
+
+/** Compact URL form of the layer choices (which are on, and their weights). */
+export function encodeLayers(st: LayerState): string {
+  const w: Record<string, number> = {};
+  for (const [f, v] of Object.entries(st.weight)) if (st.on[f as Factor]) w[f] = v ?? 0;
+  return toB64Url(w);
+}
+
+/** Applies URL layer choices on top of the defaults. Unknown or malformed input → defaults. */
+export function decodeLayers(l: string | null | undefined, defaults: LayerState): LayerState {
+  if (!l) return defaults;
+  try {
+    const w = fromB64Url(l) as Record<string, number>;
+    if (!w || typeof w !== "object") return defaults;
+    const on: LayerState["on"] = {};
+    const weight: LayerState["weight"] = { ...defaults.weight };
+    for (const f of Object.keys(defaults.on) as Factor[]) {
+      const v = w[f];
+      on[f] = typeof v === "number";
+      if (typeof v === "number") weight[f] = Math.max(0, Math.min(100, v));
+    }
+    return { on, weight, view: "combined" };
+  } catch {
+    return defaults;
+  }
+}

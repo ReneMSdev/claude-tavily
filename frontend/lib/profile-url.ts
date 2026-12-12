@@ -1,13 +1,13 @@
 import type { BusinessProfile } from "../../shared/types";
 
-function toB64Url(value: unknown): string {
+export function toB64Url(value: unknown): string {
   const bytes = new TextEncoder().encode(JSON.stringify(value));
   let bin = "";
   for (const b of bytes) bin += String.fromCharCode(b);
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromB64Url(s: string): unknown {
+export function fromB64Url(s: string): unknown {
   const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
   const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
   return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
@@ -46,11 +46,14 @@ export function appHref(
   profile: BusinessProfile | null,
   address?: string | null,
   notes?: string[] | null,
+  /** Encoded map layer choices (lib/layers.ts encodeLayers), carried from the map to the site list. */
+  layers?: string | null,
 ): string {
   const q = new URLSearchParams();
   if (address) q.set("address", address);
   if (profile) q.set("p", encodeProfile(profile));
   if (notes && notes.length) q.set("n", toB64Url(notes));
+  if (layers) q.set("l", layers);
   const s = q.toString();
   return s ? `${path}?${s}` : path;
 }

@@ -11,7 +11,7 @@ import { Note } from "@/components/Section";
 import SourceBadge from "@/components/SourceBadge";
 import { useApi, type ApiState } from "@/lib/api";
 import { BUSINESS_TYPES } from "@/lib/format";
-import { LAYERS, SHADES, combinedScore, shares, viewValue, type LayerState } from "@/lib/layers";
+import { LAYERS, SHADES, combinedScore, decodeLayers, defaultLayers, encodeLayers, layersOf, shares, viewValue, type LayerState } from "@/lib/layers";
 import { appHref } from "@/lib/profile-url";
 
 const AreasMap = dynamic(() => import("@/components/AreasMap"), {
@@ -21,7 +21,15 @@ const AreasMap = dynamic(() => import("@/components/AreasMap"), {
 
 const TOP_N = 5;
 
-export default function AreasScreen({ profile, notes }: { profile: BusinessProfile | null; notes: string[] }) {
+export default function AreasScreen({
+  profile,
+  notes,
+  layersParam,
+}: {
+  profile: BusinessProfile | null;
+  notes: string[];
+  layersParam: string | null;
+}) {
   const state = useApi<AreasResponse>(profile ? "/api/areas" : null, profile ? { profile, limit: TOP_N } : undefined);
 
   if (!profile) {
@@ -44,7 +52,7 @@ export default function AreasScreen({ profile, notes }: { profile: BusinessProfi
     <div className="app map-app">
       <AppHeader current={2} profile={profile} notes={notes} />
       {state.status === "ok" ? (
-        <MapPage data={state.data} profile={profile} notes={notes} />
+        <MapPage data={state.data} profile={profile} notes={notes} layersParam={layersParam} />
       ) : (
         <div className="map-page">
           <div className="map-status" role={state.status === "error" ? "alert" : "status"}>
@@ -65,29 +73,21 @@ export default function AreasScreen({ profile, notes }: { profile: BusinessProfi
   );
 }
 
-/** Default layer state: every factor on, at the weights the scoring uses for this business. */
-function initialLayers(data: AreasResponse, layers: Factor[]): LayerState {
-  const w = new Map<Factor, number>();
-  for (const t of data.top) for (const f of t.fit.factors) if (!w.has(f.factor)) w.set(f.factor, f.weight);
-  return {
-    on: Object.fromEntries(layers.map((f) => [f, true])),
-    weight: Object.fromEntries(layers.map((f) => [f, Math.round((w.get(f) ?? 1 / layers.length) * 100)])),
-    view: "combined",
-  };
-}
-
-function MapPage({ data, profile, notes }: { data: AreasResponse; profile: BusinessProfile; notes: string[] }) {
-  // Layers = every factor any tract has a score for, ordered by default weight.
-  const layers = useMemo(() => {
-    const seen = new Set<Factor>();
-    for (const s of data.scores) for (const f of Object.keys(s.factors ?? {}) as Factor[]) seen.add(f);
-    for (const t of data.top) for (const f of t.fit.factors) seen.add(f.factor);
-    const order = new Map(data.top[0]?.fit.factors.map((f, i) => [f.factor, i]) ?? []);
-    return [...seen].sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
-  }, [data]);
-
-  const defaults = useMemo(() => initialLayers(data, layers), [data, layers]);
-  const [st, setSt] = useState<LayerState>(defaults);
+function MapPage({
+  data,
+  profile,
+  notes,
+  layersParam,
+}: {
+  data: AreasResponse;
+  profile: BusinessProfile;
+  notes: string[];
+  layersParam: string | null;
+}) {
+  const layers = useMemo(() => layersOf(data), [data]);
+  const defaults = useMemo(() => defaultLayers(data, layers), [data, layers]);
+  // Coming back from the site list keeps the layer choices made earlier.
+  const [st, setSt] = useState<LayerState>(() => decodeLayers(layersParam, defaults));
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // Layers start folded away on small screens so the map gets the room.
@@ -294,6 +294,12 @@ function MapPage({ data, profile, notes }: { data: AreasResponse; profile: Busin
             ))}
           </ol>
         )}
+        <div className="next-bar">
+          <Link className="btn next-btn" href={appHref("/site", profile, null, notes, changed ? encodeLayers(st) : null)}>
+            Next: top 5 sites ›
+          </Link>
+          <span className="tiny muted">The best addresses across these areas, using your layers.</span>
+        </div>
         <p className="tiny muted" style={{ margin: 0 }}>
           City average: median income{" "}
           {data.cityAverage.medianIncomeUSD ? `$${data.cityAverage.medianIncomeUSD.toLocaleString("en-US")}` : "not available"}

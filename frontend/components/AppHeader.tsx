@@ -18,15 +18,18 @@ export default function AppHeader({
   profile,
   address,
   notes = [],
+  layers = null,
 }: {
   current: Step;
   profile: BusinessProfile | null;
   address?: string | null;
   notes?: string[];
+  /** Encoded map layer choices, kept when moving between Where and Site. */
+  layers?: string | null;
 }) {
   // A step is reachable once its inputs exist.
   const reachable = (n: Step) =>
-    n === 1 || (n === 2 && !!profile) || (n === 3 && !!address) || (n === 4 && !!profile);
+    n === 1 || (n === 2 && !!profile) || (n === 3 && (!!address || !!profile)) || (n === 4 && !!profile);
 
   return (
     <>
@@ -51,7 +54,7 @@ export default function AppHeader({
               return (
                 <li key={s.n} className="step">
                   {reachable(s.n) ? (
-                    <Link href={appHref(s.path, profile, s.n >= 3 ? address : null, notes)}>{label}</Link>
+                    <Link href={appHref(s.path, profile, s.n >= 3 ? address : null, notes, s.n <= 3 ? layers : null)}>{label}</Link>
                   ) : (
                     <span className="step-disabled">{label}</span>
                   )}

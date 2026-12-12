@@ -69,6 +69,11 @@ export default function SiteScreen({
     <div className="app">
       <AppHeader current={3} profile={profile} address={address} notes={notes} />
 
+      {profile && (
+        <div className="back-bar">
+          <Link href={appHref("/site", profile, null, notes)}>‹ Top 5 sites</Link>
+        </div>
+      )}
       <section className="band mint">
         <div className="wrap stack" style={{ gap: 28 }}>
           <div className="row between" style={{ alignItems: "flex-end", gap: 24 }}>
