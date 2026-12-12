@@ -1,0 +1,32 @@
+# Render Blueprint for the backend (Express API). The website deploys separately on Vercel.
+# Render dashboard → New → Blueprint → pick this repo. Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: claude-tavily-api
+    runtime: node
+    plan: free
+    region: ohio
+    branch: main
+    buildCommand: npm ci --workspace backend --include-workspace-root && npm run build -w backend
+    startCommand: npm run start -w backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Data endpoints aren't built yet, and closures needs real history, so those stay on sample data.
+      # Set MOCK=0 once the data endpoints are on main.
+      - key: MOCK
+        value: site,site-history,site-area,site-competition,site-closures
+      - key: AI_OFFLINE
+        value: "0"
+      - key: AI_LIMIT_PER_VISITOR_HOUR
+        value: "30"
+      - key: AI_LIMIT_PER_DAY
+        value: "600"
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_WORKSPACE_ID
+        sync: false

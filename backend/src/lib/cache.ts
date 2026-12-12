@@ -1,11 +1,26 @@
 // File cache for slow or paid calls (step 0, shared file).
 // Entries live in backend/.cache/<namespace>/<hash>.json (gitignored).
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { REPO_ROOT } from "./env.js";
 
 const CACHE_DIR = path.join(REPO_ROOT, "backend/.cache");
+/** Committed copy of the cache (demo results). Copied in at startup; see `npm run seed:save`. */
+const SEED_DIR = path.join(REPO_ROOT, "data/seed-cache");
+
+/**
+ * Copy data/seed-cache into backend/.cache without overwriting newer entries.
+ * Hosts like Render wipe the disk on restart; this brings the demo results back.
+ */
+export async function seedCache(): Promise<void> {
+  try {
+    await cp(SEED_DIR, CACHE_DIR, { recursive: true, force: false, errorOnExist: false });
+    console.log("Seed cache loaded from data/seed-cache.");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") console.warn("Seed cache not loaded:", (err as Error).message);
+  }
+}
 
 export function hashKey(key: unknown): string {
   return createHash("sha1").update(JSON.stringify(key)).digest("hex").slice(0, 20);

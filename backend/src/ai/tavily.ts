@@ -2,6 +2,7 @@
 import { tavily } from "@tavily/core";
 import { DAY_MS, cached } from "../lib/cache.js";
 import { AI_OFFLINE, TAVILY_API_KEY } from "../lib/env.js";
+import { chargeAiCall } from "../lib/limits.js";
 import { AiUnavailable } from "./claude.js";
 
 /** Local news sites that load without bot walls (tested, see docs/VARIABLES.md §10). */
@@ -54,7 +55,9 @@ export async function webSearch(
     "tavily-search",
     params,
     async () => {
-      const res = await client().search(query, {
+      const tv = client();
+      chargeAiCall();
+      const res = await tv.search(query, {
         maxResults: opts.maxResults ?? 6,
         searchDepth: opts.advanced ? "advanced" : "basic",
         ...(opts.domains ? { includeDomains: opts.domains } : {}),
@@ -79,7 +82,9 @@ export async function webExtract(urls: string[], maxCharsPerPage = 6000): Promis
     "tavily-extract",
     { unique, maxCharsPerPage },
     async () => {
-      const res = await client().extract(unique, { extractDepth: "basic", format: "text" });
+      const tv = client();
+      chargeAiCall();
+      const res = await tv.extract(unique, { extractDepth: "basic", format: "text" });
       if (res.failedResults.length) {
         console.log(`[tavily:extract] ${res.failedResults.length} failed: ${res.failedResults.map((f) => f.url).join(", ")}`);
       }

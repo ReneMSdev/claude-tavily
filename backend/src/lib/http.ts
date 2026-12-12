@@ -2,6 +2,7 @@
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import type { ApiError } from "../../../shared/types.js";
 import { SELF_URL } from "./env.js";
+import { LimitReached } from "./limits.js";
 
 /** Throw this to return a specific status and message. */
 export class HttpError extends Error {
@@ -14,8 +15,9 @@ export class HttpError extends Error {
 export function handle(fn: (req: Request, res: Response) => Promise<unknown>): RequestHandler {
   return (req: Request, res: Response, _next: NextFunction) => {
     fn(req, res).catch((err: unknown) => {
-      const status = err instanceof HttpError ? err.status : 500;
-      const message = err instanceof HttpError ? err.message : "Internal error. Check the backend logs.";
+      const status = err instanceof HttpError ? err.status : err instanceof LimitReached ? 429 : 500;
+      const message =
+        err instanceof HttpError || err instanceof LimitReached ? err.message : "Internal error. Check the backend logs.";
       if (status >= 500) console.error(`${req.method} ${req.path} failed:`, err);
       const body: ApiError = { error: message };
       if (!res.headersSent) res.status(status).json(body);

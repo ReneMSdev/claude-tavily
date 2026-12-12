@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import express from "express";
 import { tavily } from "@tavily/core";
+import { seedCache } from "./lib/cache.js";
+import { trackVisitor } from "./lib/limits.js";
 import { isMockMode, isMocked, MOCK_ROUTES, serveMock } from "./mock.js";
 import { areasRouter } from "./routes/areas.js";
 import { closuresRouter } from "./routes/closures.js";
@@ -24,7 +26,10 @@ if (!apiKey && !MOCK && process.env.AI_OFFLINE !== "1") {
 
 const client = apiKey ? tavily({ apiKey }) : null;
 const app = express();
+// Behind Render/Vercel/tunnels, use the visitor's IP from X-Forwarded-For (for per-visitor limits).
+app.set("trust proxy", true);
 app.use(express.json({ limit: "100kb" }));
+app.use(trackVisitor);
 
 // MOCK=1: every app endpoint serves shared/mocks/<name>.json instead of calling real services.
 // MOCK=<names>: only those endpoints do (see mock.ts).
@@ -97,6 +102,7 @@ app.get("/api/search", async (req, res) => {
   }
 });
 
+await seedCache();
 app.listen(PORT, () => {
   console.log(`Backend listening on http://localhost:${PORT}`);
 });

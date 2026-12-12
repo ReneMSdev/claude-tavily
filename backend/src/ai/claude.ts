@@ -5,6 +5,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
 import { cached } from "../lib/cache.js";
 import { AI_OFFLINE } from "../lib/env.js";
+import { LimitReached, chargeAiCall } from "../lib/limits.js";
 
 export const MODEL = "claude-opus-5-5";
 
@@ -41,6 +42,7 @@ export async function askStructured<S extends z.ZodType>(opts: AskOptions<S>): P
     `claude-${opts.task}`,
     key,
     async () => {
+      chargeAiCall(); // cache miss: this call costs money
       let response;
       try {
         response = await getClient().beta.messages.parse({
@@ -73,12 +75,12 @@ export async function askStructured<S extends z.ZodType>(opts: AskOptions<S>): P
   );
 }
 
-/** Run an AI step, returning `fallback()` if AI is unavailable. Other errors still throw. */
+/** Run an AI step, returning `fallback()` if AI is unavailable or a spending limit is hit. Other errors still throw. */
 export async function withFallback<T>(primary: () => Promise<T>, fallback: () => T): Promise<T> {
   try {
     return await primary();
   } catch (err) {
-    if (err instanceof AiUnavailable) {
+    if (err instanceof AiUnavailable || err instanceof LimitReached) {
       console.warn(`AI unavailable, using fallback: ${err.message}`);
       return fallback();
     }
