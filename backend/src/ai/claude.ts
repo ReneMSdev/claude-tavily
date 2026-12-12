@@ -13,8 +13,10 @@ export class AiUnavailable extends Error {}
 
 let client: Anthropic | null = null;
 function getClient(): Anthropic {
-  // Reads ANTHROPIC_API_KEY, or an `ant auth login` profile.
-  client ??= new Anthropic();
+  // Reads ANTHROPIC_API_KEY, or an `ant auth login` profile. Keys that aren't
+  // scoped to one workspace also need ANTHROPIC_WORKSPACE_ID (wrkspc_...).
+  const workspace = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
+  client ??= new Anthropic(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {});
   return client;
 }
 

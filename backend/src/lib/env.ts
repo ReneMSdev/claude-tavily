@@ -14,7 +14,8 @@ dotenv.config({
   quiet: true,
 });
 
-export const PORT = Number(process.env.BACKEND_PORT ?? 8001);
+/** Hosts like Railway and Render set PORT; BACKEND_PORT wins locally. */
+export const PORT = Number(process.env.BACKEND_PORT ?? process.env.PORT ?? 8001);
 
 /** Base URL for calling our own endpoints (used to compose sections). */
 export const SELF_URL = `http://127.0.0.1:${PORT}`;

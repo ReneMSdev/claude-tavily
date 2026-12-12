@@ -373,6 +373,8 @@ export interface PermitStep {
   phase: 1 | 2 | 3 | 4; // 1 = register the business … 4 = final inspections
   feeUSD: Range | null;
   weeks: Range | null;
+  /** True when `weeks` is a typical duration estimated by Claude, not stated by the agency. Show it as "about". */
+  weeksEstimated?: boolean;
   dependsOn: string[]; // PermitStep ids
   documents: string[];
   plainLanguage: string; // 8th-grade reading level

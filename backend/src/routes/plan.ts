@@ -18,7 +18,7 @@ import type {
 } from "../../../shared/types.js";
 import { AiUnavailable, askStructured, withFallback } from "../ai/claude.js";
 import { readAddress, readProfile } from "../ai/request.js";
-import { CostEstimatesOutput, PermitsOutput, TipsOutput } from "../ai/schemas.js";
+import { CostEstimatesOutput, PermitsOutput, TipsOutput, WeekEstimatesOutput } from "../ai/schemas.js";
 import { OFFICIAL_DOMAINS, webExtract, webSearch } from "../ai/tavily.js";
 import { HttpError, handle } from "../lib/http.js";
 import { loadRent, permitsPath } from "../scoring/data.js";
@@ -33,6 +33,8 @@ interface PermitCatalog {
   businessType: BusinessType;
   generatedAt: string;
   reviewed: boolean; // set to true by hand after a person checks the file
+  /** True once missing durations have been filled with typical estimates. */
+  weeksFilled?: boolean;
   steps: CatalogStep[];
 }
 
@@ -104,11 +106,53 @@ async function buildCatalog(type: BusinessType): Promise<PermitCatalog> {
   };
 }
 
+const WEEKS_SYSTEM = `You estimate typical processing times for business permits and registrations in Austin, Texas.
+For each step, give the usual range in weeks from applying to having it, as a first-time owner would experience it. Use 0 for things done online the same day.
+Return null for both numbers if you don't have a reasonable basis. These are shown to users as estimates.`;
+
+/**
+ * Official pages rarely state processing times. Fill the missing ones once with
+ * typical estimates (marked weeksEstimated), and save them in the catalog file.
+ */
+async function fillWeekEstimates(catalog: PermitCatalog): Promise<PermitCatalog> {
+  if (catalog.weeksFilled || catalog.steps.every((s) => s.weeks)) return catalog;
+  const missing = catalog.steps.filter((s) => !s.weeks);
+  const out = await withFallback(
+    () =>
+      askStructured({
+        task: "permit-weeks",
+        schema: WeekEstimatesOutput,
+        system: WEEKS_SYSTEM,
+        prompt: missing.map((s) => `- id: ${s.id} | ${s.title} | ${s.agencyName}`).join("\n"),
+        effort: "low",
+        maxTokens: 3000,
+      }),
+    () => null,
+  );
+  if (!out) return catalog; // AI unavailable: keep unknowns, try again next time
+  const byId = new Map(out.estimates.map((e) => [e.id, e]));
+  const filled: PermitCatalog = {
+    ...catalog,
+    weeksFilled: true,
+    steps: catalog.steps.map((s) => {
+      const e = byId.get(s.id);
+      if (s.weeks || !e || (e.weeksMin === null && e.weeksMax === null)) return s;
+      const lo = Math.max(0, e.weeksMin ?? e.weeksMax!);
+      const hi = Math.max(lo, e.weeksMax ?? lo);
+      return { ...s, weeks: { min: lo, max: hi }, weeksEstimated: true };
+    }),
+  };
+  await writeFile(permitsPath(catalog.businessType), JSON.stringify(filled, null, 2));
+  return filled;
+}
+
 const building = new Map<BusinessType, Promise<PermitCatalog>>();
 async function getCatalog(type: BusinessType): Promise<PermitCatalog> {
   try {
-    return JSON.parse(await readFile(permitsPath(type), "utf8")) as PermitCatalog;
-  } catch {
+    const saved = JSON.parse(await readFile(permitsPath(type), "utf8")) as PermitCatalog;
+    return await fillWeekEstimates(saved);
+  } catch (err) {
+    if (!(err instanceof SyntaxError) && (err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
     // Not built yet. Build once, even if several requests arrive together.
   }
   let pending = building.get(type);
@@ -117,7 +161,7 @@ async function getCatalog(type: BusinessType): Promise<PermitCatalog> {
       await mkdir(path.dirname(permitsPath(type)), { recursive: true });
       await writeFile(permitsPath(type), JSON.stringify(catalog, null, 2));
       console.log(`Saved data/permits/${type}.json. Review it and set "reviewed": true.`);
-      return catalog;
+      return fillWeekEstimates(catalog);
     });
     building.set(type, pending);
     pending.catch(() => building.delete(type));
@@ -144,6 +188,8 @@ function selectSteps(catalog: PermitCatalog, p: BusinessProfile, site: SiteInput
   };
   const steps: PermitStep[] = catalog.steps
     .filter((s) => s.onlyIf === "always" || why[s.onlyIf] !== null)
+    // A BYOB permit is for places that don't sell alcohol; drop it when the owner will sell.
+    .filter((s) => !(p.alcohol && /\bBYOB\b|bring your own/i.test(`${s.id} ${s.title}`)))
     .map(({ onlyIf, ...s }) => (onlyIf === "always" ? s : { ...s, appliesBecause: why[onlyIf]! }));
 
   const zoning = site?.site?.zoning;
@@ -203,10 +249,15 @@ function timeline(steps: PermitStep[]): Plan["timeline"] {
 // Costs
 // ─────────────────────────────────────────────────────────────────────────────
 
-const COST_SYSTEM = `You estimate opening and monthly costs for a small business in Austin, Texas, as ranges in US dollars.
+const COST_SYSTEM = `You estimate opening and monthly costs for an independent, single-location small business in Austin, Texas, as ranges in US dollars.
 Rent and permit fees are calculated separately; don't include them.
 Startup lines: build-out, equipment, furniture and fixtures, initial inventory, legal and accounting, opening marketing. Monthly lines: payroll, utilities, insurance, supplies and inventory, marketing, software and fees.
-Give realistic ranges for the size and price point, and a one-line basis for each (what drives the cost). Leave out lines that don't apply.`;
+
+Scale everything to the stated square footage and service style. Start by deciding the size of the operation (seats or stations, staff on payroll, typical monthly revenue for a business this size in Austin), and keep every line consistent with it:
+- payroll = the staff count you assumed × Austin wages for those roles; say the headcount in its basis
+- supplies and inventory track monthly revenue (for food businesses, food and drink costs are usually about 28–35% of sales)
+- monthly costs together, plus rent, should be plausible for that revenue
+Give a one-line basis for each line. Leave out lines that don't apply.`;
 
 async function buildCosts(p: BusinessProfile, steps: PermitStep[], site: SiteInputs | null): Promise<CostEstimate> {
   const startup: CostLine[] = [];
@@ -253,7 +304,7 @@ async function buildCosts(p: BusinessProfile, steps: PermitStep[], site: SiteInp
         task: "costs",
         schema: CostEstimatesOutput,
         system: COST_SYSTEM,
-        prompt: `Business: ${p.businessLabel} (${p.businessType}), ${p.sqft} sq ft, price point ${"$".repeat(p.pricePoint)}, ${p.hours.replace("_", " ")} hours, alcohol: ${p.alcohol ? "yes" : "no"}.`,
+        prompt: `Business: ${p.businessLabel} (${p.businessType}), ${p.sqft} sq ft, price point ${"$".repeat(p.pricePoint)}, ${p.hours.replace("_", " ")} hours, alcohol: ${p.alcohol ? "yes" : "no"}.${p.startupBudgetUSD ? ` Owner's startup budget: $${p.startupBudgetUSD}.` : ""}`,
         effort: "medium",
         maxTokens: 4000,
       });

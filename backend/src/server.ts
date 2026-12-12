@@ -14,7 +14,7 @@ import { siteRouter } from "./routes/site.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: [path.join(here, "../.env"), path.join(here, "../../.env")], quiet: true });
 
-const PORT = Number(process.env.BACKEND_PORT ?? 8001);
+const PORT = Number(process.env.BACKEND_PORT ?? process.env.PORT ?? 8001);
 const MOCK = isMockMode();
 const apiKey = process.env.TAVILY_API_KEY;
 if (!apiKey && !MOCK && process.env.AI_OFFLINE !== "1") {

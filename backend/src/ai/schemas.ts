@@ -131,3 +131,17 @@ export const TipsOutput = z.object({
 export const SummariesOutput = z.object({
   summaries: z.array(z.object({ id: z.string(), summary: z.string() })),
 });
+
+export const WeekEstimatesOutput = z.object({
+  estimates: z.array(
+    z.object({
+      id: z.string(),
+      weeksMin: z.number().nullable().describe("Typical minimum, in weeks. Null if you don't know."),
+      weeksMax: z.number().nullable().describe("Typical maximum, in weeks. Null if you don't know."),
+    }),
+  ),
+});
+
+export const PreferredAreasOutput = z.object({
+  areaIds: z.array(z.string()).describe("Ids of the areas that match the user's preferred places; empty if none"),
+});
