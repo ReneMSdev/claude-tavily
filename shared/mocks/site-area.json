@@ -1,0 +1,242 @@
+{
+  "demographics": {
+    "value": {
+      "population": 5200,
+      "medianIncomeUSD": 96000,
+      "medianAge": 32.1
+    },
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "daytimeWorkers": {
+    "value": 6100,
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "crime": {
+    "value": {
+      "unit": "block_group",
+      "unitId": "484530013101",
+      "last12mo": {
+        "persons": 18,
+        "property": 210,
+        "society": 22
+      },
+      "per1k": {
+        "persons": 3.5,
+        "property": 40.4,
+        "society": 4.2
+      },
+      "cityPer1k": {
+        "persons": 5.1,
+        "property": 38.7,
+        "society": 5.9
+      },
+      "monthly": [
+        {
+          "month": "2026-01",
+          "total": 19
+        },
+        {
+          "month": "2026-02",
+          "total": 22
+        },
+        {
+          "month": "2026-03",
+          "total": 20
+        },
+        {
+          "month": "2026-04",
+          "total": 18
+        },
+        {
+          "month": "2026-05",
+          "total": 24
+        },
+        {
+          "month": "2026-06",
+          "total": 21
+        },
+        {
+          "month": "2026-07",
+          "total": 23
+        },
+        {
+          "month": "2026-08",
+          "total": 20
+        },
+        {
+          "month": "2026-09",
+          "total": 17
+        },
+        {
+          "month": "2026-10",
+          "total": 19
+        },
+        {
+          "month": "2026-11",
+          "total": 18
+        }
+      ]
+    },
+    "status": "partial",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ],
+    "note": "Block group level; crime data has no exact locations."
+  },
+  "complaints311": {
+    "value": [
+      {
+        "type": "Parking Violation Enforcement",
+        "count": 154
+      },
+      {
+        "type": "Parking Sign",
+        "count": 91
+      },
+      {
+        "type": "Garbage",
+        "count": 56
+      },
+      {
+        "type": "Outdoor Commercial Venue Music Complaint",
+        "count": 21
+      }
+    ],
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "codeViolations": {
+    "value": [
+      {
+        "type": "Land Use Violation",
+        "count": 12
+      },
+      {
+        "type": "Structure Condition",
+        "count": 5
+      }
+    ],
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "parking": {
+    "value": {
+      "zones": [
+        {
+          "type": "Paystation Zone",
+          "timeLimit": "2 hours",
+          "hours": "8am–6pm Mon–Sat"
+        }
+      ],
+      "paystations": 6,
+      "residentialPermitZone": false
+    },
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "roadWork": {
+    "value": [
+      {
+        "name": "Sample St lane closure",
+        "impact": "some-lanes-closed",
+        "start": "2026-11-01",
+        "end": "2027-02-28"
+      }
+    ],
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "footTraffic": {
+    "value": {
+      "level": "medium",
+      "basis": "6,100 daytime workers and 14 transit stops in the tract; no pedestrian counter nearby",
+      "nearestCounter": null
+    },
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "transitStops": {
+    "value": 14,
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "rent": {
+    "value": {
+      "avgPerSqftUSD": 31.39,
+      "basis": "Austin retail average asking rent, Q2 2026"
+    },
+    "status": "partial",
+    "sources": [
+      {
+        "label": "Matthews Austin Retail Q2 2026",
+        "url": "https://www.matthews.com/insights/austin-retail-q2-2026",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      }
+    ],
+    "note": "Citywide average, not this address."
+  }
+}

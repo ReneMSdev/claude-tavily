@@ -1,0 +1,27 @@
+{
+  "input": "1234 Sample Ave",
+  "address": "1234 SAMPLE AVE, AUSTIN, TX 78704",
+  "location": {
+    "lat": 30.2504,
+    "lng": -97.7663
+  },
+  "censusTract": "48453001310",
+  "blockGroup": "484530013101",
+  "zoning": {
+    "value": {
+      "code": "CS-MU-V-NP",
+      "baseZone": "CS",
+      "baseZoneLabel": "General Commercial Services",
+      "allowsUse": "yes"
+    },
+    "status": "ok",
+    "sources": [
+      {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "areaId": "48453001310",
+    "name": "Bouldin / S Lamar (sample)",
+    "centroid": {
+      "lat": 30.2504,
+      "lng": -97.7663
+    },
+    "population": 5200,
+    "medianIncomeUSD": 96000,
+    "medianAge": 32.1,
+    "daytimeWorkers": 6100,
+    "populationGrowthPct": 8.2,
+    "crimePer1k": {
+      "persons": 3.1,
+      "property": 38.0,
+      "society": 4.2
+    },
+    "closures12mo": 9,
+    "openings12mo": 11,
+    "complaints311Per1k": 41.0,
+    "transitStops": 14,
+    "competitorCounts": {
+      "cafe": 9,
+      "restaurant": 31,
+      "bar": 12,
+      "food_truck": 6,
+      "salon": 8,
+      "retail": 22,
+      "fitness": 4
+    },
+    "avgRentPerSqftUSD": 31.39
+  },
+  {
+    "areaId": "48453000700",
+    "name": "Downtown (sample)",
+    "centroid": {
+      "lat": 30.2672,
+      "lng": -97.7431
+    },
+    "population": 9800,
+    "medianIncomeUSD": 88000,
+    "medianAge": 33.0,
+    "daytimeWorkers": 61000,
+    "populationGrowthPct": 14.0,
+    "crimePer1k": {
+      "persons": 9.8,
+      "property": 92.0,
+      "society": 15.0
+    },
+    "closures12mo": 22,
+    "openings12mo": 25,
+    "complaints311Per1k": 120.0,
+    "transitStops": 48,
+    "competitorCounts": {
+      "cafe": 28,
+      "restaurant": 140,
+      "bar": 85,
+      "food_truck": 10,
+      "salon": 12,
+      "retail": 60,
+      "fitness": 9
+    },
+    "avgRentPerSqftUSD": 45.0
+  },
+  {
+    "areaId": "48453000902",
+    "name": "East Cesar Chavez (sample)",
+    "centroid": {
+      "lat": 30.258,
+      "lng": -97.724
+    },
+    "population": 6100,
+    "medianIncomeUSD": 71000,
+    "medianAge": 30.4,
+    "daytimeWorkers": 4800,
+    "populationGrowthPct": 11.5,
+    "crimePer1k": {
+      "persons": 4.4,
+      "property": 41.0,
+      "society": 5.0
+    },
+    "closures12mo": 10,
+    "openings12mo": 14,
+    "complaints311Per1k": 55.0,
+    "transitStops": 16,
+    "competitorCounts": {
+      "cafe": 7,
+      "restaurant": 24,
+      "bar": 14,
+      "food_truck": 12,
+      "salon": 5,
+      "retail": 10,
+      "fitness": 3
+    },
+    "avgRentPerSqftUSD": 29.0
+  },
+  {
+    "areaId": "48453000603",
+    "name": "Hyde Park (sample)",
+    "centroid": {
+      "lat": 30.305,
+      "lng": -97.729
+    },
+    "population": 7400,
+    "medianIncomeUSD": 64000,
+    "medianAge": 27.8,
+    "daytimeWorkers": 3900,
+    "populationGrowthPct": 3.0,
+    "crimePer1k": {
+      "persons": 2.0,
+      "property": 29.0,
+      "society": 2.5
+    },
+    "closures12mo": 4,
+    "openings12mo": 6,
+    "complaints311Per1k": 30.0,
+    "transitStops": 12,
+    "competitorCounts": {
+      "cafe": 6,
+      "restaurant": 14,
+      "bar": 4,
+      "food_truck": 3,
+      "salon": 6,
+      "retail": 9,
+      "fitness": 3
+    },
+    "avgRentPerSqftUSD": 27.5
+  },
+  {
+    "areaId": "48453001849",
+    "name": "Mueller (sample)",
+    "centroid": {
+      "lat": 30.298,
+      "lng": -97.705
+    },
+    "population": 8900,
+    "medianIncomeUSD": 118000,
+    "medianAge": 35.2,
+    "daytimeWorkers": 7600,
+    "populationGrowthPct": 18.0,
+    "crimePer1k": {
+      "persons": 1.2,
+      "property": 18.0,
+      "society": 1.5
+    },
+    "closures12mo": 3,
+    "openings12mo": 9,
+    "complaints311Per1k": 15.0,
+    "transitStops": 9,
+    "competitorCounts": {
+      "cafe": 5,
+      "restaurant": 12,
+      "bar": 2,
+      "food_truck": 2,
+      "salon": 5,
+      "retail": 12,
+      "fitness": 4
+    },
+    "avgRentPerSqftUSD": 33.0
+  },
+  {
+    "areaId": "48453002432",
+    "name": "South Congress (sample)",
+    "centroid": {
+      "lat": 30.247,
+      "lng": -97.75
+    },
+    "population": 4700,
+    "medianIncomeUSD": 102000,
+    "medianAge": 36.5,
+    "daytimeWorkers": 5200,
+    "populationGrowthPct": 6.0,
+    "crimePer1k": {
+      "persons": 2.6,
+      "property": 35.0,
+      "society": 3.8
+    },
+    "closures12mo": 8,
+    "openings12mo": 7,
+    "complaints311Per1k": 48.0,
+    "transitStops": 11,
+    "competitorCounts": {
+      "cafe": 8,
+      "restaurant": 27,
+      "bar": 10,
+      "food_truck": 8,
+      "salon": 9,
+      "retail": 30,
+      "fitness": 3
+    },
+    "avgRentPerSqftUSD": 38.0
+  },
+  {
+    "areaId": "48453001766",
+    "name": "North Lamar / Rundberg (sample)",
+    "centroid": {
+      "lat": 30.36,
+      "lng": -97.69
+    },
+    "population": 9300,
+    "medianIncomeUSD": 46000,
+    "medianAge": 31.0,
+    "daytimeWorkers": 5800,
+    "populationGrowthPct": 5.5,
+    "crimePer1k": {
+      "persons": 8.9,
+      "property": 62.0,
+      "society": 9.5
+    },
+    "closures12mo": 12,
+    "openings12mo": 10,
+    "complaints311Per1k": 85.0,
+    "transitStops": 20,
+    "competitorCounts": {
+      "cafe": 3,
+      "restaurant": 22,
+      "bar": 5,
+      "food_truck": 9,
+      "salon": 11,
+      "retail": 18,
+      "fitness": 3
+    },
+    "avgRentPerSqftUSD": 21.0
+  },
+  {
+    "areaId": "48453003802",
+    "name": "The Domain (sample)",
+    "centroid": {
+      "lat": 30.402,
+      "lng": -97.725
+    },
+    "population": 6800,
+    "medianIncomeUSD": 105000,
+    "medianAge": 32.5,
+    "daytimeWorkers": 24000,
+    "populationGrowthPct": 22.0,
+    "crimePer1k": {
+      "persons": 2.2,
+      "property": 55.0,
+      "society": 3.0
+    },
+    "closures12mo": 6,
+    "openings12mo": 15,
+    "complaints311Per1k": 25.0,
+    "transitStops": 10,
+    "competitorCounts": {
+      "cafe": 10,
+      "restaurant": 38,
+      "bar": 15,
+      "food_truck": 2,
+      "salon": 7,
+      "retail": 70,
+      "fitness": 6
+    },
+    "avgRentPerSqftUSD": 40.0
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "competitors": [
+    {
+      "id": "sample-1",
+      "name": "Sample Taqueria One",
+      "businessType": "restaurant",
+      "location": {
+        "lat": 30.2522,
+        "lng": -97.7651
+      },
+      "distanceM": 220,
+      "rating": 4.4,
+      "reviewCount": 812,
+      "priceLevel": 1,
+      "openLate": false,
+      "status": "open",
+      "alcoholRevenueMonthlyUSD": null,
+      "reviewThemes": [
+        {
+          "theme": "parking",
+          "mentions": 37,
+          "quote": "Parking is rough on weekends."
+        }
+      ],
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "sample-2",
+      "name": "Sample Tex-Mex Two",
+      "businessType": "restaurant",
+      "location": {
+        "lat": 30.247,
+        "lng": -97.769
+      },
+      "distanceM": 480,
+      "rating": 4.1,
+      "reviewCount": 1530,
+      "priceLevel": 2,
+      "openLate": false,
+      "status": "open",
+      "alcoholRevenueMonthlyUSD": 21500,
+      "reviewThemes": [
+        {
+          "theme": "wait",
+          "mentions": 64
+        }
+      ],
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "sample-3",
+      "name": "Sample Burrito Three",
+      "businessType": "restaurant",
+      "location": {
+        "lat": 30.255,
+        "lng": -97.77
+      },
+      "distanceM": 650,
+      "rating": 3.9,
+      "reviewCount": 402,
+      "priceLevel": 1,
+      "openLate": false,
+      "status": "open",
+      "alcoholRevenueMonthlyUSD": null,
+      "reviewThemes": [],
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "sample-4",
+      "name": "Sample Late Night Diner",
+      "businessType": "restaurant",
+      "location": {
+        "lat": 30.261,
+        "lng": -97.758
+      },
+      "distanceM": 1300,
+      "rating": 4.0,
+      "reviewCount": 2210,
+      "priceLevel": 1,
+      "openLate": true,
+      "status": "open",
+      "alcoholRevenueMonthlyUSD": 9800,
+      "reviewThemes": [
+        {
+          "theme": "safety",
+          "mentions": 12
+        }
+      ],
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    }
+  ],
+  "counts": {
+    "quarterMile": 1,
+    "halfMile": 3,
+    "mile": 4
+  },
+  "gaps": [
+    "No taco spot within ½ mile is open after 10pm."
+  ]
+}

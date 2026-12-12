@@ -1,0 +1,23 @@
+{
+  "profile": {
+    "description": "Late-night taco spot with beer, about 1,200 sq ft, rent under $8k a month, mostly students",
+    "businessType": "restaurant",
+    "businessLabel": "late-night taco spot",
+    "pricePoint": 1,
+    "sqft": 1200,
+    "startupBudgetUSD": null,
+    "maxMonthlyRentUSD": 8000,
+    "alcohol": true,
+    "hours": "late_night",
+    "customers": [
+      "students",
+      "nightlife"
+    ],
+    "mustHaves": [],
+    "preferredAreas": []
+  },
+  "assumptions": [
+    "Assumed $ (low prices) because it's a taco spot for students.",
+    "No startup budget was mentioned."
+  ]
+}

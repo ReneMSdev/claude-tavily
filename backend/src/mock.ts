@@ -8,8 +8,21 @@ import type { ApiError } from "../../shared/types.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MOCKS_DIR = path.join(here, "../../shared/mocks");
 
-/** A function, not a constant: .env is loaded after imports are evaluated. */
-export const isMockMode = () => process.env.MOCK === "1";
+/**
+ * MOCK=1 (or "all") mocks every endpoint. MOCK can also list mock names, e.g.
+ * MOCK=site,site-history,site-area,site-competition, to mock only those and run
+ * the rest for real. Functions, not constants: .env is loaded after imports are evaluated.
+ */
+const mockSetting = () => (process.env.MOCK ?? "").trim();
+/** True if any endpoint is mocked. */
+export const isMockMode = () => !["", "0"].includes(mockSetting());
+/** True if this mock name should be served. */
+export function isMocked(name: string): boolean {
+  const v = mockSetting();
+  if (v === "1" || v === "all") return true;
+  if (v === "" || v === "0") return false;
+  return v.split(",").map((x) => x.trim()).includes(name);
+}
 
 /** Mock name for each endpoint, as listed in docs/PLAN.md §5. */
 export const MOCK_ROUTES: { method: "get" | "post"; path: string; mock: string }[] = [
@@ -24,7 +37,7 @@ export const MOCK_ROUTES: { method: "get" | "post"; path: string; mock: string }
   { method: "post", path: "/api/plan", mock: "plan" },
 ];
 
-/** Serves shared/mocks/<name>.json. Used only when MOCK=1. */
+/** Serves shared/mocks/<name>.json. Used only for mocked endpoints. */
 export function serveMock(name: string): RequestHandler {
   return async (_req, res) => {
     try {

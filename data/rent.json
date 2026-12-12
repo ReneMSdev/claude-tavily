@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-12",
+  "citywide": {
+    "minPerSqftUSD": 26.4,
+    "maxPerSqftUSD": 31.39,
+    "basis": "Austin retail average asking rent, Q1\u2013Q2 2026 broker reports (methods differ)",
+    "sources": [
+      {
+        "label": "Partners Austin Retail Q1 2026",
+        "url": "https://partnersrealestate.com/research/austin-retail-q1-2026-quarterly-market-report/",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      {
+        "label": "Transwestern Austin retail factsheet Q1 2026 ($27.21 NNN, 10k+ sq ft)",
+        "url": "https://transwestern.com/Upload/MarketResearchFactsheet_PDF/639135874400276080.pdf",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      {
+        "label": "Matthews Austin Retail Q2 2026",
+        "url": "https://www.matthews.com/insights/austin-retail-q2-2026",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      }
+    ]
+  },
+  "byZip": {}
+}

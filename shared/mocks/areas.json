@@ -1,0 +1,983 @@
+{
+    "top": [
+        {
+            "rank": 1,
+            "area": {
+                "areaId": "48453001849",
+                "name": "Mueller (sample)",
+                "centroid": {
+                    "lat": 30.298,
+                    "lng": -97.705
+                },
+                "population": 8900,
+                "medianIncomeUSD": 118000,
+                "medianAge": 35.2,
+                "daytimeWorkers": 7600,
+                "populationGrowthPct": 18,
+                "crimePer1k": {
+                    "persons": 1.2,
+                    "property": 18,
+                    "society": 1.5
+                },
+                "closures12mo": 3,
+                "openings12mo": 9,
+                "complaints311Per1k": 15,
+                "transitStops": 9,
+                "competitorCounts": {
+                    "cafe": 5,
+                    "restaurant": 12,
+                    "bar": 2,
+                    "food_truck": 2,
+                    "salon": 5,
+                    "retail": 12,
+                    "fitness": 4
+                },
+                "avgRentPerSqftUSD": 33
+            },
+            "fit": {
+                "total": 70,
+                "factors": [
+                    {
+                        "factor": "foot_traffic_estimate",
+                        "label": "Foot traffic (estimate)",
+                        "score": 38,
+                        "weight": 0.176,
+                        "rawValue": "Estimate from 7,600 workers, 9 transit stops",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "rent_affordability",
+                        "label": "Rent vs. budget",
+                        "score": 88,
+                        "weight": 0.145,
+                        "rawValue": "$33.00/sq ft/yr \u2248 $3,300/month for 1,200 sq ft (budget $8,000)",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "safety",
+                        "label": "Safety",
+                        "score": 82,
+                        "weight": 0.139,
+                        "rawValue": "1.2 crimes against people and 18.0 property crimes per 1,000 residents a year",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "residents",
+                        "label": "Residents nearby",
+                        "score": 69,
+                        "weight": 0.116,
+                        "rawValue": "8,900 residents",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "income_fit",
+                        "label": "Income fit",
+                        "score": 54,
+                        "weight": 0.116,
+                        "rawValue": "Median household income $118,000",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "competition_gap",
+                        "label": "Room vs. competitors",
+                        "score": 94,
+                        "weight": 0.116,
+                        "rawValue": "12 restaurants in this area",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "closure_rate",
+                        "label": "Business survival",
+                        "score": 71,
+                        "weight": 0.077,
+                        "rawValue": "3 closed, 9 opened in the last 12 months",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "daytime_workers",
+                        "label": "Daytime workers",
+                        "score": 69,
+                        "weight": 0.068,
+                        "rawValue": "7,600 people work here",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "growth",
+                        "label": "Growth",
+                        "score": 81,
+                        "weight": 0.048,
+                        "rawValue": "Population +18.0% over 5 years",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    }
+                ],
+                "redFlags": [],
+                "summary": "Fit 70/100. Strongest: rent vs. budget ($33.00/sq ft/yr \u2248 $3,300/month for 1,200 sq ft (budget $8,000)); safety (1.2 crimes against people and 18.0 property crimes per 1,000 residents a year). Weakest: foot traffic (estimate) (Estimate from 7,600 workers, 9 transit stops)."
+            },
+            "candidateSites": []
+        },
+        {
+            "rank": 2,
+            "area": {
+                "areaId": "48453000700",
+                "name": "Downtown (sample)",
+                "centroid": {
+                    "lat": 30.2672,
+                    "lng": -97.7431
+                },
+                "population": 9800,
+                "medianIncomeUSD": 88000,
+                "medianAge": 33,
+                "daytimeWorkers": 61000,
+                "populationGrowthPct": 14,
+                "crimePer1k": {
+                    "persons": 9.8,
+                    "property": 92,
+                    "society": 15
+                },
+                "closures12mo": 22,
+                "openings12mo": 25,
+                "complaints311Per1k": 120,
+                "transitStops": 48,
+                "competitorCounts": {
+                    "cafe": 28,
+                    "restaurant": 140,
+                    "bar": 85,
+                    "food_truck": 10,
+                    "salon": 12,
+                    "retail": 60,
+                    "fitness": 9
+                },
+                "avgRentPerSqftUSD": 45
+            },
+            "fit": {
+                "total": 69,
+                "factors": [
+                    {
+                        "factor": "foot_traffic_estimate",
+                        "label": "Foot traffic (estimate)",
+                        "score": 94,
+                        "weight": 0.176,
+                        "rawValue": "Estimate from 61,000 workers, 48 transit stops",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "rent_affordability",
+                        "label": "Rent vs. budget",
+                        "score": 83,
+                        "weight": 0.145,
+                        "rawValue": "$45.00/sq ft/yr \u2248 $4,500/month for 1,200 sq ft (budget $8,000)",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "safety",
+                        "label": "Safety",
+                        "score": 4,
+                        "weight": 0.139,
+                        "rawValue": "9.8 crimes against people and 92.0 property crimes per 1,000 residents a year",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "residents",
+                        "label": "Residents nearby",
+                        "score": 94,
+                        "weight": 0.116,
+                        "rawValue": "9,800 residents",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "income_fit",
+                        "label": "Income fit",
+                        "score": 90,
+                        "weight": 0.116,
+                        "rawValue": "Median household income $88,000",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "competition_gap",
+                        "label": "Room vs. competitors",
+                        "score": 44,
+                        "weight": 0.116,
+                        "rawValue": "140 restaurants in this area",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "closure_rate",
+                        "label": "Business survival",
+                        "score": 46,
+                        "weight": 0.077,
+                        "rawValue": "22 closed, 25 opened in the last 12 months",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "daytime_workers",
+                        "label": "Daytime workers",
+                        "score": 94,
+                        "weight": 0.068,
+                        "rawValue": "61,000 people work here",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "growth",
+                        "label": "Growth",
+                        "score": 69,
+                        "weight": 0.048,
+                        "rawValue": "Population +14.0% over 5 years",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    }
+                ],
+                "redFlags": [],
+                "summary": "Fit 69/100. Strongest: foot traffic (estimate) (Estimate from 61,000 workers, 48 transit stops); rent vs. budget ($45.00/sq ft/yr \u2248 $4,500/month for 1,200 sq ft (budget $8,000)). Weakest: safety (9.8 crimes against people and 92.0 property crimes per 1,000 residents a year)."
+            },
+            "candidateSites": []
+        },
+        {
+            "rank": 3,
+            "area": {
+                "areaId": "48453003802",
+                "name": "The Domain (sample)",
+                "centroid": {
+                    "lat": 30.402,
+                    "lng": -97.725
+                },
+                "population": 6800,
+                "medianIncomeUSD": 105000,
+                "medianAge": 32.5,
+                "daytimeWorkers": 24000,
+                "populationGrowthPct": 22,
+                "crimePer1k": {
+                    "persons": 2.2,
+                    "property": 55,
+                    "society": 3
+                },
+                "closures12mo": 6,
+                "openings12mo": 15,
+                "complaints311Per1k": 25,
+                "transitStops": 10,
+                "competitorCounts": {
+                    "cafe": 10,
+                    "restaurant": 38,
+                    "bar": 15,
+                    "food_truck": 2,
+                    "salon": 7,
+                    "retail": 70,
+                    "fitness": 6
+                },
+                "avgRentPerSqftUSD": 40
+            },
+            "fit": {
+                "total": 66,
+                "factors": [
+                    {
+                        "factor": "foot_traffic_estimate",
+                        "label": "Foot traffic (estimate)",
+                        "score": 50,
+                        "weight": 0.176,
+                        "rawValue": "Estimate from 24,000 workers, 10 transit stops",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "rent_affordability",
+                        "label": "Rent vs. budget",
+                        "score": 85,
+                        "weight": 0.145,
+                        "rawValue": "$40.00/sq ft/yr \u2248 $4,000/month for 1,200 sq ft (budget $8,000)",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "safety",
+                        "label": "Safety",
+                        "score": 49,
+                        "weight": 0.139,
+                        "rawValue": "2.2 crimes against people and 55.0 property crimes per 1,000 residents a year",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "residents",
+                        "label": "Residents nearby",
+                        "score": 44,
+                        "weight": 0.116,
+                        "rawValue": "6,800 residents",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "income_fit",
+                        "label": "Income fit",
+                        "score": 74,
+                        "weight": 0.116,
+                        "rawValue": "Median household income $105,000",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "competition_gap",
+                        "label": "Room vs. competitors",
+                        "score": 81,
+                        "weight": 0.116,
+                        "rawValue": "38 restaurants in this area",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "closure_rate",
+                        "label": "Business survival",
+                        "score": 67,
+                        "weight": 0.077,
+                        "rawValue": "6 closed, 15 opened in the last 12 months",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "daytime_workers",
+                        "label": "Daytime workers",
+                        "score": 81,
+                        "weight": 0.068,
+                        "rawValue": "24,000 people work here",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "growth",
+                        "label": "Growth",
+                        "score": 94,
+                        "weight": 0.048,
+                        "rawValue": "Population +22.0% over 5 years",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    }
+                ],
+                "redFlags": [],
+                "summary": "Fit 66/100. Strongest: rent vs. budget ($40.00/sq ft/yr \u2248 $4,000/month for 1,200 sq ft (budget $8,000)); room vs. competitors (38 restaurants in this area). Weakest: residents nearby (6,800 residents)."
+            },
+            "candidateSites": []
+        },
+        {
+            "rank": 4,
+            "area": {
+                "areaId": "48453001766",
+                "name": "North Lamar / Rundberg (sample)",
+                "centroid": {
+                    "lat": 30.36,
+                    "lng": -97.69
+                },
+                "population": 9300,
+                "medianIncomeUSD": 46000,
+                "medianAge": 31,
+                "daytimeWorkers": 5800,
+                "populationGrowthPct": 5.5,
+                "crimePer1k": {
+                    "persons": 8.9,
+                    "property": 62,
+                    "society": 9.5
+                },
+                "closures12mo": 12,
+                "openings12mo": 10,
+                "complaints311Per1k": 85,
+                "transitStops": 20,
+                "competitorCounts": {
+                    "cafe": 3,
+                    "restaurant": 22,
+                    "bar": 5,
+                    "food_truck": 9,
+                    "salon": 11,
+                    "retail": 18,
+                    "fitness": 3
+                },
+                "avgRentPerSqftUSD": 21
+            },
+            "fit": {
+                "total": 62,
+                "factors": [
+                    {
+                        "factor": "foot_traffic_estimate",
+                        "label": "Foot traffic (estimate)",
+                        "score": 63,
+                        "weight": 0.176,
+                        "rawValue": "Estimate from 5,800 workers, 20 transit stops",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "rent_affordability",
+                        "label": "Rent vs. budget",
+                        "score": 92,
+                        "weight": 0.145,
+                        "rawValue": "$21.00/sq ft/yr \u2248 $2,100/month for 1,200 sq ft (budget $8,000)",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "safety",
+                        "label": "Safety",
+                        "score": 31,
+                        "weight": 0.139,
+                        "rawValue": "8.9 crimes against people and 62.0 property crimes per 1,000 residents a year",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "residents",
+                        "label": "Residents nearby",
+                        "score": 81,
+                        "weight": 0.116,
+                        "rawValue": "9,300 residents",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "income_fit",
+                        "label": "Income fit",
+                        "score": 90,
+                        "weight": 0.116,
+                        "rawValue": "Median household income $46,000",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "competition_gap",
+                        "label": "Room vs. competitors",
+                        "score": 56,
+                        "weight": 0.116,
+                        "rawValue": "22 restaurants in this area",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "closure_rate",
+                        "label": "Business survival",
+                        "score": 37,
+                        "weight": 0.077,
+                        "rawValue": "12 closed, 10 opened in the last 12 months",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "daytime_workers",
+                        "label": "Daytime workers",
+                        "score": 44,
+                        "weight": 0.068,
+                        "rawValue": "5,800 people work here",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "growth",
+                        "label": "Growth",
+                        "score": 19,
+                        "weight": 0.048,
+                        "rawValue": "Population +5.5% over 5 years",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    }
+                ],
+                "redFlags": [],
+                "summary": "Fit 62/100. Strongest: rent vs. budget ($21.00/sq ft/yr \u2248 $2,100/month for 1,200 sq ft (budget $8,000)); foot traffic (estimate) (Estimate from 5,800 workers, 20 transit stops). Weakest: growth (Population +5.5% over 5 years)."
+            },
+            "candidateSites": []
+        },
+        {
+            "rank": 5,
+            "area": {
+                "areaId": "48453000603",
+                "name": "Hyde Park (sample)",
+                "centroid": {
+                    "lat": 30.305,
+                    "lng": -97.729
+                },
+                "population": 7400,
+                "medianIncomeUSD": 64000,
+                "medianAge": 27.8,
+                "daytimeWorkers": 3900,
+                "populationGrowthPct": 3,
+                "crimePer1k": {
+                    "persons": 2,
+                    "property": 29,
+                    "society": 2.5
+                },
+                "closures12mo": 4,
+                "openings12mo": 6,
+                "complaints311Per1k": 30,
+                "transitStops": 12,
+                "competitorCounts": {
+                    "cafe": 6,
+                    "restaurant": 14,
+                    "bar": 4,
+                    "food_truck": 3,
+                    "salon": 6,
+                    "retail": 9,
+                    "fitness": 3
+                },
+                "avgRentPerSqftUSD": 27.5
+            },
+            "fit": {
+                "total": 57,
+                "factors": [
+                    {
+                        "factor": "foot_traffic_estimate",
+                        "label": "Foot traffic (estimate)",
+                        "score": 25,
+                        "weight": 0.176,
+                        "rawValue": "Estimate from 3,900 workers, 12 transit stops",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "rent_affordability",
+                        "label": "Rent vs. budget",
+                        "score": 90,
+                        "weight": 0.145,
+                        "rawValue": "$27.50/sq ft/yr \u2248 $2,750/month for 1,200 sq ft (budget $8,000)",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "safety",
+                        "label": "Safety",
+                        "score": 72,
+                        "weight": 0.139,
+                        "rawValue": "2.0 crimes against people and 29.0 property crimes per 1,000 residents a year",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "residents",
+                        "label": "Residents nearby",
+                        "score": 56,
+                        "weight": 0.116,
+                        "rawValue": "7,400 residents",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "income_fit",
+                        "label": "Income fit",
+                        "score": 90,
+                        "weight": 0.116,
+                        "rawValue": "Median household income $64,000",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "competition_gap",
+                        "label": "Room vs. competitors",
+                        "score": 69,
+                        "weight": 0.116,
+                        "rawValue": "14 restaurants in this area",
+                        "direction": "good",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "closure_rate",
+                        "label": "Business survival",
+                        "score": 54,
+                        "weight": 0.077,
+                        "rawValue": "4 closed, 6 opened in the last 12 months",
+                        "direction": "neutral",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "daytime_workers",
+                        "label": "Daytime workers",
+                        "score": 6,
+                        "weight": 0.068,
+                        "rawValue": "3,900 people work here",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    },
+                    {
+                        "factor": "growth",
+                        "label": "Growth",
+                        "score": 6,
+                        "weight": 0.048,
+                        "rawValue": "Population +3.0% over 5 years",
+                        "direction": "bad",
+                        "sources": [
+                            {
+                                "label": "Sample data, not real",
+                                "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+                                "kind": "estimate",
+                                "retrievedAt": "2026-12-12"
+                            }
+                        ]
+                    }
+                ],
+                "redFlags": [],
+                "summary": "Fit 57/100. Strongest: rent vs. budget ($27.50/sq ft/yr \u2248 $2,750/month for 1,200 sq ft (budget $8,000)); income fit (Median household income $64,000). Weakest: daytime workers (3,900 people work here)."
+            },
+            "candidateSites": []
+        }
+    ],
+    "scores": [
+        {
+            "areaId": "48453001849",
+            "total": 70
+        },
+        {
+            "areaId": "48453000700",
+            "total": 69
+        },
+        {
+            "areaId": "48453003802",
+            "total": 66
+        },
+        {
+            "areaId": "48453001766",
+            "total": 62
+        },
+        {
+            "areaId": "48453000603",
+            "total": 57
+        },
+        {
+            "areaId": "48453001310",
+            "total": 54
+        },
+        {
+            "areaId": "48453000902",
+            "total": 54
+        },
+        {
+            "areaId": "48453002432",
+            "total": 46
+        }
+    ],
+    "cityAverage": {
+        "medianIncomeUSD": 84875,
+        "crimePer1k": {
+            "persons": 4.7,
+            "property": 48.8,
+            "society": 6.1
+        },
+        "complaints311Per1k": 56.1,
+        "avgRentPerSqftUSD": 33.06
+    }
+}

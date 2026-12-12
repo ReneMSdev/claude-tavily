@@ -1,0 +1,291 @@
+{
+  "permits": [
+    {
+      "id": "assumed-name",
+      "title": "Assumed name (DBA) certificate",
+      "agency": "county",
+      "agencyName": "Travis County Clerk",
+      "phase": 1,
+      "feeUSD": {
+        "min": 25,
+        "max": 25
+      },
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [
+        "Owner ID"
+      ],
+      "plainLanguage": "Registers the name your business uses with the county.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "sales-tax-permit",
+      "title": "Sales and use tax permit",
+      "agency": "state",
+      "agencyName": "Texas Comptroller",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 2
+      },
+      "dependsOn": [],
+      "documents": [
+        "EIN or SSN"
+      ],
+      "plainLanguage": "Lets you collect sales tax from customers.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "certificate-of-occupancy",
+      "title": "Certificate of occupancy",
+      "agency": "city",
+      "agencyName": "City of Austin Development Services",
+      "phase": 2,
+      "feeUSD": {
+        "min": 300,
+        "max": 900
+      },
+      "weeks": {
+        "min": 4,
+        "max": 10
+      },
+      "dependsOn": [
+        "assumed-name"
+      ],
+      "documents": [
+        "Floor plan",
+        "Lease"
+      ],
+      "plainLanguage": "The city's OK to use the space for your kind of business.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      },
+      "appliesBecause": "The last business here was a different kind of business"
+    },
+    {
+      "id": "food-permit",
+      "title": "Food enterprise permit",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 3,
+      "feeUSD": {
+        "min": 400,
+        "max": 900
+      },
+      "weeks": {
+        "min": 2,
+        "max": 4
+      },
+      "dependsOn": [
+        "certificate-of-occupancy"
+      ],
+      "documents": [
+        "Menu",
+        "Equipment list"
+      ],
+      "plainLanguage": "Required before you can serve food.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      },
+      "appliesBecause": "You'll prepare or serve food or drinks"
+    },
+    {
+      "id": "tabc-permit",
+      "title": "Beer and wine permit",
+      "agency": "state",
+      "agencyName": "Texas Alcoholic Beverage Commission",
+      "phase": 3,
+      "feeUSD": {
+        "min": 250,
+        "max": 1200
+      },
+      "weeks": {
+        "min": 6,
+        "max": 10
+      },
+      "dependsOn": [
+        "certificate-of-occupancy",
+        "sales-tax-permit"
+      ],
+      "documents": [
+        "Sales tax permit",
+        "Floor plan"
+      ],
+      "plainLanguage": "Lets you sell beer and wine.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      },
+      "appliesBecause": "You plan to sell alcohol"
+    },
+    {
+      "id": "final-inspection",
+      "title": "Final health and fire inspections",
+      "agency": "city",
+      "agencyName": "City of Austin",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 2
+      },
+      "dependsOn": [
+        "food-permit",
+        "tabc-permit"
+      ],
+      "documents": [],
+      "plainLanguage": "Inspectors check the space before opening day.",
+      "required": true,
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    }
+  ],
+  "costs": {
+    "startup": [
+      {
+        "label": "Security deposit (about 2 months' rent)",
+        "amountUSD": {
+          "min": 6278,
+          "max": 6278
+        },
+        "basis": "Typical for commercial leases",
+        "kind": "estimate"
+      },
+      {
+        "label": "Permit and license fees",
+        "amountUSD": {
+          "min": 975,
+          "max": 3025
+        },
+        "basis": "Sum of published fees for 4 of 6 steps (sample)",
+        "kind": "data",
+        "source": {
+          "label": "Sample data, not real",
+          "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+          "kind": "estimate",
+          "retrievedAt": "2026-12-12"
+        }
+      },
+      {
+        "label": "Kitchen build-out and equipment",
+        "amountUSD": {
+          "min": 60000,
+          "max": 140000
+        },
+        "basis": "Sample estimate for a small counter-service kitchen",
+        "kind": "estimate"
+      }
+    ],
+    "monthly": [
+      {
+        "label": "Rent (1,200 sq ft × $31.39/sq ft/yr)",
+        "amountUSD": {
+          "min": 3139,
+          "max": 3139
+        },
+        "basis": "Austin retail average, Q2 2026",
+        "kind": "data",
+        "source": {
+          "label": "Matthews Austin Retail Q2 2026",
+          "url": "https://www.matthews.com/insights/austin-retail-q2-2026",
+          "kind": "web",
+          "retrievedAt": "2026-12-12"
+        }
+      },
+      {
+        "label": "Payroll",
+        "amountUSD": {
+          "min": 18000,
+          "max": 30000
+        },
+        "basis": "Sample estimate: 6–9 staff",
+        "kind": "estimate"
+      },
+      {
+        "label": "Utilities",
+        "amountUSD": {
+          "min": 1500,
+          "max": 3000
+        },
+        "basis": "Sample estimate",
+        "kind": "estimate"
+      }
+    ],
+    "startupTotal": {
+      "min": 67253,
+      "max": 149303
+    },
+    "monthlyTotal": {
+      "min": 22639,
+      "max": 36139
+    }
+  },
+  "timeline": {
+    "totalWeeks": {
+      "min": 11,
+      "max": 23
+    },
+    "criticalPath": [
+      "assumed-name",
+      "certificate-of-occupancy",
+      "tabc-permit",
+      "final-inspection"
+    ]
+  },
+  "tips": [
+    {
+      "title": "Stay open late",
+      "detail": "Every taco spot within ½ mile closes by 10pm. Opening until 2am serves the late crowd nobody else does.",
+      "evidence": "No taco spot within ½ mile is open after 10pm.",
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
+      "title": "Make parking easy",
+      "detail": "Reviews nearby complain about parking. Point customers to the pay stations and offer pickup.",
+      "evidence": "Sample Taqueria One: 37 reviews mention parking.",
+      "source": {
+        "label": "Sample data, not real",
+        "url": "https://github.com/ReneMSdev/claude-tavily/blob/main/shared/mocks",
+        "kind": "estimate",
+        "retrievedAt": "2026-12-12"
+      }
+    }
+  ],
+  "disclaimer": "This plan is a starting point built from public sources and estimates. Fees, steps and timelines change; confirm each one with the agency before you apply or sign a lease."
+}

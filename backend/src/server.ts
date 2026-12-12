@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import express from "express";
 import { tavily } from "@tavily/core";
-import { isMockMode, MOCK_ROUTES, serveMock } from "./mock.js";
+import { isMockMode, isMocked, MOCK_ROUTES, serveMock } from "./mock.js";
 import { areasRouter } from "./routes/areas.js";
 import { closuresRouter } from "./routes/closures.js";
 import { planRouter } from "./routes/plan.js";
@@ -17,7 +17,7 @@ dotenv.config({ path: [path.join(here, "../.env"), path.join(here, "../../.env")
 const PORT = Number(process.env.BACKEND_PORT ?? 8001);
 const MOCK = isMockMode();
 const apiKey = process.env.TAVILY_API_KEY;
-if (!apiKey && !MOCK) {
+if (!apiKey && !MOCK && process.env.AI_OFFLINE !== "1") {
   console.error("TAVILY_API_KEY is not set. Add it to the .env file at the repo root, or set MOCK=1.");
   process.exit(1);
 }
@@ -27,9 +27,11 @@ const app = express();
 app.use(express.json({ limit: "100kb" }));
 
 // MOCK=1: every app endpoint serves shared/mocks/<name>.json instead of calling real services.
+// MOCK=<names>: only those endpoints do (see mock.ts).
 if (MOCK) {
-  for (const r of MOCK_ROUTES) app[r.method](r.path, serveMock(r.mock));
-  console.log("MOCK=1: serving shared/mocks/*.json");
+  const mocked = MOCK_ROUTES.filter((r) => isMocked(r.mock));
+  for (const r of mocked) app[r.method](r.path, serveMock(r.mock));
+  console.log(`MOCK: serving shared/mocks/*.json for ${mocked.map((r) => r.mock).join(", ")}`);
 }
 
 // Real endpoints. Each owner edits only their own route file (docs/PLAN.md §3).
