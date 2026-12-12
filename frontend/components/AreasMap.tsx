@@ -105,6 +105,23 @@ export default function AreasMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layerState, hoverId, selectedId, byId]);
 
+  // Marker icons must stay the same object across hovers: a new icon replaces the marker's
+  // DOM element under the cursor, so `mouseout` never fires and its tooltip stays open.
+  const markerRefs = useRef(new Map<string, L.Marker>());
+  const icons = useRef(new Map<string, L.DivIcon>());
+  const iconFor = (rank: number, value: number) => {
+    const key = `${rank}:${value}`;
+    let icon = icons.current.get(key);
+    if (!icon) {
+      icon = L.divIcon({ className: "map-marker", html: `<span>${rank}</span><b>${value}</b>`, iconSize: [58, 30], iconAnchor: [29, 15] });
+      icons.current.set(key, icon);
+    }
+    return icon;
+  };
+  useEffect(() => {
+    for (const [id, m] of markerRefs.current) m.getElement()?.classList.toggle("on", id === hoverId || id === selectedId);
+  }, [hoverId, selectedId, ranked]);
+
   const tooltipHtml = (id: string, name: string) => {
     const { byId: m, layerState: st, siteCounts: counts } = live.current;
     const s = m.get(id);
@@ -155,12 +172,11 @@ export default function AreasMap({
           <Marker
             key={r.score.areaId}
             position={[r.score.centroid.lat, r.score.centroid.lng]}
-            icon={L.divIcon({
-              className: `map-marker ${r.score.areaId === hoverId || r.score.areaId === selectedId ? "on" : ""}`,
-              html: `<span>${r.rank}</span><b>${r.value}</b>`,
-              iconSize: [58, 30],
-              iconAnchor: [29, 15],
-            })}
+            ref={(m) => {
+              if (m) markerRefs.current.set(r.score.areaId, m);
+              else markerRefs.current.delete(r.score.areaId);
+            }}
+            icon={iconFor(r.rank, r.value)}
             eventHandlers={{
               click: () => onSelect(r.score.areaId),
               mouseover: () => onHover(r.score.areaId),
@@ -215,9 +231,11 @@ function ZoomControl() {
     // Hover tooltips can get stranded when the map moves under the cursor; clear them.
     const clear = () => map.eachLayer((l) => (l as L.Layer & { closeTooltip?: () => void }).closeTooltip?.());
     map.on("movestart", clear);
+    map.on("mouseout", clear);
     return () => {
       c.remove();
       map.off("movestart", clear);
+      map.off("mouseout", clear);
     };
   }, [map]);
   return null;

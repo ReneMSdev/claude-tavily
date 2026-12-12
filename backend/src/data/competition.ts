@@ -1,8 +1,9 @@
 // Owner: A (Data). GET /api/site/competition?address=&type=
-// Built from open data only (no Google Places key): Austin food inspections for who is
-// open nearby, Texas mixed beverage receipts for alcohol revenue.
+// Austin food inspections for who is open nearby, Texas mixed beverage receipts for
+// alcohol revenue, plus Google Places ratings and hours when GOOGLE_PLACES_API_KEY is set.
 import type { Request } from "express";
 import type { BusinessType, Competitor, LatLng, SiteCompetition } from "../../../shared/types.js";
+import { nearbyPlaces, placesSource } from "./places.js";
 import { HttpError, requireQuery } from "../lib/http.js";
 import { AUSTIN, TEXAS, distanceM, geocode, openDataSource, soql, soqlString, withinCircle } from "./opendata.js";
 
@@ -172,5 +173,51 @@ export async function getCompetition(req: Request): Promise<SiteCompetition> {
     gaps.push(`Competition for ${many} isn't covered by city food inspection data; ${within(all, MILE / 2)} food businesses within ½ mile show foot traffic.`);
   }
 
-  return { competitors: same.slice(0, 25), counts, gaps: gaps.slice(0, 3) };
+  // Google Places: ratings, reviews, price level and hours (optional; [] without a key).
+  let competitors = same.slice(0, 25);
+  try {
+    const places = await nearbyPlaces(p, type);
+    if (places.length) {
+      const words = (s: string) => new Set(normName(s).split(" ").filter((w) => w.length > 2 && !["THE", "AND", "CAFE", "BAR", "RESTAURANT", "AUSTIN", "LLC", "INC"].includes(w)));
+      const sameName = (a: string, b: string) => {
+        const wa = words(a);
+        return [...words(b)].some((w) => wa.has(w));
+      };
+      const used = new Set<string>();
+      competitors = competitors.map((c) => {
+        const m = places.find((pl) => !used.has(pl.id) && distanceM(pl.location, c.location) < 200 && sameName(pl.name, c.name));
+        if (!m) return c;
+        used.add(m.id);
+        return { ...c, rating: m.rating, reviewCount: m.reviewCount, priceLevel: m.priceLevel, openLate: m.openLate ?? c.openLate, status: m.status };
+      });
+      // Places the city data missed (e.g. bars without food permits) are competitors too.
+      for (const pl of places) {
+        if (used.has(pl.id)) continue;
+        competitors.push({
+          id: `google-${pl.id}`,
+          name: pl.name,
+          businessType: type,
+          location: pl.location,
+          distanceM: distanceM(p, pl.location),
+          rating: pl.rating,
+          reviewCount: pl.reviewCount,
+          priceLevel: pl.priceLevel,
+          openLate: pl.openLate,
+          status: pl.status,
+          alcoholRevenueMonthlyUSD: null,
+          reviewThemes: [],
+          source: { ...placesSource(), url: pl.mapsUrl },
+        });
+      }
+      competitors = competitors.sort((a, b) => a.distanceM - b.distanceM).slice(0, 25);
+      const known = competitors.filter((c) => c.distanceM <= MILE / 2 && c.openLate !== null);
+      const late = known.filter((c) => c.openLate).length;
+      if (known.length >= 3 && foodTypes.includes(type))
+        gaps.unshift(late === 0 ? `None of the ${known.length} nearby ${many} with listed hours is open after 10pm.` : `${late} of ${known.length} nearby ${many} with listed hours stay open after 10pm.`);
+    }
+  } catch (err) {
+    console.warn("Google Places skipped:", (err as Error).message);
+  }
+
+  return { competitors, counts, gaps: gaps.slice(0, 3) };
 }
