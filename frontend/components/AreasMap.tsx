@@ -230,12 +230,22 @@ function ZoomControl() {
     c.addTo(map);
     // Hover tooltips can get stranded when the map moves under the cursor; clear them.
     const clear = () => map.eachLayer((l) => (l as L.Layer & { closeTooltip?: () => void }).closeTooltip?.());
+    // Only one tooltip at a time. Restyling and bringToFront() on hover move SVG paths
+    // under the cursor, so some `mouseout` events never fire and tooltips stack up.
+    type WithTooltip = L.Layer & { getTooltip?: () => L.Tooltip | undefined; isTooltipOpen?: () => boolean };
+    const onlyOne = (e: L.TooltipEvent) =>
+      map.eachLayer((l) => {
+        const w = l as WithTooltip;
+        if (w.getTooltip?.() !== e.tooltip && w.isTooltipOpen?.()) w.closeTooltip();
+      });
     map.on("movestart", clear);
     map.on("mouseout", clear);
+    map.on("tooltipopen", onlyOne);
     return () => {
       c.remove();
       map.off("movestart", clear);
       map.off("mouseout", clear);
+      map.off("tooltipopen", onlyOne);
     };
   }, [map]);
   return null;
