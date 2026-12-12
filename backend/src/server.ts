@@ -3,20 +3,37 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import express from "express";
 import { tavily } from "@tavily/core";
+import { isMockMode, MOCK_ROUTES, serveMock } from "./mock.js";
+import { areasRouter } from "./routes/areas.js";
+import { closuresRouter } from "./routes/closures.js";
+import { planRouter } from "./routes/plan.js";
+import { profileRouter } from "./routes/profile.js";
+import { siteRouter } from "./routes/site.js";
 
 // Load the shared .env at the repo root (backend/.env, if present, wins).
 const here = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: [path.join(here, "../.env"), path.join(here, "../../.env")], quiet: true });
 
 const PORT = Number(process.env.BACKEND_PORT ?? 8001);
+const MOCK = isMockMode();
 const apiKey = process.env.TAVILY_API_KEY;
-if (!apiKey) {
-  console.error("TAVILY_API_KEY is not set. Add it to the .env file at the repo root.");
+if (!apiKey && !MOCK) {
+  console.error("TAVILY_API_KEY is not set. Add it to the .env file at the repo root, or set MOCK=1.");
   process.exit(1);
 }
 
-const client = tavily({ apiKey });
+const client = apiKey ? tavily({ apiKey }) : null;
 const app = express();
+app.use(express.json({ limit: "100kb" }));
+
+// MOCK=1: every app endpoint serves shared/mocks/<name>.json instead of calling real services.
+if (MOCK) {
+  for (const r of MOCK_ROUTES) app[r.method](r.path, serveMock(r.mock));
+  console.log("MOCK=1: serving shared/mocks/*.json");
+}
+
+// Real endpoints. Each owner edits only their own route file (docs/PLAN.md §3).
+app.use("/api", siteRouter, profileRouter, areasRouter, closuresRouter, planRouter);
 
 export interface SearchResult {
   title: string;
@@ -45,6 +62,10 @@ app.get("/api/search", async (req, res) => {
   }
   if (q.length > 400) {
     res.status(400).json({ error: "Query is too long (max 400 characters)." });
+    return;
+  }
+  if (!client) {
+    res.status(503).json({ error: "TAVILY_API_KEY is not set." });
     return;
   }
   const topic = req.query.topic === "news" ? "news" : "general";
