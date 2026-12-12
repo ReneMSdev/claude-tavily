@@ -303,7 +303,12 @@ function HistoryTimeline({ history, closures }: { history: SiteHistory; closures
                   {usdShort(t.alcoholRevenue.totalUSD)} alcohol sales over {t.alcoholRevenue.months} months
                 </span>
               )}
-              {t.end && reasons === null && <span className="muted small">Looking for why it closed…</span>}
+              {t.end && reasons === null && closures.status === "error" && (
+                <span className="muted small">Couldn&apos;t check why it closed. See the closures section below.</span>
+              )}
+              {t.end && reasons === null && closures.status !== "error" && (
+                <span className="muted small">Looking for why it closed…</span>
+              )}
               {reasons?.map((r, i) => <ReasonChip key={i} reason={r} />)}
               {t.end && reasons && reasons.length === 0 && <span className="muted small">No closure reason found</span>}
               <SourceBadge sources={t.sources} />
