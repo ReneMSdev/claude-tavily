@@ -1,26 +1,28 @@
 import Link from "next/link";
 import type { BusinessProfile } from "../../shared/types";
-import { appHref } from "@/lib/profile-url";
-import { profileChips } from "@/lib/format";
+import { appHref, type AppPath } from "@/lib/profile-url";
+import ProfileBar from "./ProfileBar";
 
 type Step = 1 | 2 | 3 | 4;
 
-const STEPS: { n: Step; label: string; path: "/" | "/areas" | "/site" | "/plan" }[] = [
+const STEPS: { n: Step; label: string; path: AppPath }[] = [
   { n: 1, label: "Describe", path: "/" },
   { n: 2, label: "Where", path: "/areas" },
   { n: 3, label: "Site", path: "/site" },
   { n: 4, label: "Plan", path: "/plan" },
 ];
 
-/** Brand, the 1–4 stepper, and (on screens 2–4) the profile bar. */
+/** Brand, the 1–4 stepper, and (on screens 2–4) the editable profile bar. */
 export default function AppHeader({
   current,
   profile,
   address,
+  notes = [],
 }: {
   current: Step;
   profile: BusinessProfile | null;
   address?: string | null;
+  notes?: string[];
 }) {
   // A step is reachable once its inputs exist.
   const reachable = (n: Step) =>
@@ -49,7 +51,7 @@ export default function AppHeader({
               return (
                 <li key={s.n} className="step">
                   {reachable(s.n) ? (
-                    <Link href={appHref(s.path, profile, s.n >= 3 ? address : null)}>{label}</Link>
+                    <Link href={appHref(s.path, profile, s.n >= 3 ? address : null, notes)}>{label}</Link>
                   ) : (
                     <span className="step-disabled">{label}</span>
                   )}
@@ -60,19 +62,7 @@ export default function AppHeader({
         </nav>
       </header>
       {current > 1 && profile && (
-        <div className="profile-bar">
-          <span className="muted">Your business:</span>
-          <ul className="chips" aria-label="Business profile">
-            {profileChips(profile).map((c) => (
-              <li key={c} className="chip">
-                {c}
-              </li>
-            ))}
-          </ul>
-          <Link href={appHref("/", profile)} className="edit-link">
-            Edit ✎
-          </Link>
-        </div>
+        <ProfileBar profile={profile} path={STEPS[current - 1].path} address={address} notes={notes} />
       )}
     </>
   );
