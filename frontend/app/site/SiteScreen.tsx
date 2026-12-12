@@ -25,7 +25,15 @@ import { appHref } from "@/lib/profile-url";
 const DIR = { good: "▲", neutral: "●", bad: "▼" } as const;
 const DIR_LABEL = { good: "helps", neutral: "neutral", bad: "hurts" } as const;
 
-export default function SiteScreen({ profile, address }: { profile: BusinessProfile | null; address: string }) {
+export default function SiteScreen({
+  profile,
+  address,
+  notes,
+}: {
+  profile: BusinessProfile | null;
+  address: string;
+  notes: string[];
+}) {
   const a = encodeURIComponent(address);
   const type = profile ? `&type=${profile.businessType}` : "";
   const has = !!address;
@@ -46,7 +54,7 @@ export default function SiteScreen({ profile, address }: { profile: BusinessProf
           <div className="wrap stack">
             <h1>Which address?</h1>
             <p>
-              Pick an area on the <Link href={appHref("/areas", profile)}>map</Link>, or{" "}
+              Pick an area on the <Link href={appHref("/areas", profile, null, notes)}>map</Link>, or{" "}
               <Link href={appHref("/", profile)}>enter an address</Link>.
             </p>
           </div>
@@ -59,7 +67,7 @@ export default function SiteScreen({ profile, address }: { profile: BusinessProf
 
   return (
     <div className="app">
-      <AppHeader current={3} profile={profile} address={address} />
+      <AppHeader current={3} profile={profile} address={address} notes={notes} />
 
       <section className="band mint">
         <div className="wrap stack" style={{ gap: 28 }}>
@@ -141,7 +149,7 @@ export default function SiteScreen({ profile, address }: { profile: BusinessProf
             Every number links to its source. Foot traffic is always an estimate.
           </p>
           {profile ? (
-            <Link href={appHref("/plan", profile, address)} className="btn mint">
+            <Link href={appHref("/plan", profile, address, notes)} className="btn mint">
               Build my plan ›
             </Link>
           ) : (
