@@ -1,0 +1,531 @@
+{
+  "businessType": "bar",
+  "generatedAt": "2026-12-12",
+  "reviewed": false,
+  "steps": [
+    {
+      "id": "assumed-name-dba",
+      "title": "Register an Assumed Name (DBA) with Travis County",
+      "agency": "county",
+      "agencyName": "Travis County Clerk, Recording Division",
+      "phase": 1,
+      "feeUSD": {
+        "min": 23,
+        "max": 23
+      },
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [
+        "Assumed Name Certificate form (notarized if mailed)",
+        "Valid government-issued ID for all owners (if filing in person)",
+        "Payment (cash, check, credit card, cashier's check or money order)"
+      ],
+      "plainLanguage": "If you run the bar as a sole proprietor under a business name, register that name with the Travis County Clerk. The fee is $23 for the name and one owner, plus $0.50 for each extra owner and $2 per acknowledgment if you file in the office.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "DBAs - Travis County Clerk",
+        "url": "https://countyclerk.traviscountytx.gov/departments/recording/dbas",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "form-business-entity",
+      "title": "Form your LLC, corporation, or partnership with the Texas Secretary of State",
+      "agency": "state",
+      "agencyName": "Texas Secretary of State",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [],
+      "documents": [
+        "Business formation filing for your chosen structure"
+      ],
+      "plainLanguage": "If you choose an LLC, corporation, or partnership, you file it with the Texas Secretary of State. Talk to a lawyer or accountant first to pick the right structure.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "federal-tax-registration",
+      "title": "Set up federal tax and employment tax accounts with the IRS",
+      "agency": "federal",
+      "agencyName": "Internal Revenue Service (IRS)",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "The IRS handles federal business taxes and taxes on employee pay. Find out which federal taxes your bar must pay and set up your accounts.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "texas-sales-tax",
+      "title": "Register for Texas sales and franchise taxes",
+      "agency": "state",
+      "agencyName": "Texas Comptroller of Public Accounts",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "The Texas Comptroller collects state and local sales tax and franchise tax. Register with them so you can legally collect sales tax from customers.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "texas-employment-tax",
+      "title": "Register for state employment taxes",
+      "agency": "state",
+      "agencyName": "Texas Workforce Commission",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "If you hire workers, the Texas Workforce Commission explains the state employment taxes you must pay. Set this up before your first payroll.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "confirm-zoning-alcohol",
+      "title": "Confirm your location allows a cocktail lounge (bar)",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 2,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [],
+      "documents": [
+        "Business address"
+      ],
+      "plainLanguage": "A bar (cocktail lounge) is allowed in the CBD zone and needs special approval in some others, and you generally cannot sell alcohol within 300 feet of a church, school, or public hospital. Check this before you sign a lease.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Alcoholic Beverage Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "commercial-building-permit",
+      "title": "Get a commercial building permit for remodeling",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 2,
+      "feeUSD": null,
+      "weeks": {
+        "min": 8,
+        "max": 26
+      },
+      "dependsOn": [],
+      "documents": [
+        "Commercial Building Permit Web Form",
+        "Official address with suite number",
+        "Detailed description of work, including any change of use"
+      ],
+      "plainLanguage": "If you will build, change, repair, or convert any part of the space, you need a building permit from the City. Describe all the work clearly, including any change in how the space is used.",
+      "required": false,
+      "onlyIf": "construction",
+      "source": {
+        "label": "Small Business Permitting | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/ti-et/development-services/small-business-permitting",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-plan-review",
+      "title": "Food Enterprise Plan Review",
+      "agency": "city",
+      "agencyName": "Austin Development Services / Austin Public Health",
+      "phase": 2,
+      "feeUSD": {
+        "min": 221,
+        "max": 312
+      },
+      "weeks": {
+        "min": 2,
+        "max": 6
+      },
+      "dependsOn": [],
+      "documents": [
+        "Food Enterprise Plan Review Application (PDF)",
+        "Building plans submitted through Commercial Plan Review"
+      ],
+      "plainLanguage": "If your bar will serve food and you are building or remodeling, the City must review your plans to make sure they meet health rules. Fees run from $221 to $312 depending on size and type of work.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Fixed Food Establishments | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/fixed-food-establishments",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "sign-permit",
+      "title": "Get a sign permit",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 2,
+      "feeUSD": null,
+      "weeks": {
+        "min": 2,
+        "max": 6
+      },
+      "dependsOn": [],
+      "documents": [
+        "Sign permit application in the AB+C Portal"
+      ],
+      "plainLanguage": "You need a permit before putting up an outdoor sign, like a wall, awning, or roof sign. Apply online through the AB+C Portal.",
+      "required": false,
+      "onlyIf": "signage",
+      "source": {
+        "label": "Small Business Permitting | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/ti-et/development-services/small-business-permitting",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "tabc-application",
+      "title": "Apply for a TABC alcoholic beverage permit in AIMS",
+      "agency": "state",
+      "agencyName": "Texas Alcoholic Beverage Commission (TABC)",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 6,
+        "max": 12
+      },
+      "dependsOn": [
+        "confirm-zoning-alcohol"
+      ],
+      "documents": [
+        "AIMS online account and application"
+      ],
+      "plainLanguage": "Create an account in the state's AIMS system and apply for your alcohol permit from TABC. Call TABC at 512-206-3333 with questions.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Alcoholic Beverage Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "city-clerk-tracking-number",
+      "title": "Get a tracking number from the Austin City Clerk",
+      "agency": "city",
+      "agencyName": "Austin City Clerk's Office",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [
+        "tabc-application"
+      ],
+      "documents": [
+        "Complete business address",
+        "Trade name",
+        "LLC or applicant business name",
+        "Contact person's first and last name",
+        "Contact phone number",
+        "Contact email",
+        "Liquor license type (letter code)"
+      ],
+      "plainLanguage": "After you submit your TABC application, call the City Clerk at 512-974-2210 to get a tracking number. This number lets you follow your application through the City's review.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Alcoholic Beverage Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "alcohol-zoning-review",
+      "title": "Submit tracking number for City zoning review",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "city-clerk-tracking-number"
+      ],
+      "documents": [
+        "City Clerk tracking number",
+        "AB+C Portal account",
+        "Alcoholic Beverage Permits Web Form"
+      ],
+      "plainLanguage": "Send your tracking number to Development Services using the online web form so they can confirm alcohol sales are allowed at your address. Your request is not complete until you pay the invoice they email you.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Alcoholic Beverage Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "city-clerk-certification",
+      "title": "Get the City Clerk's signature on your TABC application",
+      "agency": "city",
+      "agencyName": "Austin City Clerk's Office",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 2
+      },
+      "dependsOn": [
+        "alcohol-zoning-review"
+      ],
+      "documents": [
+        "TABC application",
+        "City Clerk tracking number"
+      ],
+      "plainLanguage": "Once zoning is approved, the City Clerk will contact you, and you make an appointment to get the Clerk's signature. TABC needs this City approval before you can sell alcohol.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Apply for an alcoholic beverage permit | City of Austin Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/department/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "tabc-late-hours-permit",
+      "title": "Get a TABC late-hours permit (optional)",
+      "agency": "state",
+      "agencyName": "Texas Alcoholic Beverage Commission (TABC)",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 2,
+        "max": 8
+      },
+      "dependsOn": [
+        "tabc-application"
+      ],
+      "documents": [],
+      "plainLanguage": "If you want to serve alcohol between midnight and 2 a.m., you need a late-hours permit from TABC. Ask for it with your alcohol permit.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Alcoholic Beverage Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/alcoholic-beverage-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "outdoor-amplified-sound-permit",
+      "title": "Get an outdoor amplified sound permit",
+      "agency": "city",
+      "agencyName": "Austin Arts, Culture, Music and Entertainment – Entertainment and Nightlife Services",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 2,
+        "max": 6
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "If you play music or use speakers or microphones outdoors, you need a City sound permit. Check which type of permit fits your bar.",
+      "required": false,
+      "onlyIf": "music",
+      "source": {
+        "label": "Entertainment and Nightlife Services | Austin Arts, Culture, Music and Entertainment | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/arts-culture/entertainment-and-permitting-services",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "building-inspections",
+      "title": "Pass building inspections",
+      "agency": "city",
+      "agencyName": "Austin Development Services – Building Inspection Division",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 4
+      },
+      "dependsOn": [
+        "commercial-building-permit"
+      ],
+      "documents": [
+        "Paper copy of the approved plan set kept on site"
+      ],
+      "plainLanguage": "Your contractor schedules inspections during and after the work, online through AB+C or by phone. Keep a printed copy of the approved plans on site or you may fail.",
+      "required": false,
+      "onlyIf": "construction",
+      "source": {
+        "label": "Building Inspections | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/building-inspections",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-pre-opening-inspection",
+      "title": "Pass the health pre-opening inspection",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 2
+      },
+      "dependsOn": [
+        "food-plan-review"
+      ],
+      "documents": [
+        "Pre-Opening Inspection Application",
+        "Operational Permit Application"
+      ],
+      "plainLanguage": "Before you open, a health inspector checks that your kitchen was built as approved and all equipment works. You must pass before you can get your food permit.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Fixed Food Establishments | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/fixed-food-establishments",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "certificate-of-occupancy",
+      "title": "Get a Certificate of Occupancy",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "building-inspections"
+      ],
+      "documents": [
+        "Commercial Temporary Certificate of Occupancy form (if you need a TCO)"
+      ],
+      "plainLanguage": "If the space was used for something else before, you need a Certificate of Occupancy showing it is safe and legal to use as a bar. It is issued after you pass your final inspection.",
+      "required": false,
+      "onlyIf": "change_of_use",
+      "source": {
+        "label": "Certificate of Occupancy | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/certificate-occupancy",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-operating-permit",
+      "title": "Get a Food Enterprise Operating Permit",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 2
+      },
+      "dependsOn": [
+        "food-pre-opening-inspection"
+      ],
+      "documents": [
+        "Operational Permit Application"
+      ],
+      "plainLanguage": "If you serve food, you need this health permit, which is issued after you pass the pre-opening inspection. You must renew it every year.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Fixed Food Establishments | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/fixed-food-establishments",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    }
+  ],
+  "weeksFilled": true
+}

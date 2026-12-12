@@ -1,0 +1,423 @@
+{
+  "businessType": "food_truck",
+  "generatedAt": "2026-12-12",
+  "reviewed": false,
+  "steps": [
+    {
+      "id": "assumed-name-dba",
+      "title": "File an Assumed Name (DBA) Certificate",
+      "agency": "county",
+      "agencyName": "Travis County Clerk's Office",
+      "phase": 1,
+      "feeUSD": {
+        "min": 23,
+        "max": 23
+      },
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [
+        "Assumed Name Records Certificate of Ownership for Unincorporated Business or Profession Form"
+      ],
+      "plainLanguage": "If you run your food truck as a sole owner under a business name that is not your own name, you file that name with the county. The certificate costs $23 plus $0.50 for each extra owner listed, and it lasts 10 years.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Recording Fee Information - Travis County Clerk",
+        "url": "https://countyclerk.traviscountytx.gov/departments/recording/fee-information",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "state-business-entity",
+      "title": "Register a partnership, LLC, or corporation with the Texas Secretary of State",
+      "agency": "state",
+      "agencyName": "Texas Secretary of State",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 3
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "If you set up your business as a partnership, LLC, or corporation, you file it with the Texas Secretary of State. A lawyer or accountant can help you pick the right type.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "federal-tax-registration",
+      "title": "Set up federal tax responsibilities with the IRS",
+      "agency": "federal",
+      "agencyName": "Internal Revenue Service (IRS)",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 0
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "Learn which federal taxes your business owes, including employment taxes if you hire workers. The IRS website and the local IRS help center can guide you.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "texas-sales-tax",
+      "title": "Register for sales tax with the Texas Comptroller",
+      "agency": "state",
+      "agencyName": "Texas Comptroller of Public Accounts",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "The Texas Comptroller collects state and local sales tax. Register with them so you can collect sales tax on the food you sell.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "twc-employment-tax",
+      "title": "Register for state employment tax with the Texas Workforce Commission",
+      "agency": "state",
+      "agencyName": "Texas Workforce Commission",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "If you hire employees, check with the Texas Workforce Commission about the state employment taxes you must pay.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "business-property-tax",
+      "title": "Report business property to the Travis Central Appraisal District",
+      "agency": "county",
+      "agencyName": "Travis Central Appraisal District (TCAD)",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "Property you use to make money, like your truck and equipment, may be taxed. Contact the Travis Central Appraisal District to find out what you owe.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "central-prep-facility",
+      "title": "Get a Central Preparation Facility contract",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 2,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 4
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [
+        "Central Preparation Facility Contract",
+        "Central Preparation Facility Certification (for facilities outside Austin/Travis County)"
+      ],
+      "plainLanguage": "Food trucks need a home-base commercial kitchen to prep food, clean, and get supplies. Sign a contract with an approved facility, and get extra certification if it is outside Austin or Travis County.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "restroom-agreement",
+      "title": "Sign a Restroom Facility Agreement",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 2,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [
+        "Restroom Facility Agreement"
+      ],
+      "plainLanguage": "Your workers need a bathroom they can use near where the truck parks. Get a written agreement with a nearby business that lets your staff use its restroom.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "certified-food-manager",
+      "title": "Have a Certified Food Manager",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [],
+      "documents": [
+        "Certified Food Manager certificate"
+      ],
+      "plainLanguage": "At least one person in your business must be a registered Certified Food Manager. Post the certificate where people can easily see it.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-handler-certificates",
+      "title": "Get Food Handler Certificates for employees",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 0
+      },
+      "dependsOn": [],
+      "documents": [
+        "Accredited Food Handler Certificate for each food-handling employee"
+      ],
+      "plainLanguage": "Every worker who handles food must earn an accredited Food Handler Certificate within 60 days of being hired.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "variance-haccp-review",
+      "title": "Request a Variance or HACCP plan review",
+      "agency": "city",
+      "agencyName": "Austin Public Health",
+      "phase": 3,
+      "feeUSD": {
+        "min": 337,
+        "max": 337
+      },
+      "weeks": {
+        "min": 4,
+        "max": 12
+      },
+      "dependsOn": [],
+      "documents": [
+        "Variance Request / HACCP Review application",
+        "HACCP plan"
+      ],
+      "plainLanguage": "If you use special food methods, like vacuum-sealing or preserving food, you need an approved safety plan first. The City review fee is $337.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Permit Fee Schedule | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/permit-fee-schedule",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "dshs-mobile-food-vending-permit",
+      "title": "Get a Texas DSHS Mobile Food Vending Permit",
+      "agency": "state",
+      "agencyName": "Texas Department of State Health Services (DSHS)",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 2,
+        "max": 6
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity",
+        "central-prep-facility",
+        "restroom-agreement",
+        "certified-food-manager"
+      ],
+      "documents": [],
+      "plainLanguage": "Starting July 1, 2026, every food truck in Austin and Travis County must have a state Mobile Food Vending Permit from DSHS, and you cannot operate without one. Apply through the DSHS online portal, or email MobileFoodVendor@dshs.texas.gov or call 512-406-2644 with questions.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "tabc-city-certification",
+      "title": "Get City certification on your TABC alcohol application",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [
+        "Texas Alcoholic Beverage Commission application"
+      ],
+      "plainLanguage": "If you want to sell alcohol in Austin, the City must sign off on your Texas Alcoholic Beverage Commission application. Email the completed application to DSDZoningSitePlan@austintexas.gov.",
+      "required": false,
+      "onlyIf": "alcohol",
+      "source": {
+        "label": "Types of Permits | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/types-permits",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "afd-fire-inspection",
+      "title": "Pass an Austin Fire Department mobile food vending fire inspection",
+      "agency": "city",
+      "agencyName": "Austin Fire Department",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "If your truck operates in the City of Austin, the fire department must inspect it and issue a fire permit. Call (512) 974-0160 (Option 2) or email afdmobilevending@austintexas.gov.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "travis-county-fire-permit",
+      "title": "Get a Travis County Fire Marshal mobile food vendor permit",
+      "agency": "county",
+      "agencyName": "Travis County Fire Marshal's Office",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "If your truck operates in unincorporated Travis County, outside city limits, get your fire inspection and permit from the County Fire Marshal. Apply at TCFMOPermits.com or call (512) 854-4621.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Mobile Food Vendors | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/mobile-food-vendors",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    }
+  ],
+  "weeksFilled": true
+}

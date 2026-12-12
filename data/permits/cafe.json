@@ -1,0 +1,404 @@
+{
+  "businessType": "cafe",
+  "generatedAt": "2026-12-12",
+  "reviewed": false,
+  "steps": [
+    {
+      "id": "bizaid-orientation",
+      "title": "Attend BizAid Business Orientation (optional)",
+      "agency": "city",
+      "agencyName": "Austin Economic Development, Small Business Division",
+      "phase": 1,
+      "feeUSD": {
+        "min": 0,
+        "max": 0
+      },
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "This is a free online class from the City that shows you resources for new business owners. It also gives you access to free one-on-one coaching.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "assumed-name-dba",
+      "title": "File an Assumed Name (DBA) Certificate",
+      "agency": "county",
+      "agencyName": "Travis County Clerk's Office",
+      "phase": 1,
+      "feeUSD": {
+        "min": 23,
+        "max": 23
+      },
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [
+        "Assumed Name Records Certificate of Ownership for Unincorporated Business or Profession form"
+      ],
+      "plainLanguage": "If you run the cafe on your own as a sole owner under a business name, register that name with Travis County. It costs $23, plus 50 cents for each extra owner listed, and lasts 10 years.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Recording Fee Information - Travis County Clerk",
+        "url": "https://countyclerk.traviscountytx.gov/departments/recording/fee-information",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "state-business-entity",
+      "title": "Register a partnership, LLC, or corporation",
+      "agency": "state",
+      "agencyName": "Texas Secretary of State",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "If you set up your cafe as a partnership, LLC, or corporation, you file the paperwork with the Texas Secretary of State. Talk with a lawyer or accountant first to pick the right business type.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "federal-tax-setup",
+      "title": "Set up federal tax and employment tax accounts",
+      "agency": "federal",
+      "agencyName": "Internal Revenue Service (IRS)",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "The IRS handles federal business taxes and taxes for workers you hire. Learn what you owe and set up your accounts before you open.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "state-sales-tax",
+      "title": "Register for Texas sales tax",
+      "agency": "state",
+      "agencyName": "Texas Comptroller of Public Accounts",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 3
+      },
+      "dependsOn": [
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "The Texas Comptroller collects state and local sales tax. Register so you can collect sales tax from customers and pay it to the state.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "state-employment-tax",
+      "title": "Register for state employment tax",
+      "agency": "state",
+      "agencyName": "Texas Workforce Commission",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 2
+      },
+      "dependsOn": [
+        "state-business-entity"
+      ],
+      "documents": [],
+      "plainLanguage": "If you will have employees, the Texas Workforce Commission explains the state taxes you must pay for them.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "business-property-tax",
+      "title": "Report business property for property tax",
+      "agency": "county",
+      "agencyName": "Travis County Appraisal District (TCAD)",
+      "phase": 1,
+      "feeUSD": null,
+      "weeks": {
+        "min": 0,
+        "max": 1
+      },
+      "dependsOn": [],
+      "documents": [],
+      "plainLanguage": "If you own equipment or other items you use to make money, you may owe property tax on them. Contact TCAD to find out what you need to do.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Start a Business | Austin Economic Development | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/economic-development/projects/start-business",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-plan-review",
+      "title": "Food Enterprise Plan Review (with commercial plan review)",
+      "agency": "city",
+      "agencyName": "Austin Development Services / Austin Public Health",
+      "phase": 2,
+      "feeUSD": {
+        "min": 221,
+        "max": 312
+      },
+      "weeks": {
+        "min": 3,
+        "max": 12
+      },
+      "dependsOn": [
+        "assumed-name-dba",
+        "state-business-entity"
+      ],
+      "documents": [
+        "Food Enterprise Plan Review Application (PDF)",
+        "Building plans submitted online through Austin Development Services"
+      ],
+      "plainLanguage": "If you are building new or remodeling, the City checks your cafe plans to make sure they meet health and safety rules. In Austin it costs $221 to $312 depending on size and type of work.",
+      "required": false,
+      "onlyIf": "construction",
+      "source": {
+        "label": "Fixed Food Establishments | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/fixed-food-establishments",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "permanent-sidewalk-cafe-license",
+      "title": "Permanent Sidewalk Cafe License Agreement (if outdoor seating is fixed in place)",
+      "agency": "city",
+      "agencyName": "City of Austin Office of Real Estate Services (ORES)",
+      "phase": 2,
+      "feeUSD": {
+        "min": 425,
+        "max": 425
+      },
+      "weeks": {
+        "min": 8,
+        "max": 26
+      },
+      "dependsOn": [
+        "food-operating-permit"
+      ],
+      "documents": [
+        "Construction drawings",
+        "Certificate of liability insurance"
+      ],
+      "plainLanguage": "If your sidewalk seating will be attached to the building, bolted down more than once per corner, or include an outdoor bar, you need a license agreement. It costs a $425 application fee plus a yearly fee, and the process takes longer.",
+      "required": false,
+      "onlyIf": "construction",
+      "source": {
+        "label": "https://www.austintexas.gov/sites/default/files/files/Transportation/SidewalkCafe_Handbook_05_12_17.pdf",
+        "url": "https://www.austintexas.gov/sites/default/files/files/Transportation/SidewalkCafe_Handbook_05_12_17.pdf",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "food-operating-permit",
+      "title": "Food Enterprise Operating Permit",
+      "agency": "city",
+      "agencyName": "Austin Public Health, Environmental Health Services",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 4
+      },
+      "dependsOn": [
+        "pre-opening-inspection"
+      ],
+      "documents": [
+        "Operational Permit Application"
+      ],
+      "plainLanguage": "Every food business in Austin needs this health permit to operate. You get it after passing your pre-opening inspection, and you must renew it every year.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "Fixed Food Establishments | Austin Public Health | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/health/programs/fixed-food-establishments",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "temporary-sidewalk-cafe-permit",
+      "title": "Temporary Sidewalk Cafe or Street Patio Permit (if using sidewalk or street space)",
+      "agency": "city",
+      "agencyName": "Austin Transportation and Public Works, Right-of-Way Division",
+      "phase": 3,
+      "feeUSD": {
+        "min": 300,
+        "max": 300
+      },
+      "weeks": {
+        "min": 2,
+        "max": 8
+      },
+      "dependsOn": [
+        "food-operating-permit"
+      ],
+      "documents": [
+        "Temporary Sidewalk Cafe permit application",
+        "Certificate of liability insurance ($500,000 general liability; $1,000,000 liquor liability if serving alcohol) naming the City of Austin as additional insured",
+        "Cash or surety bond ($5,000 unbolted or $10,000 bolted)"
+      ],
+      "plainLanguage": "Only needed if you want tables on a City sidewalk or in a street parking space. It costs a $100 application fee plus $200 a year, lasts one to five years, and requires insurance and a bond.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "https://www.austintexas.gov/sites/default/files/files/Transportation/SidewalkCafe_Handbook_05_12_17.pdf",
+        "url": "https://www.austintexas.gov/sites/default/files/files/Transportation/SidewalkCafe_Handbook_05_12_17.pdf",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "parking-lot-patio-permit",
+      "title": "Parking Lot Patio Permit (if using your private parking lot)",
+      "agency": "city",
+      "agencyName": "City of Austin",
+      "phase": 3,
+      "feeUSD": null,
+      "weeks": {
+        "min": 2,
+        "max": 8
+      },
+      "dependsOn": [
+        "food-operating-permit"
+      ],
+      "documents": [
+        "Parking Lot Patio Permit Application form (PDF), emailed to parkinglotpatio@austintexas.gov"
+      ],
+      "plainLanguage": "Only needed if you want to turn part of your own parking lot into outdoor seating. The permit must be renewed every year.",
+      "required": true,
+      "onlyIf": "always",
+      "source": {
+        "label": "Outdoor Seating and Retail Programs | Austin Arts, Culture, Music and Entertainment | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/arts-culture/outdoor-seating-and-retail-programs",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "pre-opening-inspection",
+      "title": "Food Enterprise Pre-Opening Inspection",
+      "agency": "city",
+      "agencyName": "Austin Public Health, Environmental Health Services",
+      "phase": 4,
+      "feeUSD": {
+        "min": 0,
+        "max": 178
+      },
+      "weeks": {
+        "min": 1,
+        "max": 3
+      },
+      "dependsOn": [
+        "food-plan-review"
+      ],
+      "documents": [
+        "Pre-Opening Inspection Application",
+        "Menu listing the foods you will serve",
+        "Building permit number (new or remodel construction)",
+        "Water and wastewater provider names"
+      ],
+      "plainLanguage": "A health inspector visits to make sure your cafe was built as planned and all equipment works. It costs $178 per inspection in Austin (free in unincorporated Travis County), and you must pass before you can open.",
+      "required": false,
+      "onlyIf": "food",
+      "source": {
+        "label": "https://www.austintexas.gov/sites/default/files/files/Health/Food%20Safety/Food%20Enterprise%20Preopening%2005-02-24.pdf",
+        "url": "https://www.austintexas.gov/sites/default/files/files/Health/Food%20Safety/Food%20Enterprise%20Preopening%2005-02-24.pdf",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    },
+    {
+      "id": "certificate-of-occupancy",
+      "title": "Certificate of Occupancy",
+      "agency": "city",
+      "agencyName": "Austin Development Services",
+      "phase": 4,
+      "feeUSD": null,
+      "weeks": {
+        "min": 1,
+        "max": 6
+      },
+      "dependsOn": [
+        "pre-opening-inspection"
+      ],
+      "documents": [],
+      "plainLanguage": "This City document shows your space can legally be used as a cafe. You get it after passing final inspection for new construction, major remodels, or when the space was used for something different before.",
+      "required": false,
+      "onlyIf": "change_of_use",
+      "source": {
+        "label": "Certificate of Occupancy | Austin Development Services | AustinTexas.gov",
+        "url": "https://www.austintexas.gov/development-services/certificate-occupancy",
+        "kind": "web",
+        "retrievedAt": "2026-12-12"
+      },
+      "weeksEstimated": true
+    }
+  ],
+  "weeksFilled": true
+}
